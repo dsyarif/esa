@@ -3,6 +3,12 @@
   "name": "ESA Pamomong Bridge",
   "version": "1.0.0",
   "description": "Pengisi semi-otomatis form kegiatan e-Kinerja Pamomong Kota Pekalongan dari data bukti dukung ESA.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "sidePanel",
     "activeTab",
@@ -16,7 +22,13 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Buka ESA Pamomong Bridge"
+    "default_title": "Buka ESA Pamomong Bridge",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "side_panel": {
     "default_path": "sidepanel.html"

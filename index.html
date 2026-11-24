@@ -481,14 +481,22 @@
   .header-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
   .header-top .eyebrow{margin-bottom:0;}
   .guide-link{
-    font-size:12.5px;font-weight:600;color:var(--violet-2);text-decoration:none;white-space:nowrap;
+    font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--violet-2);text-decoration:none;white-space:nowrap;
     border:1px solid rgba(139,92,246,0.35);background:rgba(139,92,246,0.10);
-    border-radius:999px;padding:6px 14px;transition:border-color .15s ease, color .15s ease;
+    border-radius:999px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px;
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
   }
-  .guide-link:hover, .guide-link:focus-visible{border-color:var(--violet);color:#fff;outline:none;}
-  .guide-page{display:none;max-width:1100px;margin:0 auto;line-height:1.65;}
-  body.view-guide .wrap{display:none;}
+  .guide-link:hover, .guide-link:focus-visible{border-color:var(--violet);color:#fff;background:rgba(139,92,246,0.20);outline:none;}
+  .guide-link.bridge-pill{
+    color:var(--good);border-color:rgba(74,222,128,0.35);background:rgba(74,222,128,0.08);
+  }
+  .guide-link.bridge-pill:hover, .guide-link.bridge-pill:focus-visible{
+    border-color:var(--good);color:#fff;background:rgba(74,222,128,0.18);
+  }
+  .guide-page, .bridge-page{display:none;max-width:1100px;margin:0 auto;line-height:1.65;}
+  body.view-guide .wrap, body.view-bridge .wrap{display:none;}
   body.view-guide .guide-page{display:block;}
+  body.view-bridge .bridge-page{display:block;}
   .guide-toolbar{position:sticky;top:12px;z-index:20;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:22px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);}
   .guide-toolbar .btn{text-decoration:none;}
   .guide-title{
@@ -508,11 +516,12 @@
   .guide-flow .fl.opt{opacity:.75;border-style:dashed;}
   .guide-flow .arrow{color:var(--text-faint);}
   .guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
-  .guide-nav button{
-    appearance:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;
+  .guide-nav button, .guide-nav a{
+    appearance:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;text-decoration:none;
     padding:7px 13px;border-radius:999px;background:var(--bg-1);color:var(--text-dim);border:1px solid var(--line);
+    display:inline-flex;align-items:center;
   }
-  .guide-nav button:hover{border-color:var(--violet-dim);color:var(--text);}
+  .guide-nav button:hover, .guide-nav a:hover{border-color:var(--violet-dim);color:var(--text);}
   .gsec{margin-top:34px;scroll-margin-top:76px;}
   .gsec > h2{
     font-family:'Space Grotesk',sans-serif;font-size:21px;margin:0 0 6px;font-weight:700;
@@ -593,9 +602,9 @@
     @page{margin:14mm;}
     html, body{background:#fff !important;color:#111 !important;padding:0 !important;min-height:0;}
     .lightbox, .editor, .guide-toolbar, .guide-nav, .guide-end{display:none !important;}
-    .guide-page, .guide-page *{color:#111 !important;background:transparent !important;border-color:#b9b9c4 !important;box-shadow:none !important;text-shadow:none !important;-webkit-text-fill-color:#111 !important;}
+    .guide-page, .guide-page *, .bridge-page, .bridge-page *{color:#111 !important;background:transparent !important;border-color:#b9b9c4 !important;box-shadow:none !important;text-shadow:none !important;-webkit-text-fill-color:#111 !important;}
     .guide-title{-webkit-text-fill-color:#3b1d8f !important;color:#3b1d8f !important;}
-    .gstep, details.gfaq, .gprivacy{break-inside:avoid;}
+    .gstep, details.gfaq, .gprivacy, .bridge-hero, .bridge-note{break-inside:avoid;}
     /* latar belakang tidak ikut tercetak secara bawaan → lingkaran bergaris dengan angka gelap */
     .gstep .num, .guide-flow .fl i, .gsec > h2 .gn{background:transparent !important;border:1.5px solid #6d4fc9 !important;color:#3b1d8f !important;-webkit-text-fill-color:#3b1d8f !important;}
     .gsec{margin-top:22px;}
@@ -628,7 +637,7 @@
     border-radius:999px;padding:3px 9px;letter-spacing:0.04em;
   }
   .brand-subtitle{font-size:13px;color:var(--text-dim);margin:0;}
-  .header-actions{display:flex;align-items:center;gap:10px;}
+  .header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 
   /* --- Panel 1 Live Clock Card --- */
   .date-panel-body{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
@@ -741,10 +750,56 @@
     .floating-nav .fnav-sep{width:1px;height:20px;margin:2px 4px;}
     .floating-nav .fnav-btn:hover{transform:translateY(-2px);}
   }
-  body.view-guide .floating-nav{display:none;}
+  body.view-guide .floating-nav, body.view-bridge .floating-nav{display:none;}
 
   .time-row.time-warn{border-color:rgba(248,113,113,0.5);background:rgba(248,113,113,0.06);}
   .time-warn-msg{display:none;font-size:12px;color:var(--bad);font-weight:600;margin:4px 0 2px;}
+
+  /* --- Halaman Ekstensi ESA Pamomong Bridge (#bridge) --- */
+  .bridge-toolbar-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .bridge-page-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+  .bridge-page-head .guide-title{margin:0;}
+  .bridge-hero{
+    display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));border:1px solid rgba(139,92,246,0.35);
+    border-radius:var(--radius);padding:20px;margin-bottom:14px;
+  }
+  .bridge-info{flex:1;min-width:260px;}
+  .bridge-info h2{
+    font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--text);margin:0 0 6px;
+  }
+  .bridge-info p{margin:0 0 12px;font-size:13.5px;color:var(--text-dim);line-height:1.55;max-width:64ch;}
+  .bridge-meta{display:flex;gap:8px;flex-wrap:wrap;}
+  .bridge-meta span{
+    font-size:11.5px;color:var(--text-dim);background:var(--bg-1);
+    border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-weight:500;
+  }
+  .bridge-cta{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:230px;}
+  .bridge-cta .btn{justify-content:center;text-decoration:none;}
+  .bridge-note{
+    margin:0 0 18px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.55;
+    background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.28);color:#f2d68a;
+  }
+  .bridge-note b{color:var(--warn);}
+  .copy-url-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px;}
+  .copy-code-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--bg-1);border:1px solid var(--line);border-radius:8px;padding:4px 6px 4px 10px;
+    font-size:12.5px;color:var(--text-dim);
+  }
+  .copy-code-chip code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--violet-2);font-size:12.5px;
+  }
+  .btn-copy-inline{
+    appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text);
+    border-radius:6px;padding:3px 9px;font-size:11.5px;font-weight:600;font-family:'Inter',sans-serif;
+    cursor:pointer;transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .btn-copy-inline:hover{border-color:var(--violet);color:var(--violet-2);}
+  .btn-copy-inline.copied{border-color:rgba(74,222,128,0.5);color:var(--good);background:rgba(74,222,128,0.10);}
+  @media (max-width:640px){
+    .bridge-cta{width:100%;}
+  }
 
 </style>
 </head>
@@ -769,6 +824,10 @@
     <span class="fnav-label">Bukti</span>
   </button>
   <div class="fnav-sep"></div>
+  <a class="fnav-btn" href="#bridge" title="Unduh & Pasang Ekstensi ESA Pamomong Bridge">
+    <span class="fnav-icon">🧩</span>
+    <span class="fnav-label">Bridge</span>
+  </a>
   <a class="fnav-btn" href="#panduan" title="Tata Cara Penggunaan ESA">
     <span class="fnav-icon">📖</span>
     <span class="fnav-label">Panduan</span>
@@ -807,6 +866,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <a class="guide-link bridge-pill" href="#bridge" title="Unduh dan pasang Ekstensi ESA Pamomong Bridge">🧩 Ekstensi Bridge</a>
         <a class="guide-link" href="#panduan" title="Buka tata cara penggunaan ESA">📖 Panduan penggunaan</a>
       </div>
     </div>
@@ -954,6 +1014,7 @@
       <button type="button" data-guide-target="g-kelola">Mengelola berkas tersimpan</button>
       <button type="button" data-guide-target="g-masalah">Masalah umum</button>
       <button type="button" data-guide-target="g-pintasan">Pintasan keyboard</button>
+      <a href="#bridge">Ekstensi Pamomong →</a>
     </nav>
   </header>
 
@@ -1093,6 +1154,7 @@
           <li>Lampirkan berkas JPG dari folder yang sama sebagai bukti dukung.</li>
         </ol>
         <div class="gwarn"><b>Ketentuan berkas:</b> jenis PDF, JPG, atau JPEG dengan ukuran maksimal 500&nbsp;KB. Berkas dari ESA sudah memenuhi keduanya.</div>
+        <div class="gtip"><b>Ingin pengisian lebih cepat?</b> Buka halaman <a href="#bridge" style="color:var(--violet-2);font-weight:600;">Ekstensi ESA Pamomong Bridge</a> untuk mengunduh ekstensi browser yang mengisi form dan melampirkan bukti ke Pamomong dalam satu klik.</div>
       </div>
     </div>
   </section>
@@ -1182,6 +1244,170 @@
   </section>
 
   <div class="guide-end"><a class="btn btn-primary" href="#">Mulai pakai ESA →</a></div>
+</main>
+
+<main class="bridge-page" id="bridgePage" aria-label="Ekstensi ESA Pamomong Bridge">
+  <div class="guide-toolbar">
+    <a class="btn btn-ghost" href="#">← Kembali ke ESA</a>
+    <div class="bridge-toolbar-right">
+      <a class="btn btn-ghost" href="#panduan">📖 Panduan ESA</a>
+      <button type="button" class="btn btn-ghost" id="bridgePrint">🖨️ Cetak / simpan PDF</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="bridge-page-head">
+      <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="url(#esa-bridge-g)"/>
+        <path d="M13 22 V13 H22" stroke="#f5f2ff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M42 13 H51 V22" stroke="#f5f2ff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M51 42 V51 H42" stroke="#f5f2ff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 51 H13 V42" stroke="#f5f2ff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="24" y1="32" x2="40" y2="32" stroke="#f5f2ff" stroke-width="4.2" stroke-linecap="round"/>
+        <circle cx="22" cy="32" r="7" fill="#f5f2ff"/>
+        <circle cx="22" cy="32" r="3" fill="#3a1f66"/>
+        <circle cx="42" cy="32" r="7" fill="#f5f2ff"/>
+        <circle cx="42" cy="32" r="3" fill="#3a1f66"/>
+        <defs>
+          <linearGradient id="esa-bridge-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#7c3aed"/>
+            <stop offset="0.55" stop-color="#8b5cf6"/>
+            <stop offset="1" stop-color="#e879b9"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <h1 class="guide-title">ESA Pamomong Bridge</h1>
+    </div>
+    <p class="guide-lead">Ekstensi browser pendamping untuk <b>Pamomong e-Kinerja Kota Pekalongan</b> (<code>kinerja.pekalongankota.go.id</code>). Membaca folder bukti ESA di panel samping (Side Panel), lalu mengisi tanggal, jam, resume kegiatan, nilai bawaan form, sekaligus melampirkan berkas bukti ke modal Pamomong dalam satu klik.</p>
+
+    <div class="bridge-hero">
+      <div class="bridge-info">
+        <h2>Paket Ekstensi ESA Pamomong Bridge v1.0.0</h2>
+        <p>Unduh berkas ZIP berikut untuk memasang ekstensi secara lokal di Google Chrome atau Microsoft Edge sambil menunggu publikasi resmi di Chrome Web Store.</p>
+        <div class="bridge-meta">
+          <span>Versi 1.0.0</span>
+          <span>Ukuran ±24 KB (.zip)</span>
+          <span>Chrome &amp; Edge (Desktop)</span>
+          <span>100% lokal di browser</span>
+        </div>
+      </div>
+      <div class="bridge-cta">
+        <a class="btn btn-primary" href="./esa-pamomong-bridge.zip" download="esa-pamomong-bridge.zip" id="btnDownloadBridge">Unduh Ekstensi (.zip)</a>
+      </div>
+    </div>
+
+    <div class="bridge-note">
+      <b>Status rilis:</b> Ekstensi belum tersedia di Chrome Web Store. Pemasangan sementara dilakukan secara lokal melalui <b>Mode Pengembang (Developer mode)</b> — cukup sekali pasang, dan ekstensi hanya berjalan di situs <code>kinerja.pekalongankota.go.id</code>.
+    </div>
+
+    <nav class="guide-nav" aria-label="Bagian panduan bridge">
+      <button type="button" data-guide-target="b-pasang">A. Unduh &amp; Pasang (Sekali Saja)</button>
+      <button type="button" data-guide-target="b-pakai">B. Cara Pakai di Pamomong</button>
+    </nav>
+  </header>
+
+  <section class="gsec" id="b-pasang">
+    <h2><span class="gn">A</span>Unduh &amp; pasang di Chrome atau Edge (sekali saja)</h2>
+    <p class="gintro">Ikuti 4 langkah ini sekali saja di komputer atau laptop yang dipakai mengisi e-Kinerja.</p>
+
+    <div class="gstep">
+      <div class="num">1</div>
+      <div>
+        <h3>Unduh &amp; ekstrak berkas ZIP</h3>
+        <ol>
+          <li>Klik tombol <span class="ui">Unduh Ekstensi (.zip)</span> di atas untuk menyimpan <code>esa-pamomong-bridge.zip</code>.</li>
+          <li>Buka folder <i>Downloads</i>, klik kanan <code>esa-pamomong-bridge.zip</code>, lalu pilih <b>Extract All... / Ekstrak Semua...</b> hingga menjadi folder biasa.</li>
+          <li>Pindahkan folder hasil ekstrak ke lokasi permanen (misalnya <code>D:\ESA-Bridge\</code> atau <code>Documents\ESA-Bridge\</code>).</li>
+        </ol>
+        <div class="gwarn"><b>Penting:</b> jangan menghapus, memindahkan, atau mengganti nama folder hasil ekstrak setelah ekstensi dimuat, karena browser membaca berkas ekstensi langsung dari folder tersebut.</div>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">2</div>
+      <div>
+        <h3>Buka halaman Ekstensi browser</h3>
+        <p>Salin alamat di bawah sesuai browser yang dipakai, tempel pada bilah alamat (address bar), lalu tekan <kbd>Enter</kbd>:</p>
+        <div class="copy-url-row">
+          <span class="copy-code-chip">Chrome: <code>chrome://extensions</code><button type="button" class="btn-copy-inline" data-copy-url="chrome://extensions">Salin</button></span>
+          <span class="copy-code-chip">Edge: <code>edge://extensions</code><button type="button" class="btn-copy-inline" data-copy-url="edge://extensions">Salin</button></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">3</div>
+      <div>
+        <h3>Aktifkan Mode Pengembang &amp; muat folder ekstensi</h3>
+        <ol>
+          <li>Nyalakan sakelar <b>Developer mode / Mode pengembang</b> (pojok kanan atas di Chrome, atau bilah kiri di Edge).</li>
+          <li>Klik tombol <span class="ui">Load unpacked</span> (<i>Muat yang belum dibuka paketnya</i>).</li>
+          <li>Pilih folder hasil ekstrak yang di dalamnya langsung berisi berkas <code>manifest.json</code>, lalu klik <b>Select Folder</b>.</li>
+        </ol>
+        <div class="gtip"><b>Tips:</b> bila muncul galat <i>"Manifest file is missing or unreadable"</i>, buka satu tingkat ke dalam folder hasil ekstrak lalu pilih folder yang langsung memuat <code>manifest.json</code>.</div>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">4</div>
+      <div>
+        <h3>Sematkan ikon ESA Bridge di bilah atas</h3>
+        <p>Setelah kartu <b>ESA Pamomong Bridge v1.0.0</b> muncul, klik ikon puzzle (<span class="ui">🧩</span>) di kanan atas browser lalu klik ikon pin (<span class="ui">📌</span>) di sebelah <b>ESA Pamomong Bridge</b> agar mudah dibuka kapan saja.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gsec" id="b-pakai">
+    <h2><span class="gn">B</span>Cara menggunakan di Pamomong e-Kinerja</h2>
+    <p class="gintro">Gunakan setiap kali hendak menginput kegiatan dari folder bukti ESA ke Pamomong.</p>
+
+    <div class="gstep">
+      <div class="num">1</div>
+      <div>
+        <h3>Buka Pamomong &amp; jendela form kegiatan</h3>
+        <p>Buka <code>https://kinerja.pekalongankota.go.id</code> dan login seperti biasa. <i>Bila tab Pamomong sudah terbuka sebelum ekstensi dipasang, tekan <kbd>F5</kbd> untuk memuat ulang halaman.</i> Buka menu input kegiatan hingga <b>modal Form Resume Kegiatan</b> tampil di layar.</p>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">2</div>
+      <div>
+        <h3>Buka panel samping ESA Bridge</h3>
+        <p>Klik ikon <b>ESA Pamomong Bridge</b> di kanan atas browser. Panel samping akan terbuka di sisi kanan tanpa menutup form Pamomong. Pastikan status di baris atas menampilkan <span class="ui">Modal siap</span> (klik <span class="ui">Periksa Modal</span> jika modal baru saja dibuka).</p>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">3</div>
+      <div>
+        <h3>Hubungkan Folder Bukti ESA</h3>
+        <p>Klik <span class="ui">Atur Folder Bukti</span> lalu pilih folder penyimpanan bukti dari web ESA. Folder diingat otomatis antar-sesi — lain kali cukup klik <span class="ui">Aktifkan Folder</span> (atau <span class="ui">Folder Baru</span> jika memakai folder berbeda). Sesuaikan <b>Bulan-Tahun</b> dan filter <b>Tanggal</b> bila perlu.</p>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">4</div>
+      <div>
+        <h3>Atur Nilai Bawaan Form (opsional)</h3>
+        <p>Klik <span class="ui">Atur</span> di panel <b>Nilai Bawaan Form</b> bila ingin menyetel <b>SKP (RHK)</b>, <b>Kegiatan</b>, <b>Lokasi</b>, dan <b>Penanggungjawab</b> sekali saja agar ikut terisi otomatis pada setiap kegiatan.</p>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">5</div>
+      <div>
+        <h3>Klik "Isi ke Modal", periksa, lalu simpan</h3>
+        <ol>
+          <li>Pada <b>Daftar Bukti</b>, edit singkat teks resume di kotak kartu bila perlu, lalu klik <span class="ui">Isi ke Modal</span>.</li>
+          <li>Tanggal, jam mulai–selesai, resume kegiatan, nilai bawaan, serta berkas bukti (otomatis dikompresi &le; 500 KB bila perlu) akan langsung terisi di modal Pamomong.</li>
+          <li>Periksa kembali seluruh isian (terutama SKP/Kegiatan), lalu klik tombol <b>SIMPAN</b> di halaman Pamomong.</li>
+        </ol>
+        <div class="gtip"><b>Aman &amp; terkendali:</b> ekstensi bersifat <i>semi-otomatis</i> — tombol <b>SIMPAN</b> tetap ditekan manual oleh pengguna setelah memastikan isian benar. Kegiatan yang sudah masuk tabel Pamomong otomatis bertanda hijau <span class="ui">Di tabel</span>.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="guide-end"><a class="btn btn-primary" href="#">← Kembali ke ESA</a></div>
 </main>
 
 <!-- floating footer removed -->
@@ -3644,16 +3870,39 @@ async function censorFolderFile(idx){
 }
 
 // --- Floating Nav Click & ScrollSpy ---
+function focusPanel(id){
+  const target = document.getElementById(id);
+  if(!target) return;
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  target.classList.add('panel-highlight');
+  setTimeout(() => target.classList.remove('panel-highlight'), 1200);
+  document.querySelectorAll('.fnav-btn[data-target]').forEach(b => {
+    b.classList.toggle('active', b.dataset.target === id);
+  });
+}
+
 document.querySelectorAll('.fnav-btn[data-target]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const target = document.getElementById(btn.dataset.target);
-    if(target){
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      target.classList.add('panel-highlight');
-      setTimeout(() => target.classList.remove('panel-highlight'), 1200);
-      document.querySelectorAll('.fnav-btn[data-target]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+  btn.addEventListener('click', () => focusPanel(btn.dataset.target));
+});
+
+// --- Salin Cepat Alamat Ekstensi ---
+document.querySelectorAll('[data-copy-url]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const url = btn.dataset.copyUrl || '';
+    if(!url) return;
+    try{
+      await navigator.clipboard.writeText(url);
+    } catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); } catch(e2){}
+      ta.remove();
     }
+    const prev = btn.textContent;
+    btn.textContent = '✓ Tersalin';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1400);
   });
 });
 
@@ -3674,17 +3923,21 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// --- Halaman panduan (dibuka lewat alamat #panduan) ---
+// --- Halaman tersendiri: Panduan (#panduan) & Ekstensi Bridge (#bridge) ---
 const GUIDE_TITLE = 'Panduan Penggunaan — ESA';
+const BRIDGE_TITLE = 'Ekstensi ESA Pamomong Bridge — ESA';
 const APP_TITLE = document.title;
-function syncGuideView(){
-  const on = location.hash === '#panduan';
-  document.body.classList.toggle('view-guide', on);
-  document.title = on ? GUIDE_TITLE : APP_TITLE;
-  if(on) window.scrollTo(0, 0);
+function syncPageView(){
+  const hash = location.hash;
+  const isGuide = hash === '#panduan';
+  const isBridge = hash === '#bridge' || hash === '#panduan-bridge';
+  document.body.classList.toggle('view-guide', isGuide);
+  document.body.classList.toggle('view-bridge', isBridge);
+  document.title = isGuide ? GUIDE_TITLE : (isBridge ? BRIDGE_TITLE : APP_TITLE);
+  if(isGuide || isBridge) window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', syncGuideView);
-syncGuideView();
+window.addEventListener('hashchange', syncPageView);
+syncPageView();
 document.querySelectorAll('[data-guide-target]').forEach(btn => {
   btn.addEventListener('click', () => {
     const target = document.getElementById(btn.dataset.guideTarget);
@@ -3692,6 +3945,8 @@ document.querySelectorAll('[data-guide-target]').forEach(btn => {
   });
 });
 document.getElementById('guidePrint').addEventListener('click', () => window.print());
+const bridgePrint = document.getElementById('bridgePrint');
+if(bridgePrint) bridgePrint.addEventListener('click', () => window.print());
 // Saat dicetak, buka semua jawaban "Masalah umum" supaya ikut tercetak
 let guideOpened = [];
 window.addEventListener('beforeprint', () => {

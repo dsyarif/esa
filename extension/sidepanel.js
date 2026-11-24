@@ -12,6 +12,7 @@
     modalAlert: document.getElementById('modalAlert'),
     folderStatusBox: document.getElementById('folderStatusBox'),
     btnChooseFolder: document.getElementById('btnChooseFolder'),
+    btnPickNewFolder: document.getElementById('btnPickNewFolder'),
     btnRefreshFolder: document.getElementById('btnRefreshFolder'),
     btnClearFolder: document.getElementById('btnClearFolder'),
     folderInput: document.getElementById('folderInput'),
@@ -147,27 +148,31 @@
 
   function updateFolderUI() {
     if (activeDirHandle) {
-      els.folderStatusBox.textContent = `Folder aktif: ${activeDirHandle.name}`;
+      els.folderStatusBox.textContent = `Folder: ${activeDirHandle.name}`;
       els.folderStatusBox.className = 'folder-label set';
       els.btnChooseFolder.textContent = 'Ganti Folder';
+      els.btnPickNewFolder.classList.add('hidden');
       els.btnRefreshFolder.classList.remove('hidden');
       els.btnClearFolder.classList.remove('hidden');
     } else if (pendingDirHandle) {
-      els.folderStatusBox.textContent = `Folder tersimpan: ${pendingDirHandle.name} (klik "Aktifkan Folder Tersimpan" untuk memuat)`;
+      els.folderStatusBox.textContent = `${pendingDirHandle.name} (klik Aktifkan)`;
       els.folderStatusBox.className = 'folder-label pending';
-      els.btnChooseFolder.textContent = 'Aktifkan Folder Tersimpan';
+      els.btnChooseFolder.textContent = 'Aktifkan Folder';
+      els.btnPickNewFolder.classList.remove('hidden');
       els.btnRefreshFolder.classList.add('hidden');
       els.btnClearFolder.classList.remove('hidden');
     } else if (entries.length > 0) {
-      els.folderStatusBox.textContent = 'Folder dimuat melalui pemilih berkas sementara';
+      els.folderStatusBox.textContent = 'Folder dimuat sementara';
       els.folderStatusBox.className = 'folder-label set';
       els.btnChooseFolder.textContent = 'Ganti Folder';
+      els.btnPickNewFolder.classList.add('hidden');
       els.btnRefreshFolder.classList.add('hidden');
       els.btnClearFolder.classList.remove('hidden');
     } else {
-      els.folderStatusBox.textContent = 'Belum ada folder bukti yang dipilih';
-      els.folderStatusBox.className = 'folder-label';
+      els.folderStatusBox.textContent = '';
+      els.folderStatusBox.className = 'folder-label hidden';
       els.btnChooseFolder.textContent = 'Atur Folder Bukti';
+      els.btnPickNewFolder.classList.add('hidden');
       els.btnRefreshFolder.classList.add('hidden');
       els.btnClearFolder.classList.add('hidden');
     }
@@ -229,7 +234,7 @@
     if (!tab || !tab.id) {
       activeTabId = null;
       modalState = { found: false, visible: false, existingRows: [] };
-      setConnectionStatus('Tidak ada tab', 'bad', 'Tidak dapat menemukan tab browser yang aktif.');
+      setConnectionStatus('Tidak ada tab', 'bad', 'Tab aktif tidak ditemukan.');
       renderEntries();
       return;
     }
@@ -238,7 +243,7 @@
     const isPamomong = (tab.url || '').startsWith('https://kinerja.pekalongankota.go.id/');
     if (!isPamomong) {
       modalState = { found: false, visible: false, existingRows: [] };
-      setConnectionStatus('Bukan Pamomong', 'warn', 'Buka halaman e-Kinerja Pamomong Kota Pekalongan terlebih dahulu.');
+      setConnectionStatus('Bukan Pamomong', 'warn', 'Buka kinerja.pekalongankota.go.id');
       renderEntries();
       return;
     }
@@ -247,16 +252,16 @@
       const response = await chrome.tabs.sendMessage(tab.id, { type: 'INSPECT_MODAL' });
       if (!response || !response.found) {
         modalState = { found: false, visible: false, existingRows: [] };
-        setConnectionStatus('Modal belum ada', 'warn', 'Buka menu dan modal Form Resume Kegiatan ASN di Pamomong.');
+        setConnectionStatus('Belum di form', 'warn', 'Buka modal Form Resume Kegiatan.');
         renderEntries();
         return;
       }
 
       modalState = response;
       if (response.visible) {
-        setConnectionStatus('Modal siap', 'good', 'Modal Form Resume Kegiatan ASN terdeteksi dan siap diisi.');
+        setConnectionStatus('Modal siap', 'good', 'Siap diisi dari daftar bukti.');
       } else {
-        setConnectionStatus('Modal tertutup', 'warn', 'Form ditemukan di halaman, silakan buka modalnya sebelum klik Isi ke Modal.');
+        setConnectionStatus('Modal tertutup', 'warn', 'Buka modal form sebelum klik Isi.');
       }
 
       if (response.currentTanggal && /^\d{1,2}-\d{2}-\d{4}$/.test(response.currentTanggal)) {
@@ -274,11 +279,7 @@
       renderEntries();
     } catch (_err) {
       modalState = { found: false, visible: false, existingRows: [] };
-      setConnectionStatus(
-        'Perlu muat ulang',
-        'bad',
-        'Skrip halaman belum aktif. Muat ulang (F5) tab Pamomong lalu klik Periksa Modal.'
-      );
+      setConnectionStatus('Muat ulang', 'bad', 'Tekan F5 di tab Pamomong lalu Periksa.');
       renderEntries();
     }
   }
@@ -461,10 +462,10 @@
     }
   }
 
-  async function handleChooseFolderClick() {
+  async function handleChooseFolderClick(forcePicker = false) {
     clearModalAlert();
 
-    if (pendingDirHandle) {
+    if (!forcePicker && pendingDirHandle) {
       try {
         await ensureDirReadPermission(pendingDirHandle);
         activeDirHandle = pendingDirHandle;
@@ -474,6 +475,7 @@
       } catch (err) {
         if (err && err.name === 'AbortError') return;
         pendingDirHandle = null;
+        try { await idbDel(FOLDER_KEY); } catch (_e) {}
       }
     }
 
@@ -598,7 +600,7 @@
 
       entry.filledInSession = true;
       showModalAlert(
-        `Berhasil mengisi ${entry.day ? `tgl ${String(entry.day).padStart(2, '0')}` : 'form'} (${entry.start}-${entry.end}) dan melampirkan ${res.attachedName}. Cek SKP/Kegiatan lalu klik SIMPAN di Pamomong.`,
+        `Terisi (${entry.start}-${entry.end}, ${res.attachedName}). Cek form lalu klik SIMPAN.`,
         'good'
       );
       renderEntries();
@@ -657,7 +659,7 @@
       const sizeSpan = document.createElement('span');
       sizeSpan.className = `entry-size${entry.file.size > MAX_BYTES ? ' over-limit' : ''}`;
       sizeSpan.textContent = entry.file.size > MAX_BYTES
-        ? `${formatSizeKB(entry.file.size)} (akan dikompresi)`
+        ? `${formatSizeKB(entry.file.size)} (kompres)`
         : formatSizeKB(entry.file.size);
 
       meta.append(seqBadge, dateSpan, timeSpan, sizeSpan);
@@ -666,29 +668,23 @@
       if (inTable) {
         const statusBadge = document.createElement('span');
         statusBadge.className = 'badge badge-good';
-        statusBadge.textContent = 'Sudah di tabel';
+        statusBadge.textContent = 'Di tabel';
         top.appendChild(statusBadge);
       } else if (entry.filledInSession) {
         const statusBadge = document.createElement('span');
         statusBadge.className = 'badge badge-good';
-        statusBadge.textContent = 'Terisi ke modal';
+        statusBadge.textContent = 'Terisi';
         top.appendChild(statusBadge);
       }
 
-      const resumeField = document.createElement('div');
-      resumeField.className = 'field';
-      const resumeLabel = document.createElement('label');
-      const inputId = `resume-${entry.id}`;
-      resumeLabel.setAttribute('for', inputId);
-      resumeLabel.textContent = 'Resume / Ringkasan Kegiatan';
-
       const resumeInput = document.createElement('textarea');
-      resumeInput.id = inputId;
+      resumeInput.rows = 2;
+      resumeInput.setAttribute('aria-label', 'Resume kegiatan');
+      resumeInput.placeholder = 'Resume kegiatan...';
       resumeInput.value = entry.resumeText;
       resumeInput.addEventListener('input', (ev) => {
         entry.resumeText = ev.target.value;
       });
-      resumeField.append(resumeLabel, resumeInput);
 
       const actions = document.createElement('div');
       actions.className = 'entry-actions';
@@ -706,11 +702,11 @@
       fillBtn.addEventListener('click', () => handleFillEntry(entry, fillBtn));
 
       actions.append(filenameEl, fillBtn);
-      li.append(top, resumeField, actions);
+      li.append(top, resumeInput, actions);
       els.entryList.appendChild(li);
     });
 
-    els.doneCountText.textContent = `${doneCount}/${visibleEntries.length} siap/terisi`;
+    els.doneCountText.textContent = `${doneCount}/${visibleEntries.length} terisi`;
   }
 
   function handleFolderInputFallback(event) {
@@ -748,7 +744,12 @@
   }
 
   els.btnRefreshTab.addEventListener('click', inspectActiveTab);
-  els.btnChooseFolder.addEventListener('click', handleChooseFolderClick);
+  els.btnChooseFolder.addEventListener('click', () => handleChooseFolderClick(false));
+  els.btnPickNewFolder.addEventListener('click', async () => {
+    pendingDirHandle = null;
+    try { await idbDel(FOLDER_KEY); } catch (_e) {}
+    await handleChooseFolderClick(true);
+  });
   els.btnRefreshFolder.addEventListener('click', handleRefreshFolderClick);
   els.btnClearFolder.addEventListener('click', handleClearFolderClick);
   els.folderInput.addEventListener('change', handleFolderInputFallback);
@@ -772,7 +773,7 @@
 
   els.btnToggleDefaults.addEventListener('click', () => {
     const collapsed = els.defaultsBody.classList.toggle('hidden');
-    els.btnToggleDefaults.textContent = collapsed ? 'Tampilkan' : 'Sembunyikan';
+    els.btnToggleDefaults.textContent = collapsed ? 'Atur' : 'Tutup';
     els.btnToggleDefaults.setAttribute('aria-expanded', String(!collapsed));
   });
 
