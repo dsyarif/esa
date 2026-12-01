@@ -209,7 +209,7 @@
 
   .folder-files{margin-top:14px;}
   .table-scroll{overflow-x:auto;}
-  .table-inner{min-width:830px;}
+  .table-inner{min-width:900px;}
   .fthumb{
     width:44px;height:32px;border-radius:6px;overflow:hidden;background:#000;
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
@@ -226,17 +226,17 @@
   .lightbox-nav.prev{left:16px;}
   .lightbox-nav.next{right:16px;}
   .lightbox-count{font-size:12px;color:var(--text-faint);}
-  .folder-files-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .folder-files-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;}
   .folder-files-head span{font-size:12.5px;color:var(--text-dim);font-weight:500;}
   select.date-filter{
     background:var(--bg-1);border:1px solid var(--line);color:var(--text);
     border-radius:9px;padding:7px 10px;font-size:12.5px;font-family:'Inter',sans-serif;outline:none;
   }
   select.date-filter:focus{border-color:var(--violet);}
-  .file-table{display:flex;flex-direction:column;gap:5px;max-height:320px;overflow-y:auto;}
+  .file-table{display:flex;flex-direction:column;gap:5px;max-height:360px;overflow-y:auto;}
   .file-head-row, .file-row{
     display:grid;
-    grid-template-columns:46px 52px 76px 76px 90px 48px 1fr 54px 92px;
+    grid-template-columns:46px 52px 76px 76px 86px 48px 1fr 68px 54px 96px;
     gap:8px;align-items:center;
   }
   .file-head-row{
@@ -299,19 +299,84 @@
   }
   .thumb:hover, .thumb:focus-visible{border-color:var(--violet);outline:none;}
   /* --- Pilihan mode (tunggal / multi halaman) & baki halaman PDF --- */
-  .mode-label{font-size:12px;color:var(--text-dim);font-weight:500;margin:0 0 8px;}
-  .mode-switch{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:16px;}
+  .panel-head-row{
+    display:flex;justify-content:space-between;align-items:center;gap:10px 14px;
+    flex-wrap:wrap;margin-bottom:14px;
+  }
+  .panel-head-row .panel-title{margin-bottom:0;}
+  .panel-head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .panel-head-actions .btn{padding:7px 12px;font-size:12.5px;}
+  .mode-switch{
+    display:inline-flex;gap:4px;padding:3px;border-radius:10px;
+    background:var(--bg-1);border:1px solid var(--line);flex-wrap:wrap;
+  }
   .mode-opt{
     appearance:none;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;
-    display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;
-    background:var(--bg-1);border:1.5px solid var(--line);color:var(--text-dim);
-    transition:border-color .15s ease, background .15s ease;
+    display:inline-flex;gap:7px;align-items:center;padding:6px 12px;border-radius:7px;
+    background:transparent;border:1px solid transparent;color:var(--text-dim);
+    font-size:12.5px;font-weight:600;transition:border-color .15s ease, background .15s ease, color .15s ease;
   }
-  .mode-opt:hover{border-color:var(--violet-dim);}
-  .mode-opt.active{border-color:var(--violet);background:rgba(139,92,246,0.13);box-shadow:0 0 0 1px var(--violet) inset;}
-  .mode-opt .mo-ico{font-size:24px;line-height:1;}
-  .mode-opt b{display:block;font-size:14px;color:var(--text);}
-  .mode-opt small{display:block;font-size:12px;color:var(--text-faint);margin-top:2px;line-height:1.4;}
+  .mode-opt:hover{color:var(--text);}
+  .mode-opt.active{
+    border-color:rgba(139,92,246,0.55);background:rgba(139,92,246,0.2);color:#fff;
+  }
+  .mode-opt .mo-ico{font-size:15px;line-height:1;}
+  .mode-opt small{font-weight:500;font-size:11px;color:var(--text-faint);margin-left:2px;}
+  .mode-opt.active small{color:var(--violet-2);}
+  .folder-mini-bar{
+    margin-top:10px;padding:9px 12px;border-radius:10px;
+    background:var(--bg-1);border:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--text-dim);
+  }
+  .folder-mini-bar b{color:var(--text);font-family:'Space Grotesk',sans-serif;}
+  .folder-mini-bar .mini-pct-ok{color:var(--good);}
+  .folder-mini-bar .mini-pct-mid{color:var(--violet-2);}
+  .time-quick-row{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:-2px;
+  }
+  .tchip-label{font-size:11px;color:var(--text-faint);margin-right:2px;}
+  .tchip{
+    appearance:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;
+    padding:4px 9px;border-radius:99px;background:var(--panel);color:var(--text-dim);
+    border:1px solid var(--line);transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .tchip:hover{border-color:var(--violet);color:#fff;background:rgba(139,92,246,0.16);}
+  .tchip.tchip-cont{border-color:rgba(74,222,128,0.35);color:var(--good);background:rgba(74,222,128,0.08);}
+  .tchip.tchip-cont:hover{border-color:var(--good);background:rgba(74,222,128,0.16);}
+  .filename-preview{
+    display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;
+    background:rgba(15,10,28,0.65);border:1px dashed rgba(139,92,246,0.28);
+    font-size:11.5px;color:var(--text-faint);min-width:0;
+  }
+  .filename-preview code{
+    font-family:'Space Grotesk',ui-monospace,monospace;font-size:11.5px;color:var(--violet-2);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;
+  }
+  .titleInput.input-warn{
+    border-color:var(--warn) !important;
+    box-shadow:0 0 0 2px rgba(251,191,36,0.22);
+  }
+  .kbd-hint{font-size:11px;color:var(--text-faint);margin-left:auto;}
+  .esa-toast-stack{
+    position:fixed;right:18px;bottom:18px;z-index:260;
+    display:flex;flex-direction:column;gap:8px;max-width:min(360px, calc(100vw - 36px));
+    pointer-events:none;
+  }
+  .esa-toast{
+    pointer-events:auto;background:var(--panel-2);color:var(--text);
+    border:1px solid var(--violet);border-radius:11px;padding:10px 14px;
+    font-size:13px;font-weight:500;line-height:1.4;
+    box-shadow:0 12px 32px rgba(5,3,12,0.7);
+    display:flex;align-items:center;gap:8px;
+    animation:toastIn .18s ease-out;
+  }
+  .esa-toast.ok{border-color:rgba(74,222,128,0.55);}
+  .esa-toast.warn{border-color:rgba(251,191,36,0.6);}
+  @keyframes toastIn{
+    from{opacity:0;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
+  }
   .tray{margin-top:16px;border:1px solid var(--violet-dim);border-radius:12px;background:var(--bg-1);padding:14px;}
   .tray-head{display:flex;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px;}
   .tray-head b{font-family:'Space Grotesk',sans-serif;font-size:14px;}
@@ -336,6 +401,11 @@
     background:rgba(232,121,185,0.92);border-radius:6px;padding:1px 6px;
   }
   .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .thumb-pdf{
+    width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:var(--bg-1);color:var(--pink);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;
+  }
+  .thumb-pdf .pdf-ico{font-size:22px;line-height:1;}
   .thumb::after{
     content:'🔍 Perbesar';position:absolute;left:0;right:0;bottom:0;
     font-size:10.5px;font-weight:600;text-align:center;color:#fff;
@@ -487,16 +557,23 @@
     transition:border-color .15s ease, color .15s ease, background .15s ease;
   }
   .guide-link:hover, .guide-link:focus-visible{border-color:var(--violet);color:#fff;background:rgba(139,92,246,0.20);outline:none;}
+  .guide-link.analytics-pill{
+    color:var(--pink);border-color:rgba(232,121,185,0.35);background:rgba(232,121,185,0.08);
+  }
+  .guide-link.analytics-pill:hover, .guide-link.analytics-pill:focus-visible{
+    border-color:var(--pink);color:#fff;background:rgba(232,121,185,0.18);
+  }
   .guide-link.bridge-pill{
     color:var(--good);border-color:rgba(74,222,128,0.35);background:rgba(74,222,128,0.08);
   }
   .guide-link.bridge-pill:hover, .guide-link.bridge-pill:focus-visible{
     border-color:var(--good);color:#fff;background:rgba(74,222,128,0.18);
   }
-  .guide-page, .bridge-page{display:none;max-width:1100px;margin:0 auto;line-height:1.65;}
-  body.view-guide .wrap, body.view-bridge .wrap{display:none;}
+  .guide-page, .bridge-page, .analytics-page{display:none;max-width:1100px;margin:0 auto;line-height:1.65;}
+  body.view-guide .wrap, body.view-bridge .wrap, body.view-analytics .wrap{display:none;}
   body.view-guide .guide-page{display:block;}
   body.view-bridge .bridge-page{display:block;}
+  body.view-analytics .analytics-page{display:block;}
   .guide-toolbar{position:sticky;top:12px;z-index:20;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:22px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);}
   .guide-toolbar .btn{text-decoration:none;}
   .guide-title{
@@ -750,7 +827,7 @@
     .floating-nav .fnav-sep{width:1px;height:20px;margin:2px 4px;}
     .floating-nav .fnav-btn:hover{transform:translateY(-2px);}
   }
-  body.view-guide .floating-nav, body.view-bridge .floating-nav{display:none;}
+  body.view-guide .floating-nav, body.view-bridge .floating-nav, body.view-analytics .floating-nav{display:none;}
 
   .time-row.time-warn{border-color:rgba(248,113,113,0.5);background:rgba(248,113,113,0.06);}
   .time-warn-msg{display:none;font-size:12px;color:var(--bad);font-weight:600;margin:4px 0 2px;}
@@ -801,6 +878,271 @@
     .bridge-cta{width:100%;}
   }
 
+  /* --- Folder Induk Tahunan, Kalender Eviden, Target Bulanan & Analitik --- */
+  .folder-org-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    margin-bottom:12px;padding:10px 12px;border-radius:10px;
+    background:var(--bg-1);border:1px solid var(--line);
+  }
+  .org-mode-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .org-mode-label{font-size:12px;color:var(--text-dim);font-weight:500;}
+  .seg-switch{
+    display:inline-flex;background:var(--bg-0);border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px;
+  }
+  .seg-btn{
+    appearance:none;border:none;background:transparent;color:var(--text-dim);
+    font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;
+    cursor:pointer;transition:background .15s ease, color .15s ease;min-height:30px;
+  }
+  .seg-btn:hover{color:var(--text);}
+  .seg-btn.active{background:rgba(139,92,246,0.22);color:var(--violet-2);}
+  .view-tabs{
+    display:inline-flex;background:var(--bg-0);border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px;
+  }
+  .vtab{
+    appearance:none;border:none;background:transparent;color:var(--text-dim);
+    font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px;
+    cursor:pointer;transition:background .15s ease, color .15s ease;min-height:34px;
+  }
+  .vtab:hover{color:var(--text);}
+  .vtab.active{background:var(--violet);color:#fff;}
+
+  .month-bar{
+    display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:6px;margin-bottom:14px;
+  }
+  .month-pill{
+    appearance:none;border:1px solid var(--line);background:var(--bg-1);color:var(--text-dim);
+    border-radius:8px;padding:7px 8px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;
+    cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:4px;
+    transition:border-color .15s ease, background .15s ease, color .15s ease;min-height:36px;text-align:left;
+  }
+  .month-pill:hover{border-color:var(--violet);color:var(--text);}
+  .month-pill.active{background:rgba(139,92,246,0.20);border-color:var(--violet);color:var(--text);}
+  .month-pill .mp-num{color:var(--text-faint);font-family:'Space Grotesk',sans-serif;font-size:11px;}
+  .month-pill.active .mp-num{color:var(--violet-2);}
+  .month-pill .mp-dot{
+    width:7px;height:7px;border-radius:99px;flex:none;background:transparent;border:1px solid var(--line);
+  }
+  .month-pill.has-dir .mp-dot{background:var(--violet-2);border-color:var(--violet-2);}
+  .month-pill.hit-target .mp-dot{background:var(--good);border-color:var(--good);}
+  .month-sub-hint{
+    font-size:12px;color:var(--text-dim);margin:-6px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .month-sub-hint code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+    background:var(--bg-1);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--violet-2);
+  }
+
+  /* --- Target & Progres Bulanan --- */
+  .target-card{
+    background:var(--bg-1);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:14px;
+  }
+  .target-top{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;
+  }
+  .target-summary{font-size:13px;color:var(--text-dim);}
+  .target-summary b{color:var(--text);font-family:'Space Grotesk',sans-serif;}
+  .target-summary .pct-ok{color:var(--good);}
+  .target-summary .pct-mid{color:var(--violet-2);}
+  .target-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .target-controls label{font-size:12px;color:var(--text-dim);}
+  .target-input{
+    width:68px !important;padding:5px 8px !important;font-size:12.5px !important;
+    text-align:center;font-weight:700;font-family:'Space Grotesk',sans-serif !important;
+  }
+  .preset-btn{
+    appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
+    border-radius:7px;padding:4px 9px;font-size:11.5px;font-weight:600;font-family:'Inter',sans-serif;
+    cursor:pointer;min-height:30px;transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .preset-btn:hover{border-color:var(--violet);color:var(--text);}
+  .preset-btn.active{border-color:var(--violet);background:rgba(139,92,246,0.18);color:var(--violet-2);}
+  .target-track{
+    width:100%;height:9px;background:var(--bg-0);border-radius:99px;overflow:hidden;border:1px solid var(--line);
+  }
+  .target-fill{
+    height:100%;background:var(--violet);border-radius:99px;transition:width .25s ease, background .2s ease;
+  }
+  .target-fill.done{background:var(--good);}
+  .target-foot{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+    margin-top:6px;font-size:11.5px;color:var(--text-dim);
+  }
+
+  /* --- Kalender Eviden Bulanan --- */
+  .cal-card{
+    background:var(--bg-1);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:14px;
+  }
+  .cal-head{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;
+  }
+  .cal-title{
+    font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:700;color:var(--text);
+    display:flex;align-items:center;gap:8px;
+  }
+  .cal-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--text-dim);}
+  .cal-legend span{display:inline-flex;align-items:center;gap:5px;}
+  .cal-swatch{width:10px;height:10px;border-radius:3px;display:inline-block;padding:0;flex:none;}
+  .cal-swatch.sw-ev{background:rgba(74,222,128,0.28);border:1px solid rgba(74,222,128,0.7);}
+  .cal-swatch.sw-empty{background:var(--panel);border:1px solid var(--line);}
+  .cal-swatch.sw-sel{background:rgba(139,92,246,0.35);border:1px solid var(--violet-2);}
+  .cal-grid{
+    display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:5px;
+  }
+  .cal-dow{
+    text-align:center;font-size:11px;font-weight:600;color:var(--text-dim);padding:3px 0 5px;
+  }
+  .cal-dow.wknd{color:var(--text-faint);}
+  .cal-pad{min-height:48px;}
+  .cal-cell{
+    appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
+    border-radius:8px;padding:5px 6px;min-height:50px;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2px;
+    font-family:'Inter',sans-serif;text-align:left;transition:border-color .15s ease, background .15s ease;
+  }
+  .cal-cell:hover{border-color:var(--violet-2);color:var(--text);}
+  .cal-cell.wknd{background:var(--bg-0);opacity:.72;}
+  .cal-cell.has-ev{
+    background:rgba(74,222,128,0.10);border-color:rgba(74,222,128,0.42);color:var(--text);
+  }
+  .cal-cell.is-today{box-shadow:inset 0 0 0 1.5px var(--pink);}
+  .cal-cell.selected{
+    background:rgba(139,92,246,0.24);border-color:var(--violet-2);color:var(--text);
+  }
+  .cal-day-top{
+    width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;
+  }
+  .cal-day-badge{
+    font-size:10px;font-weight:700;color:var(--good);background:rgba(74,222,128,0.16);
+    border-radius:5px;padding:1px 5px;line-height:1.25;
+  }
+  .cal-day-pts{
+    font-size:10.5px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+  }
+  .cal-cell.has-ev .cal-day-pts{color:#bbf7d0;font-weight:600;}
+  .cal-selected-bar{
+    margin-top:10px;padding:8px 10px;border-radius:8px;background:rgba(139,92,246,0.10);
+    border:1px solid rgba(139,92,246,0.28);display:flex;justify-content:space-between;align-items:center;
+    gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text);
+  }
+
+  /* --- Dashboard Analitik Tahunan (12 Bulan) --- */
+  .ana-head{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;
+  }
+  .ana-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+  .ana-kpis{
+    display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-bottom:14px;
+  }
+  .ana-kpi{
+    background:var(--bg-1);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  }
+  .ana-kpi-lbl{font-size:11.5px;color:var(--text-dim);margin-bottom:4px;}
+  .ana-kpi-val{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--text);}
+  .ana-kpi-val.good{color:var(--good);}
+  .ana-kpi-sub{font-size:11.5px;color:var(--text-dim);margin-top:3px;}
+
+  .ana-chart-card{
+    background:var(--bg-1);border:1px solid var(--line);border-radius:11px;padding:14px;margin-bottom:14px;
+  }
+  .ana-chart-title{
+    font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;
+  }
+  .ana-chart-sub{font-size:11.5px;color:var(--text-dim);margin-bottom:12px;}
+  .ana-chart-scroll{overflow-x:auto;padding-bottom:4px;}
+  .ana-bars{
+    display:grid;grid-template-columns:repeat(12, minmax(56px, 1fr));gap:8px;align-items:end;min-width:680px;
+  }
+  .ana-col{
+    appearance:none;border:1px solid transparent;background:transparent;color:var(--text);
+    border-radius:8px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;
+    font-family:'Inter',sans-serif;transition:background .15s ease, border-color .15s ease;
+  }
+  .ana-col:hover{background:rgba(139,92,246,0.10);border-color:var(--line);}
+  .ana-col.active{background:rgba(139,92,246,0.16);border-color:var(--violet);}
+  .ana-col-pts{font-size:11px;font-weight:700;color:var(--text);min-height:15px;}
+  .ana-bar-stage{
+    width:100%;max-width:34px;height:130px;background:var(--bg-0);border:1px solid var(--line);
+    border-radius:6px;position:relative;display:flex;align-items:flex-end;overflow:hidden;
+  }
+  .ana-bar-fill{width:100%;background:var(--violet);border-radius:4px 4px 0 0;transition:height .25s ease;}
+  .ana-bar-fill.hit{background:var(--good);}
+  .ana-target-line{
+    position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--warn);pointer-events:none;
+  }
+  .ana-col-lbl{font-size:11.5px;font-weight:600;color:var(--text);}
+  .ana-col-tgt{font-size:10px;color:var(--text-dim);}
+
+  .ana-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg-1);}
+  .ana-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:660px;}
+  .ana-table th{
+    text-align:left;padding:9px 10px;font-size:11.5px;font-weight:600;color:var(--text-dim);
+    border-bottom:1px solid var(--line);background:var(--bg-0);
+  }
+  .ana-table td{padding:8px 10px;border-bottom:1px solid rgba(53,42,88,0.55);color:var(--text);vertical-align:middle;}
+  .ana-table tr:last-child td{border-bottom:none;}
+  .ana-table tr.is-active-month td{background:rgba(139,92,246,0.08);}
+  .ana-tgt-in{
+    width:62px !important;padding:4px 6px !important;font-size:12px !important;text-align:center;font-weight:700;
+  }
+  .ana-badge{
+    display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap;
+  }
+  .ana-badge.hit{color:var(--good);background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.35);}
+  .ana-badge.prog{color:var(--violet-2);background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.35);}
+  .ana-badge.st-empty{color:var(--text-dim);background:var(--panel);border:1px solid var(--line);}
+  .ana-empty-notice{
+    padding:18px;border-radius:10px;background:var(--bg-1);border:1px dashed var(--line);
+    text-align:center;color:var(--text-dim);font-size:13px;line-height:1.55;
+  }
+
+  @media (max-width:760px){
+    .month-bar{grid-template-columns:repeat(4, minmax(0, 1fr));}
+    .ana-kpis{grid-template-columns:repeat(2, minmax(0, 1fr));}
+  }
+  @media (max-width:520px){
+    .month-bar{grid-template-columns:repeat(3, minmax(0, 1fr));}
+    .cal-cell{min-height:44px;padding:4px;}
+    .cal-day-pts{font-size:9.5px;}
+  }
+
+  /* --- Dropdown Saran Judul Kegiatan --- */
+  .title-suggest-menu{
+    position:fixed;z-index:160;display:none;flex-direction:column;gap:2px;
+    background:var(--panel-2);border:1px solid var(--violet);border-radius:10px;
+    padding:5px;box-shadow:0 14px 36px rgba(5,3,12,0.72);
+    max-height:248px;overflow-y:auto;box-sizing:border-box;
+  }
+  .title-suggest-menu.open{display:flex;}
+  .ts-head{
+    font-size:10.5px;font-weight:600;color:var(--text-dim);padding:3px 8px 5px;
+    border-bottom:1px solid rgba(53,42,88,0.65);margin-bottom:2px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .ts-item{
+    appearance:none;border:none;background:transparent;color:var(--text);
+    width:100%;text-align:left;font-family:'Inter',sans-serif;font-size:13px;
+    padding:8px 10px;border-radius:7px;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px;
+  }
+  .ts-item:hover, .ts-item.active{background:rgba(139,92,246,0.22);color:#fff;}
+  .ts-item-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;}
+  .ts-item mark{background:rgba(232,121,185,0.28);color:#fff;border-radius:3px;padding:0 2px;}
+  .ts-item-cnt{
+    font-size:11px;font-weight:600;color:var(--violet-2);background:rgba(139,92,246,0.14);
+    border:1px solid rgba(139,92,246,0.3);border-radius:99px;padding:1px 7px;flex:none;
+  }
+
+  .ana-page-meta{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 18px;
+  }
+  .ana-folder-chip{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+    color:var(--text);background:var(--panel);border:1px solid var(--line);
+    border-radius:9px;padding:6px 12px;
+  }
+  .ana-folder-chip.ok{border-color:rgba(74,222,128,0.4);color:var(--good);}
+
 </style>
 </head>
 <body>
@@ -811,7 +1153,7 @@
     <span class="fnav-icon">📅</span>
     <span class="fnav-label">Tanggal</span>
   </button>
-  <button type="button" class="fnav-btn" data-target="panelLokasi" title="Panel 2: Lokasi Unduhan">
+  <button type="button" class="fnav-btn" data-target="panelLokasi" title="Panel 2: Lokasi & Bulan Aktif">
     <span class="fnav-icon">📂</span>
     <span class="fnav-label">Lokasi</span>
   </button>
@@ -823,7 +1165,15 @@
     <span class="fnav-icon">📑</span>
     <span class="fnav-label">Bukti</span>
   </button>
+  <button type="button" class="fnav-btn" data-target="panelArsip" id="fnavArsip" title="Panel 5: Arsip, Target & Kalender Folder">
+    <span class="fnav-icon">🗂️</span>
+    <span class="fnav-label">Arsip</span>
+  </button>
   <div class="fnav-sep"></div>
+  <a class="fnav-btn" href="#analitik" title="Dashboard Analitik Tahunan (12 Bulan)">
+    <span class="fnav-icon">📊</span>
+    <span class="fnav-label">Analitik</span>
+  </a>
   <a class="fnav-btn" href="#bridge" title="Unduh & Pasang Ekstensi ESA Pamomong Bridge">
     <span class="fnav-icon">🧩</span>
     <span class="fnav-label">Bridge</span>
@@ -866,12 +1216,9 @@
         </div>
       </div>
       <div class="header-actions">
-        <a class="guide-link bridge-pill" href="#bridge" title="Unduh dan pasang Ekstensi ESA Pamomong Bridge">🧩 Ekstensi Bridge</a>
-        <a class="guide-link" href="#panduan" title="Buka tata cara penggunaan ESA">📖 Panduan penggunaan</a>
+        <div class="visit-stats" id="visitStats" style="margin-top:0;"></div>
       </div>
     </div>
-    <!-- <p class="sub">Tempel, upload, atau ambil screenshot — otomatis dinamai per tanggal, dilengkapi jam kegiatan dan judul, lalu dikompres di bawah 500&nbsp;KB. Semua diproses langsung di browser kamu — berkas hanya disimpan di lokasi yang kamu pilih.</p> -->
-    <div class="visit-stats" id="visitStats"></div>
   </header>
 
   <div class="panel" id="panelTanggal">
@@ -916,6 +1263,129 @@
     <p class="hint" id="storageHint"></p>
 
     <div class="folder-files" id="folderFilesSection" style="display:none;">
+      <div class="folder-org-bar" id="folderOrgBar">
+        <div class="org-mode-group" id="orgModeGroup">
+          <span class="org-mode-label">Struktur folder:</span>
+          <div class="seg-switch" role="radiogroup" aria-label="Struktur folder penyimpanan">
+            <button type="button" class="seg-btn active" id="btnModeYearly" role="radio" aria-checked="true" title="Pilih 1 folder induk tahun, subfolder otomatis 1. Januari s.d. 12. Desember">Folder Induk (Per Bulan)</button>
+            <button type="button" class="seg-btn" id="btnModeFlat" role="radio" aria-checked="false" title="Simpan berkas langsung di folder yang dipilih">Folder Langsung</button>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="#analitik" style="padding:6px 12px;font-size:12px;text-decoration:none;" title="Buka halaman khusus Dashboard Analitik Tahunan">📊 Dashboard Analitik</a>
+      </div>
+
+      <div id="monthBarWrap" style="display:none;">
+        <div class="month-bar" id="monthBar" role="tablist" aria-label="Pilih subfolder bulan"></div>
+        <div class="month-sub-hint" id="monthSubHint"></div>
+      </div>
+
+      <div class="folder-mini-bar" id="folderMiniBar">
+        <span id="folderMiniText">Capaian bulan ini: <b>0 / 100 poin</b> (0%) · 0 file</span>
+        <button type="button" class="preset-btn" id="btnJumpArsip">Lihat Kalender &amp; Arsip ↓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panelAmbil">
+    <div class="panel-head-row">
+      <div class="panel-title"><span class="n">3</span>Ambil Bukti</div>
+      <div class="mode-switch" role="radiogroup" aria-label="Pilih jenis bukti">
+        <button type="button" class="mode-opt active" data-mode="single" role="radio" aria-checked="true" title="1 screenshot = 1 bukti (JPEG) atau 1 file PDF langsung">
+          <span class="mo-ico">🖼️</span><span>Tunggal <small>(JPEG/PDF)</small></span>
+        </button>
+        <button type="button" class="mode-opt" data-mode="multi" role="radio" aria-checked="false" title="Gabung beberapa screenshot menjadi 1 berkas PDF">
+          <span class="mo-ico">📑</span><span>Multi halaman <small>(PDF)</small></span>
+        </button>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn btn-primary" id="btnUpload">📁 Upload Gambar / PDF</button>
+      <button class="btn btn-ghost" id="btnScreenCapture">🖥️ Ambil dari Layar</button>
+      <input type="file" id="fileInput" accept="image/*,.pdf,application/pdf" multiple hidden>
+    </div>
+
+    <div id="dropzone" role="button" tabindex="0" aria-label="Pilih atau seret gambar atau berkas PDF ke sini, atau tekan Ctrl+V untuk menempel screenshot">
+      Tekan <b>Ctrl+V</b> di mana saja pada halaman ini untuk menempel screenshot dari clipboard, atau seret file gambar / PDF ke sini.
+    </div>
+
+    <div class="capture-live" id="captureLive">
+      <video id="liveVideo" autoplay muted></video>
+      <div class="bar">
+        <button class="btn btn-primary" id="btnGrab">📸 Ambil Gambar</button>
+        <button class="btn btn-ghost" id="btnStopCapture">Selesai</button>
+      </div>
+    </div>
+
+    <div class="tray" id="tray" style="display:none;">
+      <div class="tray-head"><b>📑 Halaman PDF</b><span id="trayInfo"></span></div>
+      <div class="tray-empty" id="trayEmpty">Belum ada halaman. Ambil screenshot (Ctrl+V, Upload, atau Ambil dari Layar). Setiap gambar jadi satu halaman dan urutannya bisa diatur di sini.</div>
+      <div class="tray-pages" id="trayPages"></div>
+      <div class="tray-actions">
+        <button type="button" class="btn btn-primary" id="btnBuildPdf" disabled>✅ Selesai · Buat PDF</button>
+        <button type="button" class="btn btn-ghost" id="btnClearTray" disabled>🗑️ Kosongkan</button>
+      </div>
+    </div>
+
+    <p class="hint">Tips: Gunakan <b>Ctrl+V</b> atau <b>Upload Gambar / PDF</b> sebagai cara paling cepat dan stabil. "Ambil dari Layar" memerlukan izin berbagi layar browser.</p>
+  </div>
+
+  <div class="panel" id="panelDaftar">
+    <div class="panel-head-row">
+      <div class="panel-title"><span class="n">4</span>Daftar Bukti Dukung (<b id="itemCount">0</b>)</div>
+      <div class="panel-head-actions" id="daftarActions" style="display:none;">
+        <button type="button" class="btn btn-primary" id="btnSaveAll">💾 Simpan Semua</button>
+        <button type="button" class="btn btn-ghost" id="btnClearSaved" style="display:none;">🧹 Bersihkan yg Tersimpan</button>
+      </div>
+    </div>
+    <div class="grid" id="itemsGrid">
+      <div class="empty" id="emptyState">Belum ada bukti dukung. Tempel (Ctrl+V), upload, atau ambil screenshot di atas.</div>
+    </div>
+  </div>
+
+  <div class="panel" id="panelArsip" style="display:none;">
+    <div class="panel-title"><span class="n">5</span>Arsip, Target &amp; Kalender Folder</div>
+    <div id="viewMonthly">
+      <div class="target-card" id="monthTargetCard">
+        <div class="target-top">
+          <div class="target-summary" id="monthTargetSummary">Capaian bulan ini: <b>0 / 100 poin</b> (0%)</div>
+          <div class="target-controls">
+            <label for="monthTargetInput">Target bulan:</label>
+            <input type="number" id="monthTargetInput" class="target-input" min="1" max="999" step="1" value="100" aria-label="Target poin bulan ini">
+            <button type="button" class="preset-btn" data-target-preset="100" title="Atur target normal 100 poin">100 (Normal)</button>
+            <button type="button" class="preset-btn" data-target-preset="80" title="Atur target khusus 80 poin (misalnya bulan Ramadhan)">80 (Ramadhan)</button>
+          </div>
+        </div>
+        <div class="target-track" aria-hidden="true"><div class="target-fill" id="monthTargetFill" style="width:0%;"></div></div>
+        <div class="target-foot">
+          <span id="monthTargetStatus">Belum ada poin tercatat pada bulan ini.</span>
+          <span id="monthActiveDaysInfo">0 hari terisi eviden</span>
+        </div>
+      </div>
+
+      <div class="cal-card" id="monthCalendarCard">
+        <div class="cal-head">
+          <div class="cal-title">
+            <span id="calMonthTitle">Kalender Eviden</span>
+            <button type="button" class="preset-btn" id="btnToggleCalendar" aria-expanded="true">Sembunyikan</button>
+          </div>
+          <div class="cal-legend">
+            <span><i class="cal-swatch sw-ev"></i>Sudah ada eviden</span>
+            <span><i class="cal-swatch sw-empty"></i>Kosong</span>
+            <span><i class="cal-swatch sw-sel"></i>Filter aktif</span>
+          </div>
+        </div>
+        <div id="calBody">
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-selected-bar" id="calSelectedBar" style="display:none;">
+            <span id="calSelectedText"></span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="preset-btn" id="btnCalUseDate">Pakai untuk Tanggal Kegiatan</button>
+              <button type="button" class="preset-btn" id="btnCalClearFilter">Tampilkan Semua Tanggal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="folder-files-head">
         <span id="folderFilesCount">Isi folder</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -936,55 +1406,6 @@
         </div>
       </div>
       <div class="folder-total" id="folderTotal"></div>
-    </div>
-  </div>
-
-  <div class="panel" id="panelAmbil">
-    <div class="panel-title"><span class="n">3</span>Ambil Bukti</div>
-    <div class="mode-label" id="modeLabel">Pilih jenis bukti sebelum mulai mengambil screenshot:</div>
-    <div class="mode-switch" role="radiogroup" aria-labelledby="modeLabel">
-      <button type="button" class="mode-opt active" data-mode="single" role="radio" aria-checked="true">
-        <span class="mo-ico">🖼️</span><span><b>Tunggal</b><small>1 screenshot = 1 bukti (berkas JPEG)</small></span>
-      </button>
-      <button type="button" class="mode-opt" data-mode="multi" role="radio" aria-checked="false">
-        <span class="mo-ico">📑</span><span><b>Multi halaman</b><small>Beberapa screenshot = 1 bukti (satu berkas PDF)</small></span>
-      </button>
-    </div>
-    <div class="row">
-      <button class="btn btn-primary" id="btnScreenCapture">🖥️ Ambil dari Layar</button>
-      <button class="btn btn-ghost" id="btnUpload">📁 Upload File</button>
-      <input type="file" id="fileInput" accept="image/*" multiple hidden>
-    </div>
-
-    <div id="dropzone" role="button" tabindex="0" aria-label="Pilih atau seret gambar ke sini, atau tekan Ctrl+V untuk menempel screenshot">
-      Tekan <b>Ctrl+V</b> di mana saja pada halaman ini untuk menempel screenshot dari clipboard — atau seret file gambar ke sini.
-    </div>
-
-    <div class="capture-live" id="captureLive">
-      <video id="liveVideo" autoplay muted></video>
-      <div class="bar">
-        <button class="btn btn-primary" id="btnGrab">📸 Ambil Gambar</button>
-        <button class="btn btn-ghost" id="btnStopCapture">Selesai</button>
-      </div>
-    </div>
-
-    <div class="tray" id="tray" style="display:none;">
-      <div class="tray-head"><b>📑 Halaman PDF</b><span id="trayInfo"></span></div>
-      <div class="tray-empty" id="trayEmpty">Belum ada halaman. Ambil screenshot (Ctrl+V, Upload, atau Ambil dari Layar) — setiap gambar jadi satu halaman, urutannya bisa diatur di sini.</div>
-      <div class="tray-pages" id="trayPages"></div>
-      <div class="tray-actions">
-        <button type="button" class="btn btn-primary" id="btnBuildPdf" disabled>✅ Selesai — Buat PDF</button>
-        <button type="button" class="btn btn-ghost" id="btnClearTray" disabled>🗑️ Kosongkan</button>
-      </div>
-    </div>
-
-    <p class="hint">Catatan: "Ambil dari Layar" memakai izin berbagi layar browser — di beberapa tempat preview mungkin dibatasi. Kalau gagal atau ditolak, gunakan Tempel (Ctrl+V) atau Upload sebagai cara paling stabil.</p>
-  </div>
-
-  <div class="panel" id="panelDaftar">
-    <div class="panel-title"><span class="n">4</span>Daftar Bukti Dukung (<b id="itemCount">0</b>)</div>
-    <div class="grid" id="itemsGrid">
-      <div class="empty" id="emptyState">Belum ada bukti dukung. Tempel, upload, atau ambil screenshot di atas.</div>
     </div>
   </div>
 
@@ -1012,8 +1433,10 @@
       <button type="button" data-guide-target="g-persiapan">Persiapan awal</button>
       <button type="button" data-guide-target="g-harian">Langkah harian</button>
       <button type="button" data-guide-target="g-kelola">Mengelola berkas tersimpan</button>
+      <button type="button" data-guide-target="g-analitik">Analitik &amp; kalender</button>
       <button type="button" data-guide-target="g-masalah">Masalah umum</button>
       <button type="button" data-guide-target="g-pintasan">Pintasan keyboard</button>
+      <a href="#analitik">Dashboard Analitik →</a>
       <a href="#bridge">Ekstensi Pamomong →</a>
     </nav>
   </header>
@@ -1028,7 +1451,7 @@
         <h3>Tentukan folder penyimpanan</h3>
         <p>Di panel <b>Lokasi Unduhan</b>, klik <span class="ui">📂 Atur Folder Unduhan</span>, pilih folder tempat bukti akan disimpan, lalu setujui izin yang diminta browser (izin mengubah berkas di folder itu).</p>
         <p>Berhasil jika label berubah hijau menjadi nama folder dan muncul tabel <b>Isi folder</b>. Setelah itu semua berkas langsung masuk ke folder tersebut tanpa dialog <i>Simpan sebagai</i>.</p>
-        <div class="gtip"><b>Saran:</b> buat folder khusus, misalnya <i>Bukti Dukung Oktober 2026</i>, satu folder per bulan. Kalau folder itu berada di dalam <i>Google Drive for desktop</i> atau <i>OneDrive</i> yang sudah tersinkron di komputer, berkasnya otomatis ikut ter-upload ke cloud.</div>
+        <div class="gtip"><b>Saran:</b> buat satu folder induk per tahun (misalnya <i>Bukti Dukung 2026</i>). Pada mode <b>Folder Induk (Per Bulan)</b>, ESA otomatis menata subfolder <i>1. Januari</i> s.d. <i>12. Desember</i>, menampilkan <b>Kalender Eviden</b>, memantau target poin bulanan (default 100 poin, bisa diubah misal 80 poin saat Ramadhan), serta menyajikan <b>Dashboard Analitik Tahunan</b>. Kalau folder induk tersebut berada di dalam <i>Google Drive for desktop</i> atau <i>OneDrive</i> yang tersinkron di komputer, seluruh berkas otomatis ikut ter-upload ke cloud.</div>
         <div class="gwarn"><b>Catatan:</b> browser bisa menolak folder induk tertentu (misalnya Downloads, Documents, atau Desktop langsung). Kalau muncul penolakan, buat subfolder baru di dalamnya dan pilih subfolder itu.</div>
       </div>
     </div>
@@ -1090,7 +1513,7 @@
         <h3>Ambil bukti (pilih salah satu cara)</h3>
         <div class="gmini">
           <div><b>① Tempel dari clipboard</b>Ambil screenshot (Windows: <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> atau <kbd>PrtScn</kbd>; Mac: <kbd>⌘</kbd>+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>4</kbd>), buka tab ESA, lalu tekan <kbd>Ctrl</kbd>+<kbd>V</kbd> di mana saja pada halaman.</div>
-          <div><b>② Upload berkas</b>Klik <span class="ui">📁 Upload File</span> atau seret berkas gambar ke kotak putus-putus. Bisa memilih banyak gambar sekaligus.</div>
+          <div><b>② Upload berkas</b>Klik <span class="ui">📁 Upload Gambar / PDF</span> atau seret berkas gambar maupun PDF ke kotak putus-putus. PDF &le; 500 KB dipertahankan utuh (termasuk teks dan TTE), sedangkan PDF &gt; 500 KB otomatis dikompres &le; 500 KB.</div>
           <div><b>③ Ambil dari layar</b>Klik <span class="ui">🖥️ Ambil dari Layar</span>, pilih layar/jendela/tab yang dibagikan, lalu klik <span class="ui">📸 Ambil Gambar</span> setiap kali perlu. Klik <span class="ui">Selesai</span> untuk berhenti berbagi.</div>
         </div>
         <p>Setiap gambar muncul sebagai kartu di <b>Daftar Bukti Dukung</b>. ESA otomatis mengubahnya menjadi JPEG asli dan memperkecilnya sampai ≤ 500&nbsp;KB. Label ukuran berwarna <b>hijau</b> berarti sudah sesuai batas.</p>
@@ -1104,7 +1527,7 @@
         <ul>
           <li><b>Nomor</b> (angka setelah titik): sudah terisi otomatis; ubah hanya bila perlu.</li>
           <li><b>Jam Mulai</b> dan <b>Jam Selesai</b>: ketik jam dan menit dalam format 24 jam, misalnya <i>8</i> dan <i>0</i> untuk 08:00, atau <i>13</i> dan <i>30</i> untuk 13:30. Tidak ada AM/PM.</li>
-          <li><b>Judul kegiatan</b>: tulis sama dengan judul di e-Kinerja, karena akan menjadi bagian nama berkas.</li>
+          <li><b>Judul kegiatan</b>: tulis sama dengan judul di e-Kinerja, karena akan menjadi bagian nama berkas. Saat mengetik, ESA otomatis menampilkan <b>saran judul kegiatan</b> dari riwayat judul yang pernah kamu simpan di folder maupun sesi sebelumnya (pilih dengan klik atau tombol panah <kbd>↓</kbd>/<kbd>↑</kbd> lalu <kbd>Enter</kbd>).</li>
         </ul>
         <p><b>Durasi</b> dan <b>Poin</b> terhitung otomatis. Aturannya: 60 menit = 1 poin, jadi 90 menit = 1,5 poin dan 45 menit = 0,75 poin. Kotak jam berwarna oranye berarti jam selesai sama dengan atau lebih awal dari jam mulai — periksa lagi.</p>
         <div class="gtip"><b>Catatan:</b> karakter yang tidak boleh ada di nama berkas (<code>\ / : * ? " &lt; &gt; |</code> dan <code>·</code>) otomatis diganti tanda <code>-</code>. Jam yang dikosongkan akan tampil sebagai <code>--.--</code> pada nama berkas.</div>
@@ -1130,7 +1553,7 @@
       <div class="num">6</div>
       <div>
         <h3>Simpan berkas</h3>
-        <p>Klik <span class="ui">⬇️ Unduh</span> pada satu kartu, atau <span class="ui">⬇️ Unduh Semua</span> di bilah bawah untuk semua kartu. Dengan folder terpilih, berkas langsung masuk ke folder itu dan kartu bertanda <b>✓ tersimpan ke folder</b>.</p>
+        <p>Klik <span class="ui">💾 Simpan ke Folder</span> (atau tekan <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) pada satu kartu, atau klik <span class="ui">💾 Simpan Semua</span> di kanan atas Panel 4 untuk menyimpan seluruh antrean sekaligus. Setelah tersimpan, kartu bertanda <b>✓ tersimpan ke folder</b> dan bisa dibersihkan dari antrean dengan <span class="ui">🧹 Bersihkan yg Tersimpan</span>.</p>
         <p>Nama berkas dibuat otomatis dengan pola berikut:</p>
         <code class="fname"><span class="f1">25</span>.<span class="f2">2</span> - <span class="f3">08.00-09.30</span> - <span class="f4">Rapat Koordinasi Renja</span>.jpg</code>
         <div class="flegend">
@@ -1174,8 +1597,52 @@
     </div>
   </section>
 
+  <section class="gsec" id="g-analitik">
+    <h2><span class="gn">D</span>Kalender eviden, target bulanan, &amp; dashboard analitik</h2>
+    <p class="gintro">Semua ringkasan dihitung langsung dari berkas nyata di folder pilihanmu (100% lokal di browser, tanpa server). Gunakan mode <b>Folder Induk (Per Bulan)</b> untuk pengalaman lengkap selama satu tahun.</p>
+
+    <div class="gstep">
+      <div class="num">1</div>
+      <div>
+        <h3>Struktur folder induk tahunan</h3>
+        <p>Cukup pilih <b>1 folder induk per tahun</b> (misalnya <i>Bukti Dukung 2026</i>). ESA menyediakan 12 tombol bulan di Panel 2 dan otomatis membuat subfolder berurutan saat kamu menyimpan bukti pertama di bulan tersebut: <code>1. Januari</code>, <code>2. Februari</code>, sampai <code>12. Desember</code>.</p>
+        <p>Jika masih ingin memakai satu folder bulanan datar seperti versi sebelumnya, klik <span class="ui">Folder Langsung</span> pada bilah struktur folder.</p>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">2</div>
+      <div>
+        <h3>Target poin bulanan (default 100, Ramadhan 80)</h3>
+        <p>Di atas kalender terdapat bar progres capaian poin bulan aktif. Nilai bawaannya <b>100 poin</b> per bulan, dan bisa diubah per bulan langsung pada kolom target atau tombol cepat <span class="ui">100 (Normal)</span> dan <span class="ui">80 (Ramadhan)</span>. Pengaturan target tersimpan otomatis di perangkatmu.</p>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">3</div>
+      <div>
+        <h3>Kalender eviden bulanan</h3>
+        <p>Kalender menampilkan tanggal Minggu sampai Sabtu untuk bulan aktif. Tanggal berwarna <b>hijau</b> menandakan sudah ada bukti dukung (lengkap dengan jumlah berkas dan poin hari itu), sehingga kamu langsung melihat hari kerja mana yang masih kosong.</p>
+        <p>Klik tanggal mana saja untuk menyaring tabel <b>Isi folder</b>, lalu klik <span class="ui">Pakai untuk Tanggal Kegiatan</span> bila ingin langsung melengkapi eviden pada tanggal tersebut.</p>
+      </div>
+    </div>
+
+    <div class="gstep">
+      <div class="num">4</div>
+      <div>
+        <h3>Dashboard Analitik Tahunan (halaman <a href="#analitik">#analitik</a>)</h3>
+        <p>Buka menu <span class="ui">📊 Analitik</span> di panel navigasi samping (di atas menu Bridge) untuk memantau capaian 12 bulan tanpa mengganggu layar ambil bukti dukung:</p>
+        <ul>
+          <li><b>Ringkasan tahunan:</b> total poin dibanding total target setahun, jumlah bulan yang mencapai target, total berkas, dan total hari aktif terisi eviden.</li>
+          <li><b>Grafik batang 12 bulan:</b> membandingkan capaian tiap bulan terhadap garis target masing-masing bulan (misalnya 80 poin di bulan Ramadhan dan 100 poin di bulan biasa). Klik batang bulan untuk langsung kembali ke folder dan kalender bulan tersebut.</li>
+          <li><b>Tabel rekap &amp; Export Excel Tahunan:</b> ubah target tiap bulan langsung di tabel, lalu klik <span class="ui">📊 Export Excel Tahunan</span> untuk menyimpan berkas <code>rekap-tahunan-esa-{tahun}.xlsx</code> ke folder induk tahun.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="gsec" id="g-masalah">
-    <h2><span class="gn">D</span>Masalah umum &amp; solusinya</h2>
+    <h2><span class="gn">E</span>Masalah umum &amp; solusinya</h2>
     <p class="gintro">Klik pertanyaan untuk melihat jawabannya.</p>
 
     <details class="gfaq">
@@ -1231,9 +1698,11 @@
   </section>
 
   <section class="gsec" id="g-pintasan">
-    <h2><span class="gn">E</span>Pintasan keyboard</h2>
+    <h2><span class="gn">F</span>Pintasan keyboard</h2>
     <table class="gkeys">
       <tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>Menempel screenshot dari clipboard sebagai bukti baru (di mana saja pada halaman ESA)</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Langsung menyimpan bukti dukung dari kartu yang sedang diisi</td></tr>
+      <tr><td><kbd>↓</kbd> <kbd>↑</kbd>, <kbd>Enter</kbd></td><td>Memilih saran judul kegiatan otomatis saat mengetik pada kolom Judul Kegiatan</td></tr>
       <tr><td><kbd>Esc</kbd></td><td>Menutup pratinjau gambar atau editor sensor</td></tr>
       <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Pindah ke gambar sebelumnya / berikutnya saat pratinjau terbuka</td></tr>
       <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Mengurungkan area sensor terakhir di editor</td></tr>
@@ -1244,6 +1713,31 @@
   </section>
 
   <div class="guide-end"><a class="btn btn-primary" href="#">Mulai pakai ESA →</a></div>
+</main>
+
+<main class="analytics-page" id="analyticsPage" aria-label="Dashboard Analitik Tahunan ESA">
+  <div class="guide-toolbar">
+    <a class="btn btn-ghost" href="#">← Kembali ke ESA</a>
+    <div class="bridge-toolbar-right">
+      <button type="button" class="btn btn-ghost" id="btnRefreshAnalytics">🔄 Pindai Ulang 12 Bulan</button>
+      <button type="button" class="btn btn-primary" id="btnExportYearExcel">📊 Export Excel Tahunan</button>
+      <a class="btn btn-ghost" href="#panduan">📖 Panduan</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="eyebrow">Analitik · ESA</div>
+    <h1 class="guide-title" id="anaTitle">Dashboard Analitik Tahunan</h1>
+    <p class="guide-lead">Ringkasan capaian poin, jumlah bukti dukung, dan hari aktif dari 12 subfolder bulan (1. Januari s.d. 12. Desember) yang dihitung langsung di browser dari folder induk tahunanmu.</p>
+    <div class="ana-page-meta">
+      <span class="ana-folder-chip" id="anaFolderChip">Folder induk belum dipilih</span>
+      <button type="button" class="btn btn-ghost" id="btnAnaConnectFolder" style="padding:6px 12px;font-size:12px;">📂 Pilih / Aktifkan Folder</button>
+    </div>
+  </header>
+
+  <div id="anaContent"></div>
+
+  <div class="guide-end"><a class="btn btn-primary" href="#">← Kembali ke ESA</a></div>
 </main>
 
 <main class="bridge-page" id="bridgePage" aria-label="Ekstensi ESA Pamomong Bridge">
@@ -1445,6 +1939,9 @@
   <div class="editor-foot"><b>Seret pada gambar</b> untuk menandai area yang mau disensor (NIK, nama, nomor rekening, dll.). <b>⬛ Blok hitam</b> paling aman untuk teks kecil — blur dan pixel pada area yang lebar kadang masih bisa ditebak. Hasil disimpan sebagai gambar baru: bagian yang disensor benar-benar diganti, tidak bisa dipulihkan dari file hasilnya.</div>
 </div>
 
+<div class="title-suggest-menu" id="titleSuggestMenu" role="listbox" aria-label="Saran judul kegiatan"></div>
+<div class="esa-toast-stack" id="esaToastStack" aria-live="polite" aria-atomic="false"></div>
+
 <script>
 // Halaman ini juga menjadi tujuan redirect login Microsoft (jendela popup).
 // Di mode itu cukup kirim kode login ke jendela utama, tanpa memuat aplikasi.
@@ -1473,7 +1970,14 @@ const seqPreview = document.getElementById('seqPreview');
 const itemsGrid = document.getElementById('itemsGrid');
 const emptyState = document.getElementById('emptyState');
 const itemCount = document.getElementById('itemCount');
-/* batch buttons removed */
+const panelArsip = document.getElementById('panelArsip');
+const fnavArsip = document.getElementById('fnavArsip');
+const folderMiniText = document.getElementById('folderMiniText');
+const btnJumpArsip = document.getElementById('btnJumpArsip');
+const daftarActions = document.getElementById('daftarActions');
+const btnSaveAll = document.getElementById('btnSaveAll');
+const btnClearSaved = document.getElementById('btnClearSaved');
+const esaToastStack = document.getElementById('esaToastStack');
 const dropzone = document.getElementById('dropzone');
 const fileInput = document.getElementById('fileInput');
 const btnUpload = document.getElementById('btnUpload');
@@ -1543,6 +2047,7 @@ function setToday(){
   dateInput.value = todayStr();
   dateManual = false;
   updateDateLabel();
+  if(typeof syncPeriodFromDateInput === 'function') syncPeriodFromDateInput();
   updateSeqPreview();
 }
 // Kalau halaman dibiarkan terbuka lintas hari dan tanggal belum diubah manual, ikut berganti ke hari ini
@@ -1552,6 +2057,7 @@ function syncTodayIfNeeded(){
 dateInput.addEventListener('change', () => {
   dateManual = dateInput.value !== todayStr();
   updateDateLabel();
+  if(typeof syncPeriodFromDateInput === 'function') syncPeriodFromDateInput();
   updateSeqPreview();
 });
 btnToday.addEventListener('click', setToday);
@@ -1681,9 +2187,9 @@ function updateTimeWarnUI(entry, fromInput){
   if(ptag) ptag.textContent = pointLabel(entry.startTime, entry.endTime);
 }
 
-async function compressImage(blob, maxBytes){
+async function compressImage(blob, maxBytes, minWidth = 640){
   const bitmap = await createImageBitmap(blob);
-  const MIN_WIDTH = 640; // jangan diperkecil lebih dari ini, biar tetap terbaca & tidak dianggap gambar tidak valid
+  const MIN_WIDTH = Math.max(320, minWidth || 640); // batas minimum lebar agar teks tetap terbaca & valid
   let scale = 1;
   let quality = 0.9;
   let result = blob;
@@ -1694,6 +2200,8 @@ async function compressImage(blob, maxBytes){
     const canvas = document.createElement('canvas');
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
     ctx.drawImage(bitmap, 0, 0, w, h);
     result = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
     if(result.size <= maxBytes) break;
@@ -1706,27 +2214,165 @@ async function compressImage(blob, maxBytes){
   return result;
 }
 
+function showToast(message, variant = 'info', duration = 2600){
+  if(!esaToastStack || !message) return;
+  const el = document.createElement('div');
+  el.className = 'esa-toast' + (variant ? ' ' + variant : '');
+  el.textContent = message;
+  esaToastStack.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity .18s ease';
+    setTimeout(() => el.remove(), 200);
+  }, duration);
+}
+
+function getLastEndTimeForDay(day, excludeEntryId){
+  const toMins = t => {
+    if(!t || !/^\d{2}:\d{2}$/.test(t)) return -1;
+    const [h, m] = t.split(':').map(Number);
+    return h * 60 + m;
+  };
+  let bestMins = -1;
+  (folderFilesCache || []).forEach(f => {
+    if(f.day === day && f.end){
+      const m = toMins(f.end);
+      if(m > bestMins) bestMins = m;
+    }
+  });
+  (entries || []).forEach(e => {
+    if(e.day === day && e.id !== excludeEntryId && e.endTime){
+      const m = toMins(e.endTime);
+      if(m > bestMins) bestMins = m;
+    }
+  });
+  if(bestMins < 0) return '';
+  const nextMins = Math.min(23 * 60 + 59, bestMins + 1);
+  return `${pad2(Math.floor(nextMins / 60))}:${pad2(nextMins % 60)}`;
+}
+
+function updateCardFilenamePreview(entry, cardEl){
+  const card = cardEl || itemsGrid.querySelector(`.item[data-entry-id="${entry.id}"]`);
+  const code = card && card.querySelector('.fnPreviewCode');
+  if(code) code.textContent = buildFilename(entry);
+}
+
+function focusNewEntryCard(entryId){
+  requestAnimationFrame(() => {
+    const card = itemsGrid.querySelector(`.item[data-entry-id="${entryId}"]`);
+    if(!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const startH = card.querySelector('.startH');
+    if(startH){
+      startH.focus({ preventScroll: true });
+      startH.select();
+    }
+  });
+}
+
+function updateDaftarBatchUI(){
+  if(!daftarActions || !btnSaveAll || !btnClearSaved) return;
+  if(!entries.length){
+    daftarActions.style.display = 'none';
+    return;
+  }
+  daftarActions.style.display = 'flex';
+  const unsaved = entries.filter(e => !e.savedToFolder && !e.processing);
+  const savedCount = entries.filter(e => e.savedToFolder).length;
+  btnSaveAll.style.display = unsaved.length ? 'inline-flex' : 'none';
+  btnSaveAll.disabled = unsaved.length === 0;
+  btnSaveAll.textContent = storage
+    ? `💾 Simpan Semua (${unsaved.length})`
+    : `⬇️ Unduh Semua (${unsaved.length})`;
+  btnClearSaved.style.display = savedCount > 0 ? 'inline-flex' : 'none';
+  btnClearSaved.textContent = `🧹 Bersihkan yg Tersimpan (${savedCount})`;
+}
+
+function applyQuickDuration(entry, addMins, cardEl){
+  let startTotal = null;
+  if(entry.startTime && /^\d{2}:\d{2}$/.test(entry.startTime)){
+    const [sh, sm] = entry.startTime.split(':').map(Number);
+    startTotal = sh * 60 + sm;
+  } else {
+    const now = new Date();
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+    startTotal = Math.max(0, nowMins - addMins);
+  }
+  const endTotal = Math.min(23 * 60 + 59, startTotal + addMins);
+  const sh = pad2(Math.floor(startTotal / 60));
+  const sm = pad2(startTotal % 60);
+  const eh = pad2(Math.floor(endTotal / 60));
+  const em = pad2(endTotal % 60);
+  entry.startH = sh; entry.startM = sm;
+  entry.endH = eh; entry.endM = em;
+  entry.startTime = combineTime(sh, sm);
+  entry.endTime = combineTime(eh, em);
+
+  const card = cardEl || itemsGrid.querySelector(`.item[data-entry-id="${entry.id}"]`);
+  if(card){
+    const sH = card.querySelector('.startH'); if(sH) sH.value = sh;
+    const sM = card.querySelector('.startM'); if(sM) sM.value = sm;
+    const eH = card.querySelector('.endH'); if(eH) eH.value = eh;
+    const eM = card.querySelector('.endM'); if(eM) eM.value = em;
+    updateTimeWarnUI(entry, eM || sH);
+    updateCardFilenamePreview(entry, card);
+    const titleInp = card.querySelector('.titleInput');
+    if(titleInp && !entry.title.trim()) titleInp.focus();
+  }
+}
+
 function renderItems(){
+  let prevFocus = null;
+  const ae = document.activeElement;
+  if(ae && itemsGrid.contains(ae) && ae.dataset && ae.dataset.id){
+    const cls = ['startH','startM','endH','endM','titleInput','seqInput'].find(c => ae.classList.contains(c));
+    if(cls){
+      prevFocus = {
+        id: ae.dataset.id,
+        cls,
+        selStart: typeof ae.selectionStart === 'number' ? ae.selectionStart : null,
+        selEnd: typeof ae.selectionEnd === 'number' ? ae.selectionEnd : null
+      };
+    }
+  }
   itemsGrid.querySelectorAll('.item').forEach(el => el.remove());
   emptyState.style.display = entries.length ? 'none' : 'block';
 
   entries.forEach(entry => {
     const el = document.createElement('div');
     el.className = 'item';
+    el.dataset.entryId = String(entry.id);
     const sizeClass = entry.processing ? 'size-processing'
       : entry.sizeBytes <= MAX_BYTES ? 'size-ok' : 'size-warn';
-    const sizeLabel = entry.processing ? 'mengompres…' : fmtSize(entry.sizeBytes);
+    const sizeLabel = entry.processing ? (entry.statusText || 'mengompres…') : fmtSize(entry.sizeBytes);
     const savedTag = entry.savedToFolder ? '<span class="saved-tag">✓ tersimpan ke folder</span>' : '';
     const timeCheck = validateEntryTime(entry);
     const timeWarn = !timeCheck.valid ? 'time-warn' : '';
     const warnDisplay = !timeCheck.valid ? 'style="display:block;"' : 'style="display:none;"';
     const warnText = timeCheck.message || '';
-    const downloadDisabled = !timeCheck.valid ? 'disabled title="' + escHtml(timeCheck.message) + '"' : '';
+    const downloadDisabled = (!timeCheck.valid || entry.processing)
+      ? 'disabled title="' + escHtml(entry.processing ? 'Tunggu proses kompresi selesai.' : timeCheck.message) + '"'
+      : '';
+    const isPdf = entry.kind === 'pdf';
+    const pageCount = (entry.pages && entry.pages.length) || 0;
+    const thumbTitle = entry.processing ? 'Sedang memproses berkas'
+      : isPdf ? (entry.rawPdf ? 'Klik untuk membuka berkas PDF di tab baru' : 'Klik untuk melihat semua halaman')
+      : 'Klik untuk memperbesar';
+    const thumbContent = (isPdf && (!entry.url || entry.rawPdf))
+      ? `<div class="thumb-pdf"><span class="pdf-ico">📄</span><span>${entry.processing ? 'PROSES' : 'PDF'}</span></div>`
+      : `${isPdf && pageCount ? `<span class="pg-badge">📑 ${pageCount} hal.</span>` : ''}<img src="${entry.url}" alt="">`;
+    const pdfTagHtml = !isPdf ? ''
+      : entry.processing ? `<span class="pdf-tag" title="Sedang mengompres berkas PDF">📑 Memproses PDF…</span>`
+      : entry.rawPdf ? `<span class="pdf-tag" title="Berkas PDF asli (sudah <= 500 KB), teks dan tanda tangan digital tetap utuh">📑 PDF asli</span>`
+      : `<span class="pdf-tag" title="Satu berkas PDF berisi ${pageCount} halaman">📑 PDF · ${pageCount} halaman</span>`;
+    const lastEnd = getLastEndTimeForDay(entry.day, entry.id);
+    const saveBtnLabel = storage
+      ? (entry.savedToFolder ? '💾 Simpan Ulang' : '💾 Simpan ke Folder')
+      : '⬇️ Unduh';
 
     el.innerHTML = `
-      <div class="thumb" data-id="${entry.id}" role="button" tabindex="0" title="${entry.kind === 'pdf' ? 'Klik untuk melihat semua halaman' : 'Klik untuk memperbesar'}" aria-label="${entry.kind === 'pdf' ? 'Lihat halaman PDF' : 'Perbesar pratinjau bukti'} ${entry.day}.${entry.seq}">
-        ${entry.kind === 'pdf' ? `<span class="pg-badge">📑 ${entry.pages.length} hal.</span>` : ''}
-        <img src="${entry.url}" alt="">
+      <div class="thumb" data-id="${entry.id}" role="button" tabindex="0" title="${thumbTitle}" aria-label="${isPdf ? 'Lihat berkas PDF' : 'Perbesar pratinjau bukti'} ${entry.day}.${entry.seq}">
+        ${thumbContent}
       </div>
       <div class="item-body">
         <div class="item-top">
@@ -1734,7 +2380,7 @@ function renderItems(){
             <span class="day-part">${entry.day}.</span>
             <input type="number" min="1" class="seqInput" data-id="${entry.id}" value="${entry.seq}">
           </div>
-          ${entry.kind === 'pdf' ? `<span class="pdf-tag" title="Satu berkas PDF berisi beberapa halaman">📑 PDF · ${entry.pages.length} halaman</span>` : ''}
+          ${pdfTagHtml}
           ${entry.censored ? `<span class="censor-tag" title="Area sensitif sudah diganti pada gambar ini">🛡️ ${entry.censored} area disensor</span>` : ''}
           <span class="size-tag ${sizeClass}">${sizeLabel}</span>
         </div>
@@ -1762,17 +2408,30 @@ function renderItems(){
           <div class="field">
             <label>Poin</label>
             <div class="point-tag">${pointLabel(entry.startTime, entry.endTime)}</div>
-            </div>
           </div>
-          <div class="time-warn-msg" role="status" ${warnDisplay}>${escHtml(warnText)}</div>
-          <input type="text" placeholder="Judul kegiatan…" value="${entry.title.replace(/"/g,'&quot;')}" data-id="${entry.id}" class="titleInput" aria-label="Judul kegiatan">
+        </div>
+        <div class="time-quick-row">
+          <span class="tchip-label">Isi cepat:</span>
+          ${lastEnd ? `<button type="button" class="tchip tchip-cont btnContTime" data-id="${entry.id}" data-time="${lastEnd}" title="Lanjut dari jam selesai bukti sebelumnya">⏱ Mulai ${lastEnd}</button>` : ''}
+          <button type="button" class="tchip btnQuickDur" data-id="${entry.id}" data-mins="30" title="Atur durasi 30 menit">+30m</button>
+          <button type="button" class="tchip btnQuickDur" data-id="${entry.id}" data-mins="60" title="Atur durasi 1 jam (1 poin)">+1j</button>
+          <button type="button" class="tchip btnQuickDur" data-id="${entry.id}" data-mins="90" title="Atur durasi 1,5 jam (1,5 poin)">+1,5j</button>
+          <button type="button" class="tchip btnQuickDur" data-id="${entry.id}" data-mins="120" title="Atur durasi 2 jam (2 poin)">+2j</button>
+        </div>
+        <div class="time-warn-msg" role="status" ${warnDisplay}>${escHtml(warnText)}</div>
+        <input type="text" placeholder="Judul kegiatan…" value="${entry.title.replace(/"/g,'&quot;')}" data-id="${entry.id}" class="titleInput" autocomplete="off" aria-label="Judul kegiatan" aria-autocomplete="list" aria-controls="titleSuggestMenu">
+        <div class="filename-preview" title="Pratinjau nama berkas yang akan disimpan">
+          <span>Nama berkas:</span>
+          <code class="fnPreviewCode">${escHtml(buildFilename(entry))}</code>
+        </div>
         <div class="item-actions">
-          <button class="btn btn-ghost btnDownloadOne" data-id="${entry.id}" ${downloadDisabled}>⬇️ Unduh</button>
-          ${entry.kind === 'pdf'
-            ? `<button class="btn btn-ghost btnEditPages" data-id="${entry.id}" title="Kembalikan ke baki untuk menambah, menghapus, mengurutkan, atau menyensor halaman">📑 Ubah halaman</button>`
+          <button class="btn btn-primary btnDownloadOne" data-id="${entry.id}" ${downloadDisabled}>${saveBtnLabel}</button>
+          ${isPdf
+            ? `<button class="btn btn-ghost btnEditPages" data-id="${entry.id}" ${entry.processing ? 'disabled' : ''} title="Kembalikan ke baki untuk menambah, menghapus, mengurutkan, atau menyensor halaman">${entry.rawPdf ? '📑 Ubah / Sensor' : '📑 Ubah halaman'}</button>`
             : `<button class="btn btn-ghost btnCensor" data-id="${entry.id}" ${entry.processing ? 'disabled' : ''} title="Blur / sensor area sensitif (NIK, nama, nomor, dll.)">🛡️ Sensor</button>`}
           <button class="btn btn-danger btnRemove" data-id="${entry.id}">Hapus</button>
           ${savedTag}
+          <span class="kbd-hint">Ctrl+Enter simpan</span>
         </div>
       </div>
     `;
@@ -1780,11 +2439,16 @@ function renderItems(){
   });
 
   if(itemCount) itemCount.textContent = entries.length;
+  updateDaftarBatchUI();
 
   itemsGrid.querySelectorAll('.titleInput').forEach(inp => {
     inp.addEventListener('input', e => {
+      e.target.classList.remove('input-warn');
       const entry = entries.find(x => x.id === Number(e.target.dataset.id));
-      if(entry) entry.title = e.target.value;
+      if(entry){
+        entry.title = e.target.value;
+        updateCardFilenamePreview(entry, e.target.closest('.item'));
+      }
     });
   });
   itemsGrid.querySelectorAll('.seqInput').forEach(inp => {
@@ -1793,31 +2457,107 @@ function renderItems(){
       if(entry){
         const v = parseInt(e.target.value, 10);
         entry.seq = isNaN(v) || v < 1 ? 1 : v;
+        updateCardFilenamePreview(entry, e.target.closest('.item'));
       }
     });
   });
   itemsGrid.querySelectorAll('.startH').forEach(inp => {
     inp.addEventListener('input', e => {
       const entry = entries.find(x => x.id === Number(e.target.dataset.id));
-      if(entry){ entry.startH = e.target.value; entry.startTime = combineTime(entry.startH, entry.startM); updateTimeWarnUI(entry, e.target); if(e.target.value.length >= 2){ const m = e.target.closest('.time-row')?.querySelector('.startM'); if(m){ m.focus(); m.select(); } } }
+      if(entry){
+        entry.startH = e.target.value;
+        entry.startTime = combineTime(entry.startH, entry.startM);
+        updateTimeWarnUI(entry, e.target);
+        updateCardFilenamePreview(entry, e.target.closest('.item'));
+        if(e.target.value.length >= 2){
+          const m = e.target.closest('.time-row')?.querySelector('.startM');
+          if(m){ m.focus(); m.select(); }
+        }
+      }
     });
   });
   itemsGrid.querySelectorAll('.startM').forEach(inp => {
     inp.addEventListener('input', e => {
       const entry = entries.find(x => x.id === Number(e.target.dataset.id));
-      if(entry){ entry.startM = e.target.value; entry.startTime = combineTime(entry.startH, entry.startM); updateTimeWarnUI(entry, e.target); }
+      if(entry){
+        entry.startM = e.target.value;
+        entry.startTime = combineTime(entry.startH, entry.startM);
+        updateTimeWarnUI(entry, e.target);
+        updateCardFilenamePreview(entry, e.target.closest('.item'));
+        if(e.target.value.length >= 2){
+          const eh = e.target.closest('.time-row')?.querySelector('.endH');
+          if(eh){ eh.focus(); eh.select(); }
+        }
+      }
     });
   });
   itemsGrid.querySelectorAll('.endH').forEach(inp => {
     inp.addEventListener('input', e => {
       const entry = entries.find(x => x.id === Number(e.target.dataset.id));
-      if(entry){ entry.endH = e.target.value; entry.endTime = combineTime(entry.endH, entry.endM); updateTimeWarnUI(entry, e.target); if(e.target.value.length >= 2){ const m = e.target.closest('.time-row')?.querySelector('.endM'); if(m){ m.focus(); m.select(); } } }
+      if(entry){
+        entry.endH = e.target.value;
+        entry.endTime = combineTime(entry.endH, entry.endM);
+        updateTimeWarnUI(entry, e.target);
+        updateCardFilenamePreview(entry, e.target.closest('.item'));
+        if(e.target.value.length >= 2){
+          const m = e.target.closest('.time-row')?.querySelector('.endM');
+          if(m){ m.focus(); m.select(); }
+        }
+      }
     });
   });
   itemsGrid.querySelectorAll('.endM').forEach(inp => {
     inp.addEventListener('input', e => {
       const entry = entries.find(x => x.id === Number(e.target.dataset.id));
-      if(entry){ entry.endM = e.target.value; entry.endTime = combineTime(entry.endH, entry.endM); updateTimeWarnUI(entry, e.target); }
+      if(entry){
+        entry.endM = e.target.value;
+        entry.endTime = combineTime(entry.endH, entry.endM);
+        updateTimeWarnUI(entry, e.target);
+        updateCardFilenamePreview(entry, e.target.closest('.item'));
+        if(e.target.value.length >= 2){
+          const titleInp = e.target.closest('.item')?.querySelector('.titleInput');
+          if(titleInp){ titleInp.focus(); }
+        }
+      }
+    });
+  });
+  itemsGrid.querySelectorAll('.btnContTime').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const entry = entries.find(x => x.id === Number(btn.dataset.id));
+      const t = btn.dataset.time || '';
+      if(!entry || !/^\d{2}:\d{2}$/.test(t)) return;
+      const [h, m] = t.split(':');
+      entry.startH = h; entry.startM = m;
+      entry.startTime = combineTime(h, m);
+      const card = btn.closest('.item');
+      if(card){
+        const sH = card.querySelector('.startH'); if(sH) sH.value = h;
+        const sM = card.querySelector('.startM'); if(sM) sM.value = m;
+        updateTimeWarnUI(entry, sH);
+        updateCardFilenamePreview(entry, card);
+        const eH = card.querySelector('.endH');
+        if(eH){ eH.focus(); eH.select(); }
+      }
+    });
+  });
+  itemsGrid.querySelectorAll('.btnQuickDur').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const entry = entries.find(x => x.id === Number(btn.dataset.id));
+      const mins = Number(btn.dataset.mins);
+      if(entry && mins > 0) applyQuickDuration(entry, mins, btn.closest('.item'));
+    });
+  });
+  itemsGrid.querySelectorAll('.item').forEach(card => {
+    card.addEventListener('keydown', e => {
+      if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){
+        const entry = entries.find(x => x.id === Number(card.dataset.entryId));
+        if(!entry || entry.processing) return;
+        const btn = card.querySelector('.btnDownloadOne');
+        if(btn && !btn.disabled){
+          e.preventDefault();
+          downloadEntry(entry);
+        }
+      }
     });
   });
   itemsGrid.querySelectorAll('.btnRemove').forEach(btn => {
@@ -1847,6 +2587,16 @@ function renderItems(){
       if(entry) await downloadEntry(entry);
     });
   });
+
+  if(prevFocus){
+    const restored = itemsGrid.querySelector(`.${prevFocus.cls}[data-id="${prevFocus.id}"]`);
+    if(restored){
+      restored.focus({ preventScroll: true });
+      if(prevFocus.selStart !== null && typeof restored.setSelectionRange === 'function'){
+        try{ restored.setSelectionRange(prevFocus.selStart, prevFocus.selEnd); } catch(e){}
+      }
+    }
+  }
 }
 
 
@@ -2035,20 +2785,160 @@ function alertStorageError(msg){
   alert(msg);
 }
 
-// --- Provider: Drive lokal (File System Access API) ---
-function makeLocalProvider(dirHandle){
+// --- Struktur Folder Induk Tahunan (1. Januari s.d. 12. Desember), Target Bulanan, Kalender & Analitik ---
+const MONTH_NAMES_ID = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+];
+const MONTH_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const DEFAULT_MONTH_TARGET = 100;
+const TARGETS_KEY = 'monthlyTargets';
+
+function canonicalMonthFolderName(monthNum){
+  return `${monthNum}. ${MONTH_NAMES_ID[monthNum - 1]}`;
+}
+
+function matchMonthFromFolderName(name){
+  const raw = String(name || '').trim();
+  if(!raw) return null;
+  const lower = raw.toLowerCase();
+  const aliases = [
+    ['januari', 'january', 'jan'],
+    ['februari', 'pebruari', 'february', 'feb'],
+    ['maret', 'march', 'mar'],
+    ['april', 'apr'],
+    ['mei', 'may'],
+    ['juni', 'june', 'jun'],
+    ['juli', 'july', 'jul'],
+    ['agustus', 'august', 'agu', 'ags', 'aug'],
+    ['september', 'sept', 'sep'],
+    ['oktober', 'october', 'okt', 'oct'],
+    ['november', 'nopember', 'nov', 'nop'],
+    ['desember', 'december', 'des', 'dec']
+  ];
+  for(let i = 0; i < aliases.length; i++){
+    for(const a of aliases[i]){
+      const re = new RegExp(`(^|[^a-z])${a}($|[^a-z])`, 'i');
+      if(re.test(lower)) return i + 1;
+    }
+  }
+  const numLead = raw.match(/^(?:20\d{2}[-_.\s])?(0?[1-9]|1[0-2])(?:$|[\s._-])/);
+  if(numLead){
+    const m = parseInt(numLead[1], 10);
+    if(m >= 1 && m <= 12) return m;
+  }
+  return null;
+}
+
+function extractYearFromFolderName(name){
+  const m = String(name || '').match(/\b(20\d{2})\b/);
+  return m ? parseInt(m[1], 10) : null;
+}
+
+function getDateInputYearMonth(){
+  const v = dateInput.value || todayStr();
+  const parts = v.split('-').map(Number);
+  const now = new Date();
   return {
-    id: 'local', title: 'Drive lokal', folderName: dirHandle.name, canDetectFormat: true, dirHandle,
+    year: parts[0] || now.getFullYear(),
+    month: parts[1] || (now.getMonth() + 1)
+  };
+}
+
+let activeYear = getDateInputYearMonth().year;
+let activeMonth = getDateInputYearMonth().month; // 1..12
+let calendarCollapsed = false;
+let monthlyTargetsMap = {}; // { "2026-03": 80, ... }
+let yearAnalyticsCache = null; // [{ month, monthName, shortName, folderName, folderExists, filesCount, activeDays, totalMinutes, points }]
+let yearAnalyticsLoading = false;
+
+function isAnalyticsPageOpen(){
+  return location.hash === '#analitik';
+}
+
+function targetKey(year, month){
+  return `${year}-${pad2(month)}`;
+}
+function getMonthTarget(year, month){
+  const v = Number(monthlyTargetsMap[targetKey(year, month)]);
+  return Number.isFinite(v) && v > 0 ? v : DEFAULT_MONTH_TARGET;
+}
+async function setMonthTarget(year, month, val){
+  const num = Math.max(1, Math.min(999, Math.round(Number(val) || DEFAULT_MONTH_TARGET)));
+  const key = targetKey(year, month);
+  if(num === DEFAULT_MONTH_TARGET) delete monthlyTargetsMap[key];
+  else monthlyTargetsMap[key] = num;
+  try{ await idbSet(TARGETS_KEY, monthlyTargetsMap); } catch(e){ /* abaikan */ }
+  renderMonthProgress();
+  renderMonthBar();
+  if(isAnalyticsPageOpen() && yearAnalyticsCache) renderYearAnalyticsUI(yearAnalyticsCache);
+}
+async function initMonthlyTargets(){
+  try{
+    const saved = await idbGet(TARGETS_KEY);
+    if(saved && typeof saved === 'object') monthlyTargetsMap = { ...saved };
+  } catch(e){ /* abaikan */ }
+}
+
+// --- Provider: Drive lokal (File System Access API, mendukung Folder Induk Tahunan & Folder Langsung) ---
+function makeLocalProvider(rootDirHandle, initialMode = 'yearly'){
+  const provider = {
+    id: 'local',
+    title: 'Drive lokal',
+    folderName: rootDirHandle.name,
+    canDetectFormat: true,
+    dirHandle: rootDirHandle,
+    structureMode: initialMode === 'flat' ? 'flat' : 'yearly',
+    subdirMap: new Map(), // monthNum -> { name, handle }
+    activeSubdirExists: true,
+    activeSubdirName: '',
     async ensureAccess(){
-      let perm = await dirHandle.queryPermission({ mode: 'readwrite' });
-      if(perm !== 'granted') perm = await dirHandle.requestPermission({ mode: 'readwrite' });
+      let perm = await rootDirHandle.queryPermission({ mode: 'readwrite' });
+      if(perm !== 'granted') perm = await rootDirHandle.requestPermission({ mode: 'readwrite' });
       if(perm !== 'granted') throw new Error('Izin akses folder ditolak');
     },
     async connect(){ await this.ensureAccess(); },
+    async refreshSubdirMap(){
+      const map = new Map();
+      for await (const [name, h] of rootDirHandle.entries()){
+        if(!h || h.kind !== 'directory') continue;
+        const m = matchMonthFromFolderName(name);
+        if(m && !map.has(m)) map.set(m, { name, handle: h });
+      }
+      this.subdirMap = map;
+      return map;
+    },
+    async getTargetDirHandle(create = false){
+      if(this.structureMode === 'flat'){
+        this.activeSubdirExists = true;
+        this.activeSubdirName = '';
+        return rootDirHandle;
+      }
+      await this.refreshSubdirMap();
+      const existing = this.subdirMap.get(activeMonth);
+      if(existing){
+        this.activeSubdirExists = true;
+        this.activeSubdirName = existing.name;
+        return existing.handle;
+      }
+      const canonical = canonicalMonthFolderName(activeMonth);
+      if(!create){
+        this.activeSubdirExists = false;
+        this.activeSubdirName = canonical;
+        return null;
+      }
+      const created = await rootDirHandle.getDirectoryHandle(canonical, { create: true });
+      this.subdirMap.set(activeMonth, { name: canonical, handle: created });
+      this.activeSubdirExists = true;
+      this.activeSubdirName = canonical;
+      return created;
+    },
     async list(){
       const out = [];
       try{
-        for await (const [name, h] of dirHandle.entries()){
+        const targetDir = await this.getTargetDirHandle(false);
+        if(!targetDir) return out;
+        for await (const [name, h] of targetDir.entries()){
           if(!h || h.kind !== 'file') continue;
           let size = null, actualFormat = 'unknown';
           try{
@@ -2069,18 +2959,102 @@ function makeLocalProvider(dirHandle){
     async read(rec){ return rec.ref.getFile(); },
     async write(name, blob){
       await this.ensureAccess();
-      const fh = await dirHandle.getFileHandle(name, { create: true });
+      const targetDir = await this.getTargetDirHandle(true);
+      const fh = await targetDir.getFileHandle(name, { create: true });
+      const w = await fh.createWritable();
+      await w.write(blob);
+      await w.close();
+      yearAnalyticsCache = null;
+    },
+    async writeRoot(name, blob){
+      await this.ensureAccess();
+      const fh = await rootDirHandle.getFileHandle(name, { create: true });
       const w = await fh.createWritable();
       await w.write(blob);
       await w.close();
     },
-    async remove(rec){ await dirHandle.removeEntry(rec.name); },
+    async remove(rec){
+      const targetDir = await this.getTargetDirHandle(false);
+      if(!targetDir) return;
+      await targetDir.removeEntry(rec.name);
+      yearAnalyticsCache = null;
+    },
     async rename(rec, newName){
+      const targetDir = await this.getTargetDirHandle(true);
       const f = await rec.ref.getFile();
-      await this.write(newName, f);
-      await dirHandle.removeEntry(rec.name);
+      const fh = await targetDir.getFileHandle(newName, { create: true });
+      const w = await fh.createWritable();
+      await w.write(f);
+      await w.close();
+      await targetDir.removeEntry(rec.name);
+      yearAnalyticsCache = null;
+    },
+    async scanYearSummary(){
+      await this.ensureAccess();
+      await this.refreshSubdirMap();
+      const visibleExts = ['jpg', 'jpeg', 'png', 'pdf'];
+      const results = [];
+      const discoveredTitles = [];
+      for(let m = 1; m <= 12; m++){
+        const sub = this.subdirMap.get(m);
+        const entry = {
+          month: m,
+          monthName: MONTH_NAMES_ID[m - 1],
+          shortName: MONTH_SHORT_ID[m - 1],
+          folderName: sub ? sub.name : canonicalMonthFolderName(m),
+          folderExists: !!sub,
+          filesCount: 0,
+          activeDays: 0,
+          totalMinutes: 0,
+          points: 0
+        };
+        if(sub){
+          const daySet = new Set();
+          try{
+            for await (const [fname, h] of sub.handle.entries()){
+              if(!h || h.kind !== 'file') continue;
+              const parsed = parseFilename(fname);
+              if(!visibleExts.includes((parsed.ext || '').toLowerCase())) continue;
+              entry.filesCount += 1;
+              if(parsed.day !== null) daySet.add(parsed.day);
+              if(parsed.title && parsed.title !== 'Tanpa Judul') discoveredTitles.push(parsed.title);
+              const mins = durationMinutes(parsed.start, parsed.end);
+              if(mins !== null) entry.totalMinutes += mins;
+            }
+          } catch(err){
+            console.warn(`Gagal memindai bulan ${m}:`, err);
+          }
+          entry.activeDays = daySet.size;
+          entry.points = entry.totalMinutes / MENIT_PER_POIN;
+        }
+        results.push(entry);
+      }
+      if(discoveredTitles.length && typeof recordTitleHistory === 'function'){
+        recordTitleHistory(discoveredTitles, { bumpCount: false });
+      }
+      return results;
     }
   };
+  return provider;
+}
+
+async function detectLocalStructureMode(dirHandle){
+  let hasMonthDir = false;
+  let hasEvidenceFile = false;
+  const visibleExts = ['jpg', 'jpeg', 'png', 'pdf'];
+  try{
+    for await (const [name, h] of dirHandle.entries()){
+      if(!h) continue;
+      if(h.kind === 'directory' && matchMonthFromFolderName(name)) hasMonthDir = true;
+      if(h.kind === 'file'){
+        const ext = (name.split('.').pop() || '').toLowerCase();
+        if(visibleExts.includes(ext)) hasEvidenceFile = true;
+      }
+    }
+  } catch(e){ /* abaikan */ }
+  if(hasMonthDir) return 'yearly';
+  if(hasEvidenceFile) return 'flat';
+  return 'yearly';
 }
 
 // --- Provider: Google Drive (REST API + Google Identity Services, izin drive.file) ---
@@ -2293,12 +3267,18 @@ function makeOneDriveProvider(folderName){
 async function saveStorageCfg(cfg){ try{ await idbSet(CFG_KEY, cfg); } catch(e){ console.warn('Gagal menyimpan pengaturan lokasi', e); } }
 
 async function useLocalDirHandle(handle, opts = {}){
-  storage = makeLocalProvider(handle);
+  const detectedMode = opts.structureMode || await detectLocalStructureMode(handle);
+  storage = makeLocalProvider(handle, detectedMode);
   pendingStorage = null;
   storageTab = 'local';
+  yearAnalyticsCache = null;
+  const folderYear = extractYearFromFolderName(handle.name);
+  if(folderYear) activeYear = folderYear;
+  else activeYear = getDateInputYearMonth().year;
+  activeMonth = getDateInputYearMonth().month;
   if(opts.persist !== false){
     try{ await idbSet(FOLDER_KEY, handle); } catch(e){ console.warn('Gagal menyimpan folder untuk sesi berikutnya', e); }
-    await saveStorageCfg({ type: 'local' });
+    await saveStorageCfg({ type: 'local', structureMode: detectedMode });
   }
   updateFolderLabel();
 }
@@ -2308,6 +3288,9 @@ async function chooseLocalFolder(forcePicker = false){
     try{
       await pendingStorage.ensureAccess();
       storage = pendingStorage; pendingStorage = null;
+      yearAnalyticsCache = null;
+      const folderYear = extractYearFromFolderName(storage.folderName);
+      if(folderYear) activeYear = folderYear;
       updateFolderLabel();
       return;
     } catch(err){
@@ -2390,6 +3373,7 @@ if(btnPickNewFolder){
 btnClearFolder.addEventListener('click', async () => {
   storage = null;
   pendingStorage = null;
+  yearAnalyticsCache = null;
   clearFolderThumbs();
   folderFilesCache = [];
   editingFile = null;
@@ -2409,7 +3393,13 @@ document.querySelectorAll('.stab').forEach(tab => {
 });
 
 function storageDescribe(p){
-  if(p.id === 'local') return `📁 ${p.folderName}`;
+  if(p.id === 'local'){
+    if(p.structureMode === 'yearly'){
+      const subName = p.activeSubdirName || canonicalMonthFolderName(activeMonth);
+      return `📁 ${p.folderName} › ${subName}`;
+    }
+    return `📁 ${p.folderName}`;
+  }
   return `☁️ ${p.title} › ${p.folderName}`;
 }
 
@@ -2452,19 +3442,28 @@ function renderStorageUI(){
     folderLabel.className = 'folder-label set';
     btnClearFolder.style.display = 'inline-flex';
     folderFilesSection.style.display = 'block';
+    if(panelArsip) panelArsip.style.display = 'block';
+    if(fnavArsip) fnavArsip.style.display = '';
+    if(typeof renderFolderOrgUI === 'function') renderFolderOrgUI();
   } else if(pendingStorage){
     folderLabel.textContent = `${storageDescribe(pendingStorage)} (tersimpan — klik "${pendingStorage.id === 'local' ? 'Aktifkan' : 'Masuk'}" untuk melanjutkan, atau klik "Pilih Folder Baru")`;
     folderLabel.className = 'folder-label pending';
     btnClearFolder.style.display = 'inline-flex';
     folderFilesSection.style.display = 'none';
+    if(panelArsip) panelArsip.style.display = 'none';
+    if(fnavArsip) fnavArsip.style.display = 'none';
   } else {
     folderLabel.textContent = 'Belum diatur — unduhan akan memakai folder default browser (biasanya langsung tanpa dialog)';
     folderLabel.className = 'folder-label';
     btnClearFolder.style.display = 'none';
     folderFilesSection.style.display = 'none';
+    if(panelArsip) panelArsip.style.display = 'none';
+    if(fnavArsip) fnavArsip.style.display = 'none';
     fileList.innerHTML = '';
     folderTotal.textContent = '';
   }
+  if(entries.length) renderItems();
+  else updateDaftarBatchUI();
 }
 
 function updateFolderLabel(){
@@ -2487,10 +3486,17 @@ async function initStorage(){
     try{
       const handle = await idbGet(FOLDER_KEY);
       if(handle){
-        const p = makeLocalProvider(handle);
+        const savedMode = (cfg && cfg.structureMode) ? cfg.structureMode : 'yearly';
+        const p = makeLocalProvider(handle, savedMode);
         try{
           const perm = await handle.queryPermission({ mode: 'readwrite' });
-          if(perm === 'granted') storage = p; else pendingStorage = p;
+          if(perm === 'granted'){
+            storage = p;
+            const folderYear = extractYearFromFolderName(handle.name);
+            if(folderYear) activeYear = folderYear;
+          } else {
+            pendingStorage = p;
+          }
         } catch(permErr){
           console.warn('Izin folder usang tidak valid, membersihkan cache:', permErr);
           try{ await idbDel(FOLDER_KEY); await idbDel(CFG_KEY); } catch(e){}
@@ -2640,6 +3646,14 @@ async function refreshFolderFiles(){
     updateDateFilterOptions();
     renderFolderTable();
     folderFilesCount.textContent = `Isi folder (${visibleFolderRows().length} dari ${folderFilesCache.length} file)`;
+    if(storage) folderLabel.textContent = storageDescribe(storage);
+    if(typeof renderFolderOrgUI === 'function') renderFolderOrgUI();
+    if(typeof renderMonthProgress === 'function') renderMonthProgress();
+    if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
+    if(typeof recordTitleHistory === 'function'){
+      recordTitleHistory(folderFilesCache.map(f => f.title), { bumpCount: false });
+    }
+    if(isAnalyticsPageOpen()) renderYearAnalytics();
     updateSeqPreview();
 
     const mismatchCount = folderFilesCache.filter(f => f.mismatch).length;
@@ -2691,7 +3705,560 @@ folderDateFilter.addEventListener('change', () => {
   dateFilter = folderDateFilter.value;
   renderFolderTable();
   folderFilesCount.textContent = `Isi folder (${visibleFolderRows().length} dari ${folderFilesCache.length} file)`;
+  renderMonthCalendar();
 });
+
+// ===== UI & Logika: Folder Induk Tahunan, Target Bulanan, Kalender Eviden & Dashboard Analitik =====
+const orgModeGroup = document.getElementById('orgModeGroup');
+const btnModeYearly = document.getElementById('btnModeYearly');
+const btnModeFlat = document.getElementById('btnModeFlat');
+const monthBarWrap = document.getElementById('monthBarWrap');
+const monthBar = document.getElementById('monthBar');
+const monthSubHint = document.getElementById('monthSubHint');
+const monthTargetSummary = document.getElementById('monthTargetSummary');
+const monthTargetInput = document.getElementById('monthTargetInput');
+const monthTargetFill = document.getElementById('monthTargetFill');
+const monthTargetStatus = document.getElementById('monthTargetStatus');
+const monthActiveDaysInfo = document.getElementById('monthActiveDaysInfo');
+const calMonthTitle = document.getElementById('calMonthTitle');
+const btnToggleCalendar = document.getElementById('btnToggleCalendar');
+const calBody = document.getElementById('calBody');
+const calGrid = document.getElementById('calGrid');
+const calSelectedBar = document.getElementById('calSelectedBar');
+const calSelectedText = document.getElementById('calSelectedText');
+const btnCalUseDate = document.getElementById('btnCalUseDate');
+const btnCalClearFilter = document.getElementById('btnCalClearFilter');
+const anaTitle = document.getElementById('anaTitle');
+const anaFolderChip = document.getElementById('anaFolderChip');
+const btnAnaConnectFolder = document.getElementById('btnAnaConnectFolder');
+const anaContent = document.getElementById('anaContent');
+const btnRefreshAnalytics = document.getElementById('btnRefreshAnalytics');
+const btnExportYearExcel = document.getElementById('btnExportYearExcel');
+
+function isLocalYearlyMode(){
+  return !!(storage && storage.id === 'local' && storage.structureMode === 'yearly');
+}
+
+function renderFolderOrgUI(){
+  const isLocal = !!(storage && storage.id === 'local');
+  orgModeGroup.style.display = isLocal ? 'flex' : 'none';
+  const yearly = isLocalYearlyMode();
+  btnModeYearly.classList.toggle('active', yearly);
+  btnModeYearly.setAttribute('aria-checked', yearly ? 'true' : 'false');
+  btnModeFlat.classList.toggle('active', !yearly);
+  btnModeFlat.setAttribute('aria-checked', !yearly ? 'true' : 'false');
+
+  monthBarWrap.style.display = yearly ? 'block' : 'none';
+  if(yearly) renderMonthBar();
+}
+
+function renderMonthBar(){
+  if(!isLocalYearlyMode()) return;
+  const subMap = storage.subdirMap || new Map();
+  monthBar.innerHTML = MONTH_SHORT_ID.map((shortName, i) => {
+    const m = i + 1;
+    const isAct = m === activeMonth;
+    const hasDir = subMap.has(m);
+    const cached = yearAnalyticsCache ? yearAnalyticsCache.find(x => x.month === m) : null;
+    const tgt = getMonthTarget(activeYear, m);
+    const hitTarget = cached && cached.points >= tgt;
+    const cls = ['month-pill', isAct ? 'active' : '', hasDir ? 'has-dir' : '', hitTarget ? 'hit-target' : ''].filter(Boolean).join(' ');
+    const title = `${canonicalMonthFolderName(m)}${hasDir ? ' (folder tersedia)' : ' (dibuat otomatis saat simpan)'} · Target ${tgt} poin`;
+    return `<button type="button" class="${cls}" data-month="${m}" role="tab" aria-selected="${isAct ? 'true' : 'false'}" title="${escHtml(title)}"><span><span class="mp-num">${m}.</span> ${shortName}</span><span class="mp-dot" aria-hidden="true"></span></button>`;
+  }).join('');
+
+  const subName = storage.activeSubdirName || canonicalMonthFolderName(activeMonth);
+  const exists = storage.activeSubdirExists;
+  monthSubHint.innerHTML = exists
+    ? `Subfolder aktif: <code>${escHtml(storage.folderName)} / ${escHtml(subName)}</code>`
+    : `Subfolder <code>${escHtml(subName)}</code> belum ada di komputer. ESA akan membuatnya otomatis saat bukti pertama disimpan.`;
+}
+
+monthBar.addEventListener('click', e => {
+  const btn = e.target.closest('.month-pill[data-month]');
+  if(!btn) return;
+  setActiveMonth(Number(btn.dataset.month));
+});
+
+async function setActiveMonth(monthNum, opts = {}){
+  if(monthNum < 1 || monthNum > 12) return;
+  const changed = monthNum !== activeMonth;
+  activeMonth = monthNum;
+  dateFilter = '';
+  folderDateFilter.value = '';
+  if(!opts.fromDateInput){
+    const cur = getDateInputYearMonth();
+    if(cur.month !== activeMonth || cur.year !== activeYear){
+      const maxDay = new Date(activeYear, activeMonth, 0).getDate();
+      const curDay = Math.min(selectedDay() || 1, maxDay);
+      dateInput.value = `${activeYear}-${pad2(activeMonth)}-${pad2(curDay)}`;
+      dateManual = dateInput.value !== todayStr();
+      updateDateLabel();
+    }
+  }
+  const comingFromAna = isAnalyticsPageOpen() && !opts.stayOnAnalytics;
+  renderFolderOrgUI();
+  if(storage && (changed || !opts.onlyIfChanged)){
+    await refreshFolderFiles();
+  }
+  if(comingFromAna){
+    location.hash = '';
+    setTimeout(() => {
+      const target = document.getElementById('panelArsip') || document.getElementById('panelLokasi');
+      if(target && target.style.display !== 'none') target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+}
+
+async function setFolderStructureMode(mode){
+  if(!storage || storage.id !== 'local') return;
+  const next = mode === 'flat' ? 'flat' : 'yearly';
+  if(storage.structureMode === next) return;
+  storage.structureMode = next;
+  yearAnalyticsCache = null;
+  dateFilter = '';
+  folderDateFilter.value = '';
+  await saveStorageCfg({ type: 'local', structureMode: next });
+  renderFolderOrgUI();
+  await refreshFolderFiles();
+  if(isAnalyticsPageOpen()) await renderYearAnalytics();
+}
+
+btnModeYearly.addEventListener('click', () => setFolderStructureMode('yearly'));
+btnModeFlat.addEventListener('click', () => setFolderStructureMode('flat'));
+
+if(btnAnaConnectFolder){
+  btnAnaConnectFolder.addEventListener('click', async () => {
+    await chooseLocalFolder();
+    if(isAnalyticsPageOpen()) await renderYearAnalytics(true);
+  });
+}
+
+function syncPeriodFromDateInput(){
+  const { year, month } = getDateInputYearMonth();
+  const prevMonth = activeMonth;
+  const prevYear = activeYear;
+  const folderYear = (storage && storage.id === 'local') ? extractYearFromFolderName(storage.folderName) : null;
+  activeYear = folderYear || year;
+  if(isLocalYearlyMode()){
+    if(month !== prevMonth){
+      setActiveMonth(month, { fromDateInput: true });
+      return;
+    }
+  } else {
+    activeMonth = month;
+    if(prevMonth !== activeMonth || prevYear !== activeYear){
+      renderMonthProgress();
+      renderMonthCalendar();
+    }
+  }
+}
+
+function renderMonthProgress(){
+  const totalMinutes = folderFilesCache.reduce((sum, f) => sum + (durationMinutes(f.start, f.end) || 0), 0);
+  const points = totalMinutes / MENIT_PER_POIN;
+  const target = getMonthTarget(activeYear, activeMonth);
+  const pct = target > 0 ? Math.min(999, (points / target) * 100) : 0;
+  const pctClamped = Math.min(100, pct);
+  const hit = points >= target;
+  const activeDays = new Set(folderFilesCache.map(f => f.day).filter(d => d !== null)).size;
+  const monthLabel = `${MONTH_NAMES_ID[activeMonth - 1]} ${activeYear}`;
+
+  monthTargetSummary.innerHTML = `Capaian ${escHtml(monthLabel)}: <b>${fmtPoint(totalMinutes)} / ${target} poin</b> (<b class="${hit ? 'pct-ok' : 'pct-mid'}">${pct.toLocaleString('id-ID', { maximumFractionDigits: 1 })}%</b>)`;
+  if(folderMiniText){
+    const pctStr = pct.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+    folderMiniText.innerHTML = `Capaian ${escHtml(monthLabel)}: <b>${fmtPoint(totalMinutes)} / ${target} poin</b> (<b class="${hit ? 'mini-pct-ok' : 'mini-pct-mid'}">${pctStr}%</b>) · ${folderFilesCache.length} file`;
+  }
+  if(document.activeElement !== monthTargetInput){
+    monthTargetInput.value = String(target);
+  }
+  document.querySelectorAll('.preset-btn[data-target-preset]').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.targetPreset) === target);
+  });
+  monthTargetFill.style.width = `${pctClamped.toFixed(1)}%`;
+  monthTargetFill.classList.toggle('done', hit);
+
+  if(points === 0){
+    monthTargetStatus.textContent = `Belum ada poin tercatat. Target bulan ini: ${target} poin.`;
+  } else if(hit){
+    const extra = (points - target).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+    monthTargetStatus.textContent = extra === '0' ? 'Target bulanan tercapai tepat.' : `Target bulanan tercapai (+${extra} poin).`;
+  } else {
+    const sisa = (target - points).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+    monthTargetStatus.textContent = `Kurang ${sisa} poin lagi untuk mencapai target ${target} poin.`;
+  }
+  monthActiveDaysInfo.textContent = `${activeDays} hari terisi eviden · ${folderFilesCache.length} berkas`;
+}
+
+monthTargetInput.addEventListener('change', () => {
+  setMonthTarget(activeYear, activeMonth, monthTargetInput.value);
+});
+document.querySelectorAll('.preset-btn[data-target-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = Number(btn.dataset.targetPreset);
+    monthTargetInput.value = String(val);
+    setMonthTarget(activeYear, activeMonth, val);
+  });
+});
+
+function renderMonthCalendar(){
+  const year = activeYear;
+  const month = activeMonth;
+  calMonthTitle.textContent = `Kalender Eviden · ${MONTH_NAMES_ID[month - 1]} ${year}`;
+  calBody.style.display = calendarCollapsed ? 'none' : 'block';
+  btnToggleCalendar.textContent = calendarCollapsed ? 'Tampilkan' : 'Sembunyikan';
+  btnToggleCalendar.setAttribute('aria-expanded', calendarCollapsed ? 'false' : 'true');
+  if(calendarCollapsed) return;
+
+  const dayMap = new Map();
+  folderFilesCache.forEach(f => {
+    if(f.day === null) return;
+    if(!dayMap.has(f.day)) dayMap.set(f.day, { count: 0, minutes: 0 });
+    const d = dayMap.get(f.day);
+    d.count += 1;
+    const mins = durationMinutes(f.start, f.end);
+    if(mins !== null) d.minutes += mins;
+  });
+
+  const firstDow = new Date(year, month - 1, 1).getDay(); // Minggu = 0 .. Sabtu = 6
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const now = new Date();
+  const isThisMonth = now.getFullYear() === year && (now.getMonth() + 1) === month;
+  const todayDay = now.getDate();
+
+  const dows = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  let html = dows.map((d, i) => `<div class="cal-dow${(i === 0 || i === 6) ? ' wknd' : ''}">${d}</div>`).join('');
+  for(let p = 0; p < firstDow; p++){
+    html += '<div class="cal-pad" aria-hidden="true"></div>';
+  }
+  for(let day = 1; day <= daysInMonth; day++){
+    const dow = (firstDow + day - 1) % 7;
+    const isWknd = dow === 0 || dow === 6;
+    const stat = dayMap.get(day);
+    const isSel = dateFilter === String(day);
+    const isToday = isThisMonth && day === todayDay;
+    const cls = [
+      'cal-cell',
+      isWknd ? 'wknd' : '',
+      stat ? 'has-ev' : '',
+      isToday ? 'is-today' : '',
+      isSel ? 'selected' : ''
+    ].filter(Boolean).join(' ');
+    const ptsText = stat
+      ? (stat.minutes > 0 ? `${fmtPoint(stat.minutes)} poin` : `${stat.count} berkas`)
+      : (isWknd ? 'Libur' : 'Kosong');
+    const aria = `Tanggal ${day} ${MONTH_NAMES_ID[month - 1]} ${year}: ${stat ? `${stat.count} eviden, ${fmtPoint(stat.minutes)} poin` : 'belum ada eviden'}`;
+    html += `<button type="button" class="${cls}" data-cal-day="${day}" aria-label="${escHtml(aria)}" aria-pressed="${isSel ? 'true' : 'false'}">
+      <span class="cal-day-top"><span>${day}</span>${stat ? `<span class="cal-day-badge">${stat.count}</span>` : ''}</span>
+      <span class="cal-day-pts">${escHtml(ptsText)}</span>
+    </button>`;
+  }
+  calGrid.innerHTML = html;
+
+  if(dateFilter){
+    const dNum = Number(dateFilter);
+    const stat = dayMap.get(dNum);
+    calSelectedBar.style.display = 'flex';
+    calSelectedText.innerHTML = stat
+      ? `Menampilkan <b>Tanggal ${dNum} ${MONTH_NAMES_ID[month - 1]} ${year}</b>: ${stat.count} bukti · ${fmtDuration(stat.minutes)} (${fmtPoint(stat.minutes)} poin)`
+      : `<b>Tanggal ${dNum} ${MONTH_NAMES_ID[month - 1]} ${year}</b> belum memiliki bukti dukung di folder ini.`;
+  } else {
+    calSelectedBar.style.display = 'none';
+  }
+}
+
+btnToggleCalendar.addEventListener('click', () => {
+  calendarCollapsed = !calendarCollapsed;
+  renderMonthCalendar();
+});
+
+calGrid.addEventListener('click', e => {
+  const btn = e.target.closest('.cal-cell[data-cal-day]');
+  if(!btn) return;
+  const day = btn.dataset.calDay;
+  dateFilter = (dateFilter === day) ? '' : day;
+  if(Array.from(folderDateFilter.options).some(o => o.value === dateFilter)){
+    folderDateFilter.value = dateFilter;
+  } else {
+    folderDateFilter.value = '';
+  }
+  renderFolderTable();
+  folderFilesCount.textContent = `Isi folder (${visibleFolderRows().length} dari ${folderFilesCache.length} file)`;
+  renderMonthCalendar();
+});
+
+btnCalClearFilter.addEventListener('click', () => {
+  dateFilter = '';
+  folderDateFilter.value = '';
+  renderFolderTable();
+  folderFilesCount.textContent = `Isi folder (${visibleFolderRows().length} dari ${folderFilesCache.length} file)`;
+  renderMonthCalendar();
+});
+
+btnCalUseDate.addEventListener('click', () => {
+  if(!dateFilter) return;
+  const day = Number(dateFilter);
+  dateInput.value = `${activeYear}-${pad2(activeMonth)}-${pad2(day)}`;
+  dateManual = dateInput.value !== todayStr();
+  updateDateLabel();
+  updateSeqPreview();
+  document.getElementById('panelAmbil').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+async function renderYearAnalytics(forceScan = false){
+  anaTitle.textContent = `Dashboard Analitik Tahunan · ${activeYear}`;
+  if(anaFolderChip && btnAnaConnectFolder){
+    if(storage && storage.id === 'local'){
+      anaFolderChip.textContent = `📁 Folder induk: ${storage.folderName}`;
+      anaFolderChip.className = 'ana-folder-chip ok';
+      btnAnaConnectFolder.textContent = '📂 Ganti Folder Induk';
+    } else if(pendingStorage && pendingStorage.id === 'local'){
+      anaFolderChip.textContent = `📁 Tersimpan: ${pendingStorage.folderName} (perlu diaktifkan)`;
+      anaFolderChip.className = 'ana-folder-chip';
+      btnAnaConnectFolder.textContent = '🔓 Aktifkan Folder Tersimpan';
+    } else {
+      anaFolderChip.textContent = 'Folder induk belum dipilih';
+      anaFolderChip.className = 'ana-folder-chip';
+      btnAnaConnectFolder.textContent = '📂 Pilih Folder Induk Tahun';
+    }
+  }
+  if(!storage || storage.id !== 'local'){
+    btnExportYearExcel.disabled = true;
+    const isPend = !!(pendingStorage && pendingStorage.id === 'local');
+    anaContent.innerHTML = `
+      <div class="ana-empty-notice">
+        ${isPend
+          ? `Folder tersimpan <b>${escHtml(pendingStorage.folderName)}</b> perlu diaktifkan kembali untuk sesi ini.`
+          : 'Pilih <b>1 folder induk tahun</b> (berisi subfolder <code>1. Januari</code> s.d. <code>12. Desember</code>) untuk melihat analitik capaian 12 bulan.'}
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-primary" id="btnConnectFromAnaEmpty" style="padding:8px 16px;font-size:13px;">${isPend ? '🔓 Aktifkan Folder Tersimpan' : '📂 Pilih Folder Induk Tahun'}</button>
+        </div>
+      </div>`;
+    const btnC = document.getElementById('btnConnectFromAnaEmpty');
+    if(btnC) btnC.addEventListener('click', async () => {
+      await chooseLocalFolder();
+      await renderYearAnalytics(true);
+    });
+    return;
+  }
+  if(storage.structureMode !== 'yearly'){
+    btnExportYearExcel.disabled = true;
+    anaContent.innerHTML = `
+      <div class="ana-empty-notice">
+        Saat ini ESA sedang memakai mode <b>Folder Langsung</b> (satu folder datar).<br>
+        Pilih 1 folder induk tahun yang berisi subfolder <code>1. Januari</code> s.d. <code>12. Desember</code> lalu aktifkan mode <b>Folder Induk (Per Bulan)</b> untuk melihat analitik 12 bulan.
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-primary" id="btnSwitchToYearlyFromAna" style="padding:7px 14px;font-size:12.5px;">Aktifkan Mode Folder Induk (Per Bulan)</button>
+        </div>
+      </div>`;
+    const sw = document.getElementById('btnSwitchToYearlyFromAna');
+    if(sw) sw.addEventListener('click', () => setFolderStructureMode('yearly'));
+    return;
+  }
+
+  if(!forceScan && yearAnalyticsCache){
+    renderYearAnalyticsUI(yearAnalyticsCache);
+    return;
+  }
+  if(yearAnalyticsLoading) return;
+  yearAnalyticsLoading = true;
+  btnRefreshAnalytics.disabled = true;
+  btnExportYearExcel.disabled = true;
+  anaContent.innerHTML = `<div class="ana-empty-notice">Memindai 12 subfolder bulan di <b>${escHtml(storage.folderName)}</b>…</div>`;
+  try{
+    yearAnalyticsCache = await storage.scanYearSummary();
+    renderMonthBar();
+    renderYearAnalyticsUI(yearAnalyticsCache);
+  } catch(err){
+    console.error('Analitik tahunan gagal:', err);
+    anaContent.innerHTML = `<div class="ana-empty-notice">Gagal memindai folder tahunan: ${escHtml((err && err.message) || String(err))}</div>`;
+  } finally {
+    yearAnalyticsLoading = false;
+    btnRefreshAnalytics.disabled = false;
+    btnExportYearExcel.disabled = !yearAnalyticsCache;
+  }
+}
+
+function renderYearAnalyticsUI(rows){
+  btnExportYearExcel.disabled = false;
+  let totalPoints = 0, totalTarget = 0, totalFiles = 0, totalDays = 0, monthsHit = 0, totalMinutes = 0;
+  const enriched = rows.map(r => {
+    const target = getMonthTarget(activeYear, r.month);
+    const pct = target > 0 ? (r.points / target) * 100 : 0;
+    const hit = r.points >= target;
+    totalPoints += r.points;
+    totalTarget += target;
+    totalFiles += r.filesCount;
+    totalDays += r.activeDays;
+    totalMinutes += r.totalMinutes;
+    if(hit) monthsHit += 1;
+    return { ...r, target, pct, hit };
+  });
+
+  const maxScale = Math.max(120, ...enriched.map(r => Math.max(r.points, r.target))) * 1.08;
+  const yearPct = totalTarget > 0 ? (totalPoints / totalTarget) * 100 : 0;
+
+  const barsHtml = enriched.map(r => {
+    const fillH = Math.min(100, (r.points / maxScale) * 100);
+    const tgtBottom = Math.min(98, (r.target / maxScale) * 100);
+    const ptsStr = r.points > 0 ? r.points.toLocaleString('id-ID', { maximumFractionDigits: 1 }) : '0';
+    const isAct = r.month === activeMonth;
+    return `<button type="button" class="ana-col${isAct ? ' active' : ''}" data-ana-month="${r.month}" title="${escHtml(r.folderName)}: ${ptsStr} / ${r.target} poin (${r.filesCount} berkas). Klik untuk membuka bulan ini.">
+      <span class="ana-col-pts">${ptsStr}</span>
+      <span class="ana-bar-stage">
+        <span class="ana-bar-fill${r.hit ? ' hit' : ''}" style="height:${fillH.toFixed(1)}%;"></span>
+        <span class="ana-target-line" style="bottom:${tgtBottom.toFixed(1)}%;" title="Target ${r.target} poin"></span>
+      </span>
+      <span class="ana-col-lbl">${r.shortName}</span>
+      <span class="ana-col-tgt">T:${r.target}</span>
+    </button>`;
+  }).join('');
+
+  const tableRowsHtml = enriched.map(r => {
+    const statusHtml = r.hit
+      ? `<span class="ana-badge hit">Tercapai (${r.pct.toLocaleString('id-ID', { maximumFractionDigits: 0 })}%)</span>`
+      : r.filesCount > 0
+        ? `<span class="ana-badge prog">${r.pct.toLocaleString('id-ID', { maximumFractionDigits: 1 })}%</span>`
+        : `<span class="ana-badge st-empty">Kosong</span>`;
+    return `<tr class="${r.month === activeMonth ? 'is-active-month' : ''}">
+      <td><b>${r.month}. ${r.monthName}</b></td>
+      <td style="color:var(--text-dim);">${r.folderExists ? escHtml(r.folderName) : 'Belum dibuat'}</td>
+      <td>${r.filesCount}</td>
+      <td>${r.activeDays} hari</td>
+      <td>${r.totalMinutes > 0 ? fmtDuration(r.totalMinutes) : '0 menit'}</td>
+      <td><b>${r.points.toLocaleString('id-ID', { maximumFractionDigits: 2 })}</b></td>
+      <td><input type="number" class="ana-tgt-in" data-tgt-month="${r.month}" min="1" max="999" value="${r.target}" aria-label="Target poin bulan ${r.monthName}"></td>
+      <td>${statusHtml}</td>
+      <td><button type="button" class="preset-btn" data-open-month="${r.month}">Buka</button></td>
+    </tr>`;
+  }).join('');
+
+  anaContent.innerHTML = `
+    <div class="ana-kpis">
+      <div class="ana-kpi">
+        <div class="ana-kpi-lbl">Total Poin Tahun ${activeYear}</div>
+        <div class="ana-kpi-val${totalPoints >= totalTarget ? ' good' : ''}">${totalPoints.toLocaleString('id-ID', { maximumFractionDigits: 2 })}</div>
+        <div class="ana-kpi-sub">dari target ${totalTarget.toLocaleString('id-ID')} poin (${yearPct.toLocaleString('id-ID', { maximumFractionDigits: 1 })}%)</div>
+      </div>
+      <div class="ana-kpi">
+        <div class="ana-kpi-lbl">Bulan Mencapai Target</div>
+        <div class="ana-kpi-val${monthsHit > 0 ? ' good' : ''}">${monthsHit} / 12</div>
+        <div class="ana-kpi-sub">berdasarkan target tiap bulan</div>
+      </div>
+      <div class="ana-kpi">
+        <div class="ana-kpi-lbl">Total Bukti Dukung</div>
+        <div class="ana-kpi-val">${totalFiles.toLocaleString('id-ID')}</div>
+        <div class="ana-kpi-sub">${fmtDuration(totalMinutes)} tercatat</div>
+      </div>
+      <div class="ana-kpi">
+        <div class="ana-kpi-lbl">Hari Aktif Terisi Eviden</div>
+        <div class="ana-kpi-val">${totalDays.toLocaleString('id-ID')} hari</div>
+        <div class="ana-kpi-sub">gabungan 12 subfolder bulan</div>
+      </div>
+    </div>
+
+    <div class="ana-chart-card">
+      <div class="ana-chart-title">Capaian poin bulanan dibanding target (${activeYear})</div>
+      <div class="ana-chart-sub">Garis putus-putus kuning menandai target masing-masing bulan (default 100 poin, bisa diubah misal 80 poin saat Ramadhan). Klik batang bulan untuk membuka folder dan kalendernya.</div>
+      <div class="ana-chart-scroll"><div class="ana-bars">${barsHtml}</div></div>
+    </div>
+
+    <div class="ana-table-wrap">
+      <table class="ana-table">
+        <thead>
+          <tr>
+            <th>Bulan</th><th>Subfolder</th><th>Bukti</th><th>Hari Aktif</th><th>Durasi</th><th>Poin</th><th>Target</th><th>Capaian</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>${tableRowsHtml}</tbody>
+      </table>
+    </div>
+  `;
+
+  anaContent.querySelectorAll('.ana-col[data-ana-month]').forEach(btn => {
+    btn.addEventListener('click', () => setActiveMonth(Number(btn.dataset.anaMonth)));
+  });
+  anaContent.querySelectorAll('[data-open-month]').forEach(btn => {
+    btn.addEventListener('click', () => setActiveMonth(Number(btn.dataset.openMonth)));
+  });
+  anaContent.querySelectorAll('.ana-tgt-in[data-tgt-month]').forEach(inp => {
+    inp.addEventListener('change', () => {
+      setMonthTarget(activeYear, Number(inp.dataset.tgtMonth), inp.value);
+    });
+  });
+}
+
+btnRefreshAnalytics.addEventListener('click', () => renderYearAnalytics(true));
+
+async function exportYearAnalyticsExcel(){
+  if(!isLocalYearlyMode()){
+    alert('Aktifkan mode Folder Induk (Per Bulan) terlebih dulu untuk mengekspor rekap tahunan.');
+    return;
+  }
+  if(typeof XLSX === 'undefined'){
+    alert('Pustaka Excel gagal dimuat. Periksa koneksi internet lalu coba lagi.');
+    return;
+  }
+  if(!yearAnalyticsCache){
+    await renderYearAnalytics(true);
+    if(!yearAnalyticsCache) return;
+  }
+  let sumFiles = 0, sumDays = 0, sumMins = 0, sumPts = 0, sumTgt = 0;
+  const rows = yearAnalyticsCache.map(r => {
+    const tgt = getMonthTarget(activeYear, r.month);
+    const pct = tgt > 0 ? Number(((r.points / tgt) * 100).toFixed(1)) : 0;
+    const pts = Number(r.points.toFixed(2));
+    sumFiles += r.filesCount;
+    sumDays += r.activeDays;
+    sumMins += r.totalMinutes;
+    sumPts += pts;
+    sumTgt += tgt;
+    return {
+      'No.': r.month,
+      'Bulan': r.monthName,
+      'Nama Subfolder': r.folderName,
+      'Jumlah Bukti': r.filesCount,
+      'Hari Aktif': r.activeDays,
+      'Total Durasi': r.totalMinutes > 0 ? fmtDuration(r.totalMinutes) : '0 menit',
+      'Total Poin': pts,
+      'Target Poin': tgt,
+      'Capaian (%)': pct,
+      'Status': pts >= tgt ? 'Tercapai' : (r.filesCount > 0 ? 'Belum Tercapai' : 'Kosong')
+    };
+  });
+  rows.push({
+    'No.': '',
+    'Bulan': `Total ${activeYear}`,
+    'Nama Subfolder': storage.folderName,
+    'Jumlah Bukti': sumFiles,
+    'Hari Aktif': sumDays,
+    'Total Durasi': fmtDuration(sumMins),
+    'Total Poin': Number(sumPts.toFixed(2)),
+    'Target Poin': sumTgt,
+    'Capaian (%)': sumTgt > 0 ? Number(((sumPts / sumTgt) * 100).toFixed(1)) : 0,
+    'Status': sumPts >= sumTgt ? 'Tercapai' : 'Belum Tercapai'
+  });
+  const ws = XLSX.utils.json_to_sheet(rows);
+  ws['!cols'] = [{ wch: 5 }, { wch: 13 }, { wch: 18 }, { wch: 13 }, { wch: 11 }, { wch: 16 }, { wch: 11 }, { wch: 12 }, { wch: 12 }, { wch: 15 }];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, `Rekap ${activeYear}`);
+  const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const filename = `rekap-tahunan-esa-${activeYear}.xlsx`;
+  try{
+    await storage.writeRoot(filename, blob);
+    esaAlert(`Rekap tahunan berhasil disimpan ke folder induk "${storage.folderName}" dengan nama "${filename}".`, 'Export Excel Tahunan Berhasil', '📊');
+  } catch(err){
+    console.error('Gagal simpan Excel tahunan ke folder induk:', err);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+}
+btnExportYearExcel.addEventListener('click', exportYearAnalyticsExcel);
 
 function renderFolderTable(){
   const rows = visibleFolderRows();
@@ -2726,7 +4293,7 @@ function renderFolderTable(){
               <span>:</span>
               <input type="number" min="0" max="59" placeholder="mm" class="editEndM" value="${eParts[1] || ''}">
             </div></div>
-            <div class="field titleField"><label>Judul Kegiatan</label><input type="text" class="editTitle" value="${escHtml(f.title)}"></div>
+            <div class="field titleField"><label>Judul Kegiatan</label><input type="text" class="editTitle" value="${escHtml(f.title)}" autocomplete="off" aria-autocomplete="list" aria-controls="titleSuggestMenu"></div>
           </div>
           <div class="edit-actions">
             <button class="btn btn-ghost btnCancelEdit" data-idx="${idx}">Batal</button>
@@ -2865,6 +4432,9 @@ async function saveFileEdit(record, draft){
     console.error(err);
     alert('Gagal menyimpan perubahan: ' + err.message);
     return;
+  }
+  if(title && title !== 'Tanpa Judul' && typeof recordTitleHistory === 'function'){
+    recordTitleHistory([title], { bumpCount: true });
   }
   editingFile = null;
   await refreshFolderFiles();
@@ -3056,19 +4626,105 @@ ${xrefOffset}
 }
 
 
-async function downloadEntry(entry){
+async function downloadEntry(entry, opts = {}){
+  const timeCheck = validateEntryTime(entry);
+  if(!timeCheck.valid){
+    showToast(timeCheck.message || 'Periksa jam kegiatan terlebih dulu.', 'warn');
+    return false;
+  }
+  if(!entry.title.trim() && !opts.allowEmptyTitle){
+    const card = itemsGrid.querySelector(`.item[data-entry-id="${entry.id}"]`);
+    const titleInp = card && card.querySelector('.titleInput');
+    if(titleInp){
+      titleInp.classList.add('input-warn');
+      titleInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    const okEmpty = await esaConfirm(
+      'Judul kegiatan masih kosong. Jika dilanjutkan, berkas akan dinamai "Tanpa Judul". Tetap simpan?',
+      'Judul Kegiatan Kosong',
+      { confirmText: 'Simpan Tanpa Judul', cancelText: 'Isi Judul Dulu', icon: '⚠️' }
+    );
+    if(!okEmpty){
+      if(titleInp) titleInp.focus();
+      return false;
+    }
+  }
   if(storage){
     const conflict = findFolderConflict(entry);
     if(conflict){
       const ok = await esaConfirm(`Nomor ${entry.day}.${entry.seq} sudah ada di folder ("${conflict.title}"). Timpa file itu dengan bukti ini?`, 'Konfirmasi Timpa File', { confirmText: 'Timpa File', icon: '⚠️' });
-      if(!ok) return;
+      if(!ok) return false;
     }
   }
-  const saved = await saveBlobToFolder(entry.blob, buildFilename(entry));
+  const filename = buildFilename(entry);
+  const saved = await saveBlobToFolder(entry.blob, filename);
+  if(entry.title && entry.title.trim() && typeof recordTitleHistory === 'function'){
+    recordTitleHistory([entry.title.trim()], { bumpCount: true });
+  }
   entry.savedToFolder = saved;
   renderItems();
-  if(saved) refreshFolderFiles();
+  if(saved){
+    await refreshFolderFiles();
+    if(!opts.silentToast) showToast(`Tersimpan ke folder: ${filename}`, 'ok');
+  } else if(!opts.silentToast){
+    showToast(`Berhasil diunduh: ${filename}`, 'ok');
+  }
+  return true;
 }
+
+async function saveAllEntries(){
+  const pending = entries.filter(e => !e.savedToFolder && !e.processing);
+  if(!pending.length) return;
+  const emptyTitleList = pending.filter(e => !e.title.trim());
+  let allowEmpty = false;
+  if(emptyTitleList.length){
+    const okEmpty = await esaConfirm(
+      `Ada ${emptyTitleList.length} bukti dengan judul kegiatan kosong (akan dinamai "Tanpa Judul"). Tetap simpan semua?`,
+      'Judul Kegiatan Kosong',
+      { confirmText: 'Simpan Semua', cancelText: 'Lengkapi Judul Dulu', icon: '⚠️' }
+    );
+    if(!okEmpty){
+      const firstEmpty = itemsGrid.querySelector(`.item[data-entry-id="${emptyTitleList[0].id}"] .titleInput`);
+      if(firstEmpty){
+        firstEmpty.classList.add('input-warn');
+        firstEmpty.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstEmpty.focus();
+      }
+      return;
+    }
+    allowEmpty = true;
+  }
+  let savedCount = 0;
+  let skippedInvalid = 0;
+  for(const entry of pending){
+    if(!validateEntryTime(entry).valid){
+      skippedInvalid++;
+      continue;
+    }
+    const ok = await downloadEntry(entry, { allowEmptyTitle: allowEmpty, silentToast: true });
+    if(ok) savedCount++;
+  }
+  if(savedCount > 0){
+    const tail = skippedInvalid ? ` (${skippedInvalid} dilewati karena jam tidak valid)` : '';
+    showToast(`${savedCount} bukti berhasil ${storage ? 'disimpan ke folder' : 'diunduh'}${tail}.`, 'ok', 3200);
+  } else if(skippedInvalid > 0){
+    showToast(`${skippedInvalid} bukti belum disimpan karena jam selesai tidak valid.`, 'warn', 3200);
+  }
+}
+
+function clearSavedEntries(){
+  const saved = entries.filter(e => e.savedToFolder);
+  if(!saved.length) return;
+  saved.forEach(releaseEntry);
+  entries = entries.filter(e => !e.savedToFolder);
+  renderItems();
+  updateSeqPreview();
+  showToast(`${saved.length} bukti tersimpan dibersihkan dari daftar antrean.`, 'info');
+}
+
+if(btnSaveAll) btnSaveAll.addEventListener('click', saveAllEntries);
+if(btnClearSaved) btnClearSaved.addEventListener('click', clearSavedEntries);
+if(btnJumpArsip) btnJumpArsip.addEventListener('click', () => focusPanel('panelArsip'));
 
 // ===== Mode pengambilan: Tunggal (JPEG) atau Multi halaman (satu PDF) =====
 const CAPTURE_MODE_KEY = 'captureMode';
@@ -3084,8 +4740,8 @@ const trayInfo = document.getElementById('trayInfo');
 const btnBuildPdf = document.getElementById('btnBuildPdf');
 const btnClearTray = document.getElementById('btnClearTray');
 const DROP_HINTS = {
-  single: 'Tekan <b>Ctrl+V</b> di mana saja pada halaman ini untuk menempel screenshot dari clipboard — atau seret file gambar ke sini.',
-  multi: 'Mode <b>Multi halaman</b>: tempel (<b>Ctrl+V</b>), seret file, atau ambil dari layar berulang kali — setiap gambar menjadi <b>satu halaman</b> di baki PDF di bawah.'
+  single: 'Tekan <b>Ctrl+V</b> di mana saja pada halaman ini untuk menempel screenshot dari clipboard, atau seret file gambar / PDF ke sini.',
+  multi: 'Mode <b>Multi halaman</b>: tempel (<b>Ctrl+V</b>), seret file gambar / PDF, atau ambil dari layar berulang kali. Setiap gambar atau halaman PDF masuk ke baki PDF di bawah.'
 };
 
 function releasePage(pg){
@@ -3093,8 +4749,12 @@ function releasePage(pg){
   if(pg.finalUrl){ URL.revokeObjectURL(pg.finalUrl); pg.finalUrl = null; }
 }
 function releaseEntry(entry){
-  if(entry.kind === 'pdf') (entry.pages || []).forEach(releasePage);
-  else if(entry.url) URL.revokeObjectURL(entry.url);
+  if(entry.kind === 'pdf'){
+    (entry.pages || []).forEach(releasePage);
+    if(entry.rawPdfUrl){ URL.revokeObjectURL(entry.rawPdfUrl); entry.rawPdfUrl = null; }
+  } else if(entry.url){
+    URL.revokeObjectURL(entry.url);
+  }
 }
 
 function renderModeUI(){
@@ -3137,6 +4797,7 @@ async function addTrayPage(rawBlob){
   const pg = { id: ++trayIdCounter, original: rawBlob, source: rawBlob, natural: rawBlob, naturalUrl: URL.createObjectURL(rawBlob), final: null, finalUrl: null, censored: 0, processing: true };
   trayPages.push(pg);
   renderTray();
+  showToast(`Halaman #${trayPages.length} ditambahkan ke baki PDF.`, 'info', 2000);
   try{
     // Sama seperti mode Tunggal: selalu jadi JPEG asli (PDF menanam JPEG apa adanya)
     const compressed = await compressImage(rawBlob, MAX_BYTES);
@@ -3235,6 +4896,7 @@ function censorTrayPage(pg){
 async function buildPdfWithinBudget(pages, report){
   const n = pages.length;
   const budget = MAX_BYTES - (PDF_OVERHEAD_BASE + PDF_OVERHEAD_PAGE * n);
+  const pageMinWidth = n > 6 ? Math.max(420, Math.round(4200 / n)) : 640;
   const blobs = pages.map(pg => pg.natural);
   let total = blobs.reduce((sum, b) => sum + b.size, 0);
   if(total > budget){
@@ -3250,7 +4912,7 @@ async function buildPdfWithinBudget(pages, report){
       for(let i = 0; i < n; i++){
         if(blobs[i].size > cap){
           if(report) report(`⏳ Mengecilkan halaman ${i + 1}/${n}…`);
-          blobs[i] = await compressImage(pages[i].source, cap);
+          blobs[i] = await compressImage(pages[i].source, cap, pageMinWidth);
         }
       }
       total = blobs.reduce((sum, b) => sum + b.size, 0);
@@ -3260,6 +4922,234 @@ async function buildPdfWithinBudget(pages, report){
   if(report) report('⏳ Menyusun PDF…');
   const pdf = await buildCombinedPdf(blobs.map(b => ({ blob: b })));
   return { pdf, blobs };
+}
+
+// --- Dukungan unggah PDF langsung (pass-through <= 500 KB, kompres otomatis > 500 KB via PDF.js) ---
+const PDFJS_SCRIPT_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+const PDFJS_WORKER_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+function isPdfFile(file){
+  if(!file) return false;
+  if(file.type === 'application/pdf') return true;
+  return /\.pdf$/i.test(file.name || '');
+}
+
+function pdfBaseTitle(file){
+  if(!file || !file.name) return '';
+  return file.name.replace(/\.pdf$/i, '').trim();
+}
+
+async function ensurePdfJs(){
+  if(!window.pdfjsLib){
+    try{
+      await loadScriptOnce(PDFJS_SCRIPT_SRC);
+    } catch(err){
+      throw new Error('Gagal memuat pustaka kompresi PDF (PDF.js). Pastikan perangkat terhubung ke internet saat mengompres PDF di atas 500 KB.');
+    }
+  }
+  if(!window.pdfjsLib || !window.pdfjsLib.getDocument){
+    throw new Error('Pustaka PDF.js tidak siap di browser ini.');
+  }
+  if(window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc){
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_SRC;
+  }
+  return window.pdfjsLib;
+}
+
+async function openPdfDocument(uint8Data){
+  const pdfjs = await ensurePdfJs();
+  try{
+    return await pdfjs.getDocument({ data: uint8Data.slice() }).promise;
+  } catch(err){
+    if(err && (err.name === 'PasswordException' || /password/i.test(String(err.message || '')))){
+      throw new Error('Berkas PDF dilindungi kata sandi sehingga tidak bisa dikompres otomatis.');
+    }
+    // Fallback tanpa worker (berguna saat index.html dibuka langsung lewat file://)
+    try{
+      return await pdfjs.getDocument({ data: uint8Data.slice(), disableWorker: true }).promise;
+    } catch(err2){
+      if(err2 && (err2.name === 'PasswordException' || /password/i.test(String(err2.message || '')))){
+        throw new Error('Berkas PDF dilindungi kata sandi sehingga tidak bisa dikompres otomatis.');
+      }
+      throw err2;
+    }
+  }
+}
+
+async function renderPdfToPageBlobs(pdfBlob, onProgress){
+  const rawBytes = new Uint8Array(await pdfBlob.arrayBuffer());
+  const doc = await openPdfDocument(rawBytes);
+  const numPages = doc.numPages;
+  if(!numPages) throw new Error('Berkas PDF tidak memiliki halaman.');
+
+  const targetWidth = numPages > 6 ? 1100 : 1400;
+  const pageBlobs = [];
+  try{
+    for(let p = 1; p <= numPages; p++){
+      if(onProgress) onProgress(p, numPages);
+      const page = await doc.getPage(p);
+      const baseVp = page.getViewport({ scale: 1 });
+      const scale = Math.min(2, Math.max(0.9, targetWidth / Math.max(1, baseVp.width)));
+      const vp = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(vp.width));
+      canvas.height = Math.max(1, Math.round(vp.height));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.92));
+      if(!blob) throw new Error(`Gagal merender halaman ${p} dari PDF.`);
+      pageBlobs.push(blob);
+      if(page.cleanup) page.cleanup();
+    }
+  } finally {
+    if(doc.destroy) doc.destroy().catch(() => {});
+  }
+  return pageBlobs;
+}
+
+async function createTrayPageFromBlob(blob, minWidth = 640){
+  const compressed = await compressImage(blob, MAX_BYTES, minWidth);
+  return {
+    id: ++trayIdCounter,
+    original: blob,
+    source: blob,
+    natural: compressed,
+    naturalUrl: URL.createObjectURL(compressed),
+    final: null,
+    finalUrl: null,
+    censored: 0,
+    processing: false
+  };
+}
+
+function updateEntryProgressUI(entry, text){
+  entry.statusText = text;
+  const card = itemsGrid.querySelector(`.item[data-entry-id="${entry.id}"]`);
+  const tag = card && card.querySelector('.size-tag');
+  if(tag) tag.textContent = text;
+}
+
+async function addPdfFile(file){
+  const day = selectedDay();
+  if(day === null){ alert('Pilih tanggal kegiatan terlebih dulu.'); return; }
+
+  // Mode Multi halaman: ekstrak seluruh halaman PDF ke baki agar bisa digabung / disensor
+  if(captureMode === 'multi'){
+    const prevLabel = btnBuildPdf.textContent;
+    btnBuildPdf.disabled = true;
+    try{
+      trayInfo.textContent = '⏳ Membaca halaman PDF…';
+      const pageBlobs = await renderPdfToPageBlobs(file, (p, total) => {
+        trayInfo.textContent = `⏳ Memuat halaman PDF ${p}/${total}…`;
+      });
+      for(const blob of pageBlobs){
+        await addTrayPage(blob);
+      }
+    } catch(err){
+      console.error('Impor PDF ke baki gagal', err);
+      alert('Gagal membaca PDF: ' + ((err && err.message) || err));
+    } finally {
+      btnBuildPdf.textContent = prevLabel;
+      renderTray();
+    }
+    return;
+  }
+
+  // Mode Tunggal & PDF sudah <= 500 KB: pertahankan asli (teks dan TTE tetap utuh)
+  if(file.size <= MAX_BYTES){
+    const seq = getMaxSeqForDay(day) + 1;
+    const entry = {
+      id: ++idCounter,
+      kind: 'pdf',
+      rawPdf: true,
+      rawPdfUrl: null,
+      blob: file,
+      url: '',
+      pages: [],
+      day,
+      seq,
+      title: pdfBaseTitle(file),
+      startH: '', startM: '', endH: '', endM: '',
+      startTime: '', endTime: '',
+      sizeBytes: file.size,
+      processing: false,
+      savedToFolder: false,
+      sourceBlob: file,
+      censored: 0
+    };
+    entries.push(entry);
+    renderItems();
+    updateSeqPreview();
+    showToast(`PDF ${entry.day}.${entry.seq} ditambahkan ke daftar.`, 'ok');
+    focusNewEntryCard(entry.id);
+    return;
+  }
+
+  // Mode Tunggal & PDF > 500 KB: render halaman + kompres otomatis <= 500 KB
+  const seq = getMaxSeqForDay(day) + 1;
+  const entry = {
+    id: ++idCounter,
+    kind: 'pdf',
+    rawPdf: false,
+    blob: file,
+    url: '',
+    pages: [],
+    day,
+    seq,
+    title: pdfBaseTitle(file),
+    startH: '', startM: '', endH: '', endM: '',
+    startTime: '', endTime: '',
+    sizeBytes: file.size,
+    processing: true,
+    statusText: 'Memuat PDF…',
+    savedToFolder: false,
+    sourceBlob: file,
+    censored: 0
+  };
+  entries.push(entry);
+  renderItems();
+  updateSeqPreview();
+  showToast(`PDF ${entry.day}.${entry.seq} ditambahkan, sedang mengompres <= 500 KB...`, 'info', 3000);
+  focusNewEntryCard(entry.id);
+
+  try{
+    const pageBlobs = await renderPdfToPageBlobs(file, (p, total) => {
+      updateEntryProgressUI(entry, `Merender hal. ${p}/${total}…`);
+    });
+    const n = pageBlobs.length;
+    const pageMinWidth = n > 6 ? Math.max(420, Math.round(4200 / n)) : 640;
+    const pageObjs = [];
+    for(let i = 0; i < n; i++){
+      updateEntryProgressUI(entry, `Menyiapkan hal. ${i + 1}/${n}…`);
+      pageObjs.push(await createTrayPageFromBlob(pageBlobs[i], pageMinWidth));
+    }
+    const { pdf, blobs } = await buildPdfWithinBudget(pageObjs, msg => {
+      updateEntryProgressUI(entry, msg.replace(/^⏳\s*/, ''));
+    });
+    pageObjs.forEach((pg, i) => {
+      pg.final = blobs[i];
+      pg.finalUrl = URL.createObjectURL(blobs[i]);
+    });
+    entry.blob = pdf;
+    entry.pages = pageObjs;
+    entry.url = pageObjs[0].finalUrl;
+    entry.sizeBytes = pdf.size;
+    entry.processing = false;
+    entry.statusText = '';
+    renderItems();
+    if(pdf.size > MAX_BYTES){
+      alert(`PDF berukuran ${fmtSize(pdf.size)}, masih di atas batas 500 KB karena jumlah halaman atau kepadatan gambar tinggi. Klik "Ubah halaman" untuk menghapus halaman yang tidak diperlukan.`);
+    }
+  } catch(err){
+    console.error('Kompresi PDF gagal', err);
+    releaseEntry(entry);
+    entries = entries.filter(x => x.id !== entry.id);
+    renderItems();
+    updateSeqPreview();
+    alert('Gagal mengompres PDF: ' + ((err && err.message) || err));
+  }
 }
 
 async function buildPdfFromTray(){
@@ -3292,9 +5182,10 @@ async function buildPdfFromTray(){
     updateSeqPreview();
     if(pdf.size > MAX_BYTES){
       alert(`PDF berukuran ${fmtSize(pdf.size)}, masih di atas batas 500 KB walau halamannya sudah dikecilkan. Kurangi jumlah halaman atau ambil screenshot pada area yang lebih kecil.`);
+    } else {
+      showToast(`PDF ${entry.day}.${entry.seq} (${entry.pages.length} halaman) siap disimpan.`, 'ok');
     }
-    const last = itemsGrid.lastElementChild;
-    if(last && last.scrollIntoView) last.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    focusNewEntryCard(entry.id);
   } catch(err){
     console.error(err);
     alert('Gagal membuat PDF: ' + ((err && err.message) || err));
@@ -3307,17 +5198,43 @@ btnBuildPdf.addEventListener('click', buildPdfFromTray);
 
 // Mengembalikan kartu PDF ke baki (tambah / hapus / urutkan / sensor halaman), jam & judul ikut terbawa
 async function editPdfPages(entry){
+  if(entry.processing) return;
   if(trayPages.length){
     const ok = await esaConfirm(`Baki masih berisi ${trayPages.length} halaman yang belum dibuat jadi PDF. Halaman itu akan dibuang dan diganti dengan halaman dari PDF ini. Lanjutkan?`, 'Ganti Isi Baki', { confirmText: 'Ganti Baki', danger: true, icon: '⚠️' });
     if(!ok) return;
   }
+  let targetPages = entry.pages;
+  if(entry.rawPdf || !targetPages || !targetPages.length){
+    entry.processing = true;
+    entry.statusText = 'Membuka halaman PDF…';
+    renderItems();
+    try{
+      const pageBlobs = await renderPdfToPageBlobs(entry.blob, (p, total) => {
+        updateEntryProgressUI(entry, `Merender hal. ${p}/${total}…`);
+      });
+      const n = pageBlobs.length;
+      const pageMinWidth = n > 6 ? Math.max(420, Math.round(4200 / n)) : 640;
+      targetPages = [];
+      for(let i = 0; i < n; i++){
+        targetPages.push(await createTrayPageFromBlob(pageBlobs[i], pageMinWidth));
+      }
+    } catch(err){
+      console.error('Gagal membuka halaman PDF', err);
+      entry.processing = false;
+      entry.statusText = '';
+      renderItems();
+      alert('Gagal membuka halaman PDF untuk diubah atau disensor: ' + ((err && err.message) || err));
+      return;
+    }
+  }
   trayPages.forEach(releasePage);
-  entry.pages.forEach(pg => {
+  targetPages.forEach(pg => {
     if(pg.finalUrl){ URL.revokeObjectURL(pg.finalUrl); pg.finalUrl = null; }
     pg.final = null;
   });
-  trayPages = entry.pages;
+  trayPages = targetPages;
   trayMeta = { day: entry.day, seq: entry.seq, title: entry.title, startH: entry.startH, startM: entry.startM, endH: entry.endH, endM: entry.endM, startTime: entry.startTime, endTime: entry.endTime };
+  if(entry.rawPdfUrl){ URL.revokeObjectURL(entry.rawPdfUrl); entry.rawPdfUrl = null; }
   entries = entries.filter(e => e.id !== entry.id);
   setCaptureMode('multi', { skipConfirm: true });
   renderTray();
@@ -3327,6 +5244,7 @@ async function editPdfPages(entry){
 }
 
 async function addEntry(rawBlob){
+  if(isPdfFile(rawBlob)) return addPdfFile(rawBlob);
   if(captureMode === 'multi') return addTrayPage(rawBlob);
   const day = selectedDay();
   if(day === null){ alert('Pilih tanggal kegiatan terlebih dulu.'); return; }
@@ -3338,6 +5256,8 @@ async function addEntry(rawBlob){
   entries.push(entry);
   renderItems();
   updateSeqPreview();
+  showToast(`Bukti ${entry.day}.${entry.seq} ditambahkan ke daftar.`, 'ok');
+  focusNewEntryCard(entry.id);
 
   try{
     // Selalu dikonversi lewat canvas → JPEG asli, bukan cuma saat ukurannya kelebihan.
@@ -3361,7 +5281,7 @@ document.addEventListener('paste', (e) => {
   const items = e.clipboardData && e.clipboardData.items;
   if(!items) return;
   for(const item of items){
-    if(item.type && item.type.startsWith('image/')){
+    if(item.type && (item.type.startsWith('image/') || item.type === 'application/pdf')){
       const blob = item.getAsFile();
       if(blob) addEntry(blob);
     }
@@ -3388,7 +5308,7 @@ fileInput.addEventListener('change', (e) => {
   dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('drag'); });
 });
 dropzone.addEventListener('drop', e => {
-  const files = Array.from(e.dataTransfer.files || []).filter(f => f.type.startsWith('image/'));
+  const files = Array.from(e.dataTransfer.files || []).filter(f => (f.type && f.type.startsWith('image/')) || isPdfFile(f));
   files.forEach(f => addEntry(f));
 });
 
@@ -3426,15 +5346,10 @@ function fmtNum(n){ return Number(n).toLocaleString('id-ID'); }
 function renderVisitStats(local, remote){
   const el = document.getElementById('visitStats');
   if(!el) return;
-  let html = `<span class="chip" title="Dihitung dari browser ini saja">👁 Dibuka <b>${fmtNum(local.total)}</b>× di perangkat ini</span>`;
-  if(remote && remote !== 'error'){
-    html += `<span class="chip" title="Gabungan semua pengguna ESA">🌐 Total akses <b>${fmtNum(remote.total)}</b></span>`;
-    html += `<span class="chip">Hari ini <b>${fmtNum(remote.today)}</b></span>`;
-    html += `<span class="chip">Pengguna unik <b>${fmtNum(remote.unique)}</b></span>`;
-  } else if(remote === 'error'){
-    html += `<span class="chip warn">⚠ Counter pusat tidak terjangkau</span>`;
-  }
-  el.innerHTML = html;
+  const total = (remote && remote !== 'error' && typeof remote.total === 'number')
+    ? remote.total
+    : (local && typeof local.total === 'number' ? local.total : 0);
+  el.innerHTML = `<span class="chip" title="Total akses ESA">🌐 Total akses <b>${fmtNum(total)}</b></span>`;
 }
 
 async function initVisitCounter(){
@@ -3531,7 +5446,14 @@ function closePreview(){
 // Bukti yang sedang disiapkan (daftar di bawah)
 function openPreview(entryId){
   const picked = entries.find(e => e.id === entryId);
-  if(picked && picked.kind === 'pdf'){
+  if(!picked || picked.processing) return;
+  if(picked.kind === 'pdf'){
+    if(picked.rawPdf || !picked.pages || !picked.pages.length){
+      if(!picked.rawPdfUrl) picked.rawPdfUrl = URL.createObjectURL(picked.blob);
+      const win = window.open(picked.rawPdfUrl, '_blank');
+      if(!win) alert('Browser memblokir tab baru. Izinkan pop-up untuk membuka pratinjau PDF.');
+      return;
+    }
     const pageItems = picked.pages.map((pg, i) => ({
       getUrl: async () => pg.finalUrl || pg.naturalUrl,
       caption: `📑 ${picked.day}.${picked.seq} · ${picked.title.trim() || 'Tanpa judul'} · halaman ${i + 1} dari ${picked.pages.length}`
@@ -3907,12 +5829,12 @@ document.querySelectorAll('[data-copy-url]').forEach(btn => {
 });
 
 window.addEventListener('scroll', () => {
-  const panelIds = ['panelTanggal', 'panelLokasi', 'panelAmbil', 'panelDaftar'];
+  const panelIds = ['panelTanggal', 'panelLokasi', 'panelAmbil', 'panelDaftar', 'panelArsip'];
   let current = '';
   const scrollPos = window.scrollY + 180;
   for(const id of panelIds){
     const el = document.getElementById(id);
-    if(el && el.offsetTop <= scrollPos){
+    if(el && el.style.display !== 'none' && el.offsetTop <= scrollPos){
       current = id;
     }
   }
@@ -3923,18 +5845,232 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// --- Halaman tersendiri: Panduan (#panduan) & Ekstensi Bridge (#bridge) ---
+// ===== Saran Judul Kegiatan Otomatis (dari folder + riwayat IndexedDB) =====
+const TITLE_HISTORY_KEY = 'titleHistory';
+const titleSuggestMenu = document.getElementById('titleSuggestMenu');
+let titleHistoryMap = {}; // { lowerKey: { title, count, lastUsed } }
+let activeSuggestInput = null;
+let suggestItems = [];
+let suggestActiveIdx = -1;
+
+async function initTitleHistory(){
+  try{
+    const saved = await idbGet(TITLE_HISTORY_KEY);
+    if(saved && typeof saved === 'object') titleHistoryMap = { ...saved };
+  } catch(e){ /* abaikan */ }
+}
+
+function recordTitleHistory(titles, opts = {}){
+  const list = Array.isArray(titles) ? titles : [titles];
+  const bump = opts.bumpCount !== false;
+  const now = Date.now();
+  let changed = false;
+  list.forEach(raw => {
+    const clean = String(raw || '').trim();
+    if(!clean || clean.length < 2 || clean.toLowerCase() === 'tanpa judul') return;
+    const key = clean.toLowerCase();
+    const prev = titleHistoryMap[key];
+    if(!prev){
+      titleHistoryMap[key] = { title: clean, count: 1, lastUsed: now };
+      changed = true;
+    } else if(bump){
+      prev.title = clean;
+      prev.count = (prev.count || 1) + 1;
+      prev.lastUsed = now;
+      changed = true;
+    }
+  });
+  if(changed){
+    // Batasi maksimal 200 judul terbaru/tersering agar IndexedDB tetap ringan
+    const all = Object.entries(titleHistoryMap);
+    if(all.length > 200){
+      all.sort((a, b) => (b[1].count - a[1].count) || (b[1].lastUsed - a[1].lastUsed));
+      titleHistoryMap = Object.fromEntries(all.slice(0, 200));
+    }
+    idbSet(TITLE_HISTORY_KEY, titleHistoryMap).catch(() => {});
+  }
+}
+
+function collectTitleSuggestions(query){
+  const q = String(query || '').trim().toLowerCase();
+  const pool = new Map();
+
+  Object.entries(titleHistoryMap).forEach(([k, v]) => {
+    if(v && v.title) pool.set(k, { title: v.title, count: v.count || 1, lastUsed: v.lastUsed || 0 });
+  });
+  folderFilesCache.forEach(f => {
+    const t = String(f.title || '').trim();
+    if(!t || t.toLowerCase() === 'tanpa judul') return;
+    const k = t.toLowerCase();
+    const cur = pool.get(k);
+    if(cur) cur.count = Math.max(cur.count, (cur._folderHits || 0) + 1), cur._folderHits = (cur._folderHits || 0) + 1;
+    else pool.set(k, { title: t, count: 1, lastUsed: Date.now() - 1000, _folderHits: 1 });
+  });
+  entries.forEach(e => {
+    const t = String(e.title || '').trim();
+    if(!t || t.toLowerCase() === 'tanpa judul') return;
+    const k = t.toLowerCase();
+    if(!pool.has(k)) pool.set(k, { title: t, count: 1, lastUsed: Date.now() });
+  });
+
+  let items = Array.from(pool.values());
+  if(q){
+    items = items.filter(it => {
+      const low = it.title.toLowerCase();
+      return low.includes(q) && low !== q;
+    });
+    items.sort((a, b) => {
+      const aPre = a.title.toLowerCase().startsWith(q) ? 1 : 0;
+      const bPre = b.title.toLowerCase().startsWith(q) ? 1 : 0;
+      if(aPre !== bPre) return bPre - aPre;
+      if(b.count !== a.count) return b.count - a.count;
+      return b.lastUsed - a.lastUsed;
+    });
+    return items.slice(0, 8);
+  }
+  items.sort((a, b) => (b.count - a.count) || (b.lastUsed - a.lastUsed));
+  return items.slice(0, 6);
+}
+
+function highlightMatch(text, query){
+  const q = String(query || '').trim();
+  if(!q) return escHtml(text);
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if(idx < 0) return escHtml(text);
+  return escHtml(text.slice(0, idx)) + '<mark>' + escHtml(text.slice(idx, idx + q.length)) + '</mark>' + escHtml(text.slice(idx + q.length));
+}
+
+function positionSuggestMenu(){
+  if(!activeSuggestInput || !titleSuggestMenu.classList.contains('open')) return;
+  if(!activeSuggestInput.isConnected){ closeSuggestMenu(); return; }
+  const rect = activeSuggestInput.getBoundingClientRect();
+  const width = Math.max(220, rect.width);
+  const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+  const spaceBelow = window.innerHeight - rect.bottom - 10;
+  const menuH = Math.min(248, titleSuggestMenu.scrollHeight || 180);
+  const top = (spaceBelow < menuH && rect.top > menuH + 12) ? (rect.top - menuH - 4) : (rect.bottom + 4);
+  titleSuggestMenu.style.width = `${width}px`;
+  titleSuggestMenu.style.left = `${left}px`;
+  titleSuggestMenu.style.top = `${Math.max(8, top)}px`;
+}
+
+function closeSuggestMenu(){
+  titleSuggestMenu.classList.remove('open');
+  titleSuggestMenu.innerHTML = '';
+  activeSuggestInput = null;
+  suggestItems = [];
+  suggestActiveIdx = -1;
+}
+
+function applySuggestion(title){
+  if(!activeSuggestInput) return;
+  const inp = activeSuggestInput;
+  inp.value = title;
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
+  closeSuggestMenu();
+  inp.focus();
+}
+
+function renderSuggestMenu(inputEl){
+  activeSuggestInput = inputEl;
+  const q = inputEl.value;
+  suggestItems = collectTitleSuggestions(q);
+  suggestActiveIdx = -1;
+  if(!suggestItems.length){
+    titleSuggestMenu.classList.remove('open');
+    titleSuggestMenu.innerHTML = '';
+    return;
+  }
+  const headLabel = q.trim() ? 'Saran judul kegiatan' : 'Judul kegiatan yang sering dipakai';
+  titleSuggestMenu.innerHTML = `<div class="ts-head"><span>${headLabel}</span><span>↓↑ · Enter</span></div>` +
+    suggestItems.map((it, idx) => `
+      <button type="button" class="ts-item" role="option" data-ts-idx="${idx}" aria-selected="false">
+        <span class="ts-item-text">${highlightMatch(it.title, q)}</span>
+        ${it.count > 1 ? `<span class="ts-item-cnt">${it.count}×</span>` : ''}
+      </button>
+    `).join('');
+  titleSuggestMenu.classList.add('open');
+  positionSuggestMenu();
+}
+
+function highlightSuggestIdx(nextIdx){
+  if(!suggestItems.length) return;
+  suggestActiveIdx = (nextIdx + suggestItems.length) % suggestItems.length;
+  titleSuggestMenu.querySelectorAll('.ts-item').forEach((el, i) => {
+    const on = i === suggestActiveIdx;
+    el.classList.toggle('active', on);
+    el.setAttribute('aria-selected', on ? 'true' : 'false');
+    if(on) el.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function isTitleSuggestTarget(el){
+  return !!(el && el.matches && (el.matches('.titleInput') || el.matches('.editTitle')));
+}
+
+document.addEventListener('focusin', e => {
+  if(isTitleSuggestTarget(e.target)) renderSuggestMenu(e.target);
+});
+document.addEventListener('input', e => {
+  if(isTitleSuggestTarget(e.target)) renderSuggestMenu(e.target);
+});
+document.addEventListener('keydown', e => {
+  if(!activeSuggestInput || !titleSuggestMenu.classList.contains('open')) return;
+  if(e.target !== activeSuggestInput) return;
+  if(e.key === 'ArrowDown'){
+    e.preventDefault();
+    highlightSuggestIdx(suggestActiveIdx + 1);
+  } else if(e.key === 'ArrowUp'){
+    e.preventDefault();
+    highlightSuggestIdx(suggestActiveIdx <= 0 ? suggestItems.length - 1 : suggestActiveIdx - 1);
+  } else if(e.key === 'Enter'){
+    if(suggestActiveIdx >= 0 && suggestItems[suggestActiveIdx]){
+      e.preventDefault();
+      applySuggestion(suggestItems[suggestActiveIdx].title);
+    } else {
+      closeSuggestMenu();
+    }
+  } else if(e.key === 'Escape'){
+    e.preventDefault();
+    closeSuggestMenu();
+  }
+});
+document.addEventListener('focusout', e => {
+  if(e.target === activeSuggestInput){
+    setTimeout(() => {
+      if(document.activeElement !== activeSuggestInput && !titleSuggestMenu.contains(document.activeElement)){
+        closeSuggestMenu();
+      }
+    }, 120);
+  }
+});
+titleSuggestMenu.addEventListener('mousedown', e => {
+  const btn = e.target.closest('.ts-item[data-ts-idx]');
+  if(!btn) return;
+  e.preventDefault();
+  const item = suggestItems[Number(btn.dataset.tsIdx)];
+  if(item) applySuggestion(item.title);
+});
+window.addEventListener('scroll', positionSuggestMenu, { passive: true });
+window.addEventListener('resize', positionSuggestMenu);
+
+// --- Halaman tersendiri: Analitik (#analitik), Panduan (#panduan) & Ekstensi Bridge (#bridge) ---
 const GUIDE_TITLE = 'Panduan Penggunaan — ESA';
 const BRIDGE_TITLE = 'Ekstensi ESA Pamomong Bridge — ESA';
+const ANALYTICS_TITLE = 'Dashboard Analitik — ESA';
 const APP_TITLE = document.title;
 function syncPageView(){
   const hash = location.hash;
   const isGuide = hash === '#panduan';
   const isBridge = hash === '#bridge' || hash === '#panduan-bridge';
+  const isAnalytics = hash === '#analitik';
   document.body.classList.toggle('view-guide', isGuide);
   document.body.classList.toggle('view-bridge', isBridge);
-  document.title = isGuide ? GUIDE_TITLE : (isBridge ? BRIDGE_TITLE : APP_TITLE);
-  if(isGuide || isBridge) window.scrollTo(0, 0);
+  document.body.classList.toggle('view-analytics', isAnalytics);
+  document.title = isGuide ? GUIDE_TITLE : (isBridge ? BRIDGE_TITLE : (isAnalytics ? ANALYTICS_TITLE : APP_TITLE));
+  closeSuggestMenu();
+  if(isGuide || isBridge || isAnalytics) window.scrollTo(0, 0);
+  if(isAnalytics && typeof renderYearAnalytics === 'function') renderYearAnalytics();
 }
 window.addEventListener('hashchange', syncPageView);
 syncPageView();
@@ -3957,9 +6093,11 @@ window.addEventListener('afterprint', () => { guideOpened.forEach(d => { d.open 
 
 if(!IS_AUTH_POPUP){
   renderItems();
-  initCaptureMode();
-  initStorage();
-  initVisitCounter();
+  Promise.all([initMonthlyTargets(), initTitleHistory()]).then(() => {
+    initCaptureMode();
+    initStorage();
+    initVisitCounter();
+  });
 }
 </script>
 
