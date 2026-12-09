@@ -16,6 +16,7 @@
     --panel:#1d1436;
     --panel-2:#241a42;
     --line:#352a58;
+    --line-control:#493b73;
     --violet:#8b5cf6;
     --violet-2:#a78bfa;
     --violet-dim:#6d4fc9;
@@ -27,7 +28,111 @@
     --warn:#fbbf24;
     --bad:#f87171;
     --radius:14px;
+    color-scheme:dark;
   }
+  html[data-theme="light"]{
+    --bg-0:#f4f2fa;
+    --bg-1:#ffffff;
+    --panel:#ffffff;
+    --panel-2:#faf8ff;
+    --line:#dcd6ec;
+    --line-control:#c5bce0;
+    --violet:#6d28d9;
+    --violet-2:#5b21b6;
+    --violet-dim:#4c1d95;
+    --pink:#be185d;
+    --text:#18102b;
+    --text-dim:#4c4266;
+    --text-faint:#6b6188;
+    --good:#15803d;
+    --warn:#b45309;
+    --bad:#b91c1c;
+    color-scheme:light;
+  }
+  html[data-theme="light"] body{
+    background:
+      radial-gradient(1100px 540px at 12% -8%, rgba(109,40,217,0.09), transparent 60%),
+      radial-gradient(840px 460px at 100% 0%, rgba(190,24,93,0.06), transparent 55%),
+      var(--bg-0);
+  }
+  html[data-theme="light"] .floating-nav{
+    background:rgba(255,255,255,0.94);border-color:var(--line);
+    box-shadow:0 12px 32px rgba(24,16,43,0.12);
+  }
+  html[data-theme="light"] .fnav-btn.active{
+    background:linear-gradient(135deg, #7c3aed, #5b21b6);color:#fff;
+    box-shadow:0 4px 12px rgba(109,40,217,0.28);
+  }
+  html[data-theme="light"] .live-clock-card{
+    background:linear-gradient(135deg, #f5f2ff, #ffffff);
+    border-color:var(--line);box-shadow:0 6px 18px rgba(24,16,43,0.07);
+  }
+  html[data-theme="light"] .filename-preview{
+    background:#f4f1fc;border-color:rgba(109,40,217,0.28);
+  }
+  html[data-theme="light"] .cal-cell.has-ev .cal-day-pts{color:#166534;}
+  html[data-theme="light"] .cal-cell.wknd{background:#efeaf9;opacity:.88;}
+  html[data-theme="light"] .ov-chip-draft,
+  html[data-theme="light"] .draft-badge{color:#92400e;background:rgba(245,158,11,0.16);border-color:rgba(180,83,9,0.35);}
+  html[data-theme="light"] .draft-card{background:rgba(245,158,11,0.06);border-color:rgba(180,83,9,0.42);}
+  html[data-theme="light"] .draft-card.is-compact{background:rgba(245,158,11,0.08);}
+  html[data-theme="light"] .draft-overlap-msg{color:#92400e;background:rgba(245,158,11,0.14);border-color:rgba(180,83,9,0.35);}
+  html[data-theme="light"] .cal-cell.has-draft{border-color:rgba(180,83,9,0.45);}
+  html[data-theme="light"] .cal-draft-badge{color:#92400e;background:rgba(245,158,11,0.18);}
+  html[data-theme="light"] .btn-draft-add{border-color:rgba(180,83,9,0.38);color:#92400e;background:rgba(245,158,11,0.08);}
+  html[data-theme="light"] .btn-draft-add:hover{border-color:#b45309;background:rgba(245,158,11,0.15);}
+  html[data-theme="light"] .gwarn, html[data-theme="light"] .bridge-note{
+    color:#78350f;background:rgba(245,158,11,0.10);border-color:rgba(180,83,9,0.35);
+  }
+  html[data-theme="light"] .ts-item:hover, html[data-theme="light"] .ts-item.active{
+    background:rgba(109,40,217,0.12);color:#18102b;
+  }
+  html[data-theme="light"] .ts-item mark{
+    background:rgba(190,24,93,0.16);color:#18102b;
+  }
+  html[data-theme="light"] .title-suggest-menu{
+    box-shadow:0 14px 36px rgba(24,16,43,0.16);
+  }
+  html[data-theme="light"] .file-row:hover{background:#f3efff;}
+  html[data-theme="light"] #dropzone{background:rgba(109,40,217,0.04);}
+  html[data-theme="light"] .modal-backdrop{background:rgba(24,16,43,0.45);}
+  html[data-theme="light"] .modal-card{
+    box-shadow:0 20px 50px rgba(24,16,43,0.18), 0 0 0 1px rgba(24,16,43,0.06);
+  }
+  html[data-theme="light"] .editor{background:rgba(244,242,250,0.97);}
+  html[data-theme="light"] .sticky-ctx-bar{
+    background:rgba(255,255,255,0.94);box-shadow:0 8px 24px rgba(24,16,43,0.08);
+  }
+  html[data-theme="light"] .esa-toast{box-shadow:0 10px 26px rgba(24,16,43,0.14);}
+  html[data-theme="light"] .global-drop-overlay{background:rgba(244,242,250,0.90);}
+  html[data-theme="light"] .ana-table tr:hover td{background:rgba(109,40,217,0.04);}
+  html[data-theme="light"] .etool.active{color:#fff;}
+  html[data-theme="light"] .mode-opt.active{
+    background:rgba(109,40,217,0.12);border-color:rgba(109,40,217,0.45);color:var(--violet-2);
+  }
+  html[data-theme="light"] .tchip:hover{
+    color:var(--violet-2);background:rgba(109,40,217,0.14);border-color:var(--violet);
+  }
+  html[data-theme="light"] .tchip.tchip-cont:hover{
+    color:var(--good);background:rgba(21,128,61,0.12);border-color:var(--good);
+  }
+  html[data-theme="light"] .guide-link:hover, html[data-theme="light"] .guide-link:focus-visible{color:var(--violet-2);}
+  html[data-theme="light"] .guide-link.analytics-pill:hover, html[data-theme="light"] .guide-link.analytics-pill:focus-visible{color:var(--pink);}
+  html[data-theme="light"] .guide-link.bridge-pill:hover, html[data-theme="light"] .guide-link.bridge-pill:focus-visible{color:var(--good);}
+  html[data-theme="light"] .fname .f1{color:#9333ea;}
+  html[data-theme="light"] .fname .f2{color:#be123c;}
+  html[data-theme="light"] .fname .f3{color:#15803d;}
+  html[data-theme="light"] .fname .f4{color:#1d4ed8;}
+  html[data-theme="light"] .flegend .l1::before{background:#9333ea;}
+  html[data-theme="light"] .flegend .l2::before{background:#be123c;}
+  html[data-theme="light"] .flegend .l3::before{background:#15803d;}
+  html[data-theme="light"] .flegend .l4::before{background:#1d4ed8;}
+  html[data-theme="light"] details.gfaq[open]{background:rgba(109,40,217,0.06);}
+  html[data-theme="light"] .ana-table td, html[data-theme="light"] .ts-head{border-bottom-color:var(--line);}
+  html[data-theme="light"] .panel, html[data-theme="light"] .gstep, html[data-theme="light"] details.gfaq, html[data-theme="light"] .bridge-hero{
+    box-shadow:0 2px 10px rgba(24,16,43,0.04);
+  }
+  html[data-theme="light"] .thumb .pg-badge{background:var(--pink);color:#fff;}
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
@@ -94,7 +199,7 @@
   .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;}
   .field{display:flex;flex-direction:column;gap:6px;}
   label{font-size:12px;color:var(--text-dim);font-weight:500;}
-  input[type=date], input[type=text], input[type=time], input[type=number]{
+  input[type=date], input[type=text], input[type=time], input[type=number], input[type=search]{
     background:var(--bg-1);
     border:1px solid var(--line);
     color:var(--text);
@@ -104,7 +209,8 @@
     font-family:'Inter',sans-serif;
     outline:none;
   }
-  input[type=date]:focus, input[type=text]:focus, input[type=time]:focus, input[type=number]:focus{border-color:var(--violet);}
+  input[type=date]:focus, input[type=text]:focus, input[type=time]:focus, input[type=number]:focus, input[type=search]:focus{border-color:var(--violet);}
+  input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;}
   input[type=number]{width:64px;}
 
   .seq-preview{
@@ -219,13 +325,13 @@
   .fthumb img{width:100%;height:100%;object-fit:cover;display:block;}
   .lightbox-nav{
     position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
-    border:1px solid var(--line);background:var(--panel);color:var(--text);
+    border:1px solid #352a58;background:#1d1436;color:#f1edfb;
     font-size:26px;line-height:1;cursor:pointer;
   }
   .lightbox-nav:hover{border-color:var(--violet);}
   .lightbox-nav.prev{left:16px;}
   .lightbox-nav.next{right:16px;}
-  .lightbox-count{font-size:12px;color:var(--text-faint);}
+  .lightbox-count{font-size:12px;color:#b4a9d6;}
   .folder-files-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;}
   .folder-files-head span{font-size:12.5px;color:var(--text-dim);font-weight:500;}
   select.date-filter{
@@ -388,7 +494,7 @@
   .tpage .tp-img:focus-visible{outline:2px solid var(--violet);outline-offset:-2px;}
   .tpage img{width:100%;height:100%;object-fit:cover;display:block;}
   .tpage .tp-no{position:absolute;left:5px;top:5px;background:var(--violet);color:#fff;font-weight:700;font-size:11px;border-radius:6px;padding:1px 7px;}
-  .tpage .tp-size{position:absolute;right:5px;bottom:5px;font-size:10px;background:rgba(15,10,28,0.82);border-radius:6px;padding:1px 6px;color:var(--text-dim);}
+  .tpage .tp-size{position:absolute;right:5px;bottom:5px;font-size:10px;background:rgba(15,10,28,0.86);border-radius:6px;padding:1px 6px;color:#f1edfb;}
   .tpage .tp-actions{display:flex;justify-content:space-between;gap:3px;padding:6px;}
   .tpage .tp-actions .btn-copy:disabled{opacity:.3;cursor:not-allowed;}
   .tray-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}
@@ -425,10 +531,10 @@
     border-radius:10px;border:1px solid var(--line);background:#000;
     box-shadow:0 20px 60px rgba(0,0,0,0.6);
   }
-  .lightbox-caption{max-width:94vw;text-align:center;font-size:13px;color:var(--text-dim);word-break:break-word;}
+  .lightbox-caption{max-width:94vw;text-align:center;font-size:13px;color:#e2dcf5;word-break:break-word;}
   .lightbox-close{
     position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;
-    border:1px solid var(--line);background:var(--panel);color:var(--text);
+    border:1px solid #352a58;background:#1d1436;color:#f1edfb;
     font-size:20px;cursor:pointer;line-height:1;
   }
   .lightbox-close:hover{border-color:var(--violet);}
@@ -986,6 +1092,7 @@
   .cal-swatch.sw-ev{background:rgba(74,222,128,0.28);border:1px solid rgba(74,222,128,0.7);}
   .cal-swatch.sw-empty{background:var(--panel);border:1px solid var(--line);}
   .cal-swatch.sw-sel{background:rgba(139,92,246,0.35);border:1px solid var(--violet-2);}
+  .cal-swatch.sw-draft{background:rgba(251,191,36,0.25);border:1px dashed rgba(251,191,36,0.85);}
   .cal-grid{
     display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:5px;
   }
@@ -1143,15 +1250,312 @@
   }
   .ana-folder-chip.ok{border-color:rgba(74,222,128,0.4);color:var(--good);}
 
+  /* --- Fitur 1: Deteksi Bentrok Jam Kegiatan --- */
+  .time-overlap-msg{
+    display:none;font-size:12px;font-weight:600;color:var(--warn);
+    background:rgba(251,191,36,0.10);border:1px solid rgba(251,191,36,0.35);
+    border-radius:8px;padding:6px 10px;line-height:1.45;
+  }
+
+  /* --- Fitur 2: Info Crop pada Editor --- */
+  .editor-crop-btn.active{border-color:var(--pink);color:var(--pink);}
+
+  /* --- Fitur 4: Pencarian & Filter Cepat Tabel Arsip --- */
+  .folder-filter-bar{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;
+  }
+  .search-box{
+    position:relative;display:flex;align-items:center;flex:1;min-width:220px;
+  }
+  .search-ico{
+    position:absolute;left:11px;width:15px;height:15px;color:var(--text-faint);
+    pointer-events:none;transition:color .15s ease;
+  }
+  .search-box:focus-within .search-ico{color:var(--violet);}
+  .folder-search-input{
+    width:100%;height:38px;
+    padding:8px 34px 8px 34px !important;border-radius:10px !important;font-size:13px !important;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .folder-search-input::placeholder{color:var(--text-faint);}
+  .folder-search-input:focus{
+    border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,0.18);
+  }
+  .search-clear{
+    position:absolute;right:7px;width:24px;height:24px;border-radius:99px;border:none;
+    background:rgba(139,92,246,0.14);color:var(--text-dim);font-size:12px;font-weight:700;
+    display:none;align-items:center;justify-content:center;cursor:pointer;line-height:1;
+    transition:background .15s ease, color .15s ease;
+  }
+  .search-clear:hover{background:rgba(139,92,246,0.28);color:var(--text);}
+  .qf-group{
+    display:inline-flex;align-items:center;min-height:38px;
+    background:var(--bg-0);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap;
+  }
+  .qf-btn{
+    appearance:none;border:none;background:transparent;color:var(--text-dim);
+    font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:5px 11px;border-radius:7px;
+    cursor:pointer;min-height:30px;transition:background .15s ease, color .15s ease;white-space:nowrap;
+  }
+  .qf-btn:hover{color:var(--text);}
+  .qf-btn.active{background:rgba(139,92,246,0.22);color:var(--violet-2);}
+  .qf-btn.qf-warn{color:var(--bad);}
+  .qf-btn.qf-warn.active{background:rgba(248,113,113,0.18);color:var(--bad);}
+
+  /* --- Fitur 5: Chip Hari Kerja Kosong di Kalender --- */
+  .cal-missing-bar{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    margin-bottom:10px;padding:8px 10px;border-radius:9px;
+    background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.25);
+    font-size:12px;color:var(--text-dim);
+  }
+  .cal-missing-bar.all-ok{
+    background:rgba(74,222,128,0.07);border-color:rgba(74,222,128,0.28);color:var(--good);
+  }
+  .cal-missing-label{font-weight:600;color:var(--warn);margin-right:2px;}
+  .cal-missing-chip{
+    appearance:none;border:1px solid rgba(139,92,246,0.38);background:var(--panel);color:var(--text);
+    border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:600;font-family:'Inter',sans-serif;
+    cursor:pointer;min-height:28px;transition:border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .cal-missing-chip:hover{border-color:var(--violet);background:rgba(139,92,246,0.2);color:var(--violet-2);}
+
+  /* --- Panel 1 Overview Progres Bulan Ini (Ringkas) --- */
+  #panelOverview{padding:15px 18px;}
+  #panelOverview .panel-head-row{margin-bottom:10px;}
+  .ov-clock-pill{
+    display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
+    background:var(--bg-1);border:1px solid var(--line);border-radius:99px;
+    padding:4px 11px;font-size:12px;color:var(--text-dim);font-weight:500;
+  }
+  .ov-clock-pill b, #lccTime{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--violet-2);
+  }
+  .ov-empty{
+    background:var(--bg-1);border:1px dashed var(--line);border-radius:11px;
+    padding:12px 14px;display:flex;align-items:center;justify-content:space-between;
+    gap:10px 14px;flex-wrap:wrap;
+  }
+  .ov-empty p{margin:0;font-size:12.5px;color:var(--text-dim);line-height:1.45;max-width:62ch;}
+  .ov-compact{
+    background:var(--bg-1);border:1px solid var(--line);border-radius:11px;padding:11px 13px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .ov-top-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+  }
+  .ov-metrics{
+    display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;min-width:0;
+  }
+  .ov-main-pts{
+    font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--text);line-height:1.2;
+  }
+  .ov-main-pts.accent{color:var(--violet-2);}
+  .ov-main-pts.good{color:var(--good);}
+  .ov-pct-badge{
+    font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:700;
+    color:var(--violet-2);background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.32);
+    border-radius:99px;padding:2px 8px;white-space:nowrap;
+  }
+  .ov-pct-badge.good{color:var(--good);background:rgba(74,222,128,0.14);border-color:rgba(74,222,128,0.35);}
+  .ov-chip{
+    font-size:12px;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);
+    border-radius:99px;padding:3px 9px;white-space:nowrap;font-weight:500;
+  }
+  .ov-chip.good{color:var(--good);border-color:rgba(74,222,128,0.35);}
+  .ov-chip-draft{
+    appearance:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
+    color:var(--warn);background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.38);
+  }
+  .ov-chip-draft:hover{filter:brightness(1.06);}
+  .ov-bar-row{display:flex;flex-direction:column;gap:6px;}
+  .ov-bar-row .target-track{height:7px;}
+  .ov-foot-row{
+    display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;
+    font-size:12px;color:var(--text-dim);
+  }
+  .ov-foot-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .btn-auto-sort-toggle.active{
+    border-color:rgba(74,222,128,0.45);background:rgba(74,222,128,0.10);color:var(--good);
+  }
+
+  /* --- Catatan Kegiatan Menunggu Eviden (Drafts) & Sinkron JSON --- */
+  .btn-draft-add{
+    border-color:rgba(251,191,36,0.42);color:var(--warn);background:rgba(251,191,36,0.08);
+  }
+  .btn-draft-add:hover{border-color:var(--warn);background:rgba(251,191,36,0.15);}
+  .drafts-section{
+    margin-bottom:14px;padding:12px 14px;border-radius:12px;
+    background:rgba(251,191,36,0.05);border:1px dashed rgba(251,191,36,0.42);
+  }
+  .drafts-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .drafts-title{
+    font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--text);
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .drafts-sync-chip{
+    font-size:11px;font-weight:600;color:var(--text-dim);background:var(--panel);
+    border:1px solid var(--line);border-radius:99px;padding:2px 9px;
+  }
+  .drafts-sync-chip.synced{color:var(--good);border-color:rgba(74,222,128,0.35);}
+  .drafts-list{display:flex;flex-direction:column;gap:10px;}
+  .draft-card{
+    background:var(--bg-1);border:1px dashed rgba(251,191,36,0.48);border-radius:11px;
+    padding:12px 14px;display:flex;flex-direction:column;gap:9px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .draft-card.is-drag-over{
+    border-style:solid;border-color:var(--violet-2);background:rgba(139,92,246,0.12);
+  }
+  .draft-card.is-compact{
+    flex-direction:row;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;
+    padding:9px 12px;
+  }
+  .draft-card-top{
+    display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;
+  }
+  .draft-badge{
+    font-size:11px;font-weight:700;color:var(--warn);background:rgba(251,191,36,0.14);
+    border:1px solid rgba(251,191,36,0.38);border-radius:99px;padding:2px 8px;white-space:nowrap;
+  }
+  .draft-date-chip{font-size:12px;font-weight:600;color:var(--violet-2);white-space:nowrap;}
+  .draft-compact-meta{
+    display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;flex:1;min-width:200px;
+  }
+  .draft-compact-title{
+    font-size:13px;font-weight:600;color:var(--text);flex:1;min-width:130px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .draft-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .draft-actions .btn{padding:6px 11px;font-size:12px;min-height:32px;}
+  .draft-overlap-msg{
+    display:none;font-size:12px;font-weight:600;color:var(--warn);
+    background:rgba(251,191,36,0.10);border:1px solid rgba(251,191,36,0.35);
+    border-radius:8px;padding:6px 10px;line-height:1.45;
+  }
+  .cal-cell.has-draft{border-style:dashed;border-color:rgba(251,191,36,0.62);}
+  .cal-day-badges{display:inline-flex;align-items:center;gap:3px;}
+  .cal-draft-badge{
+    font-size:10px;font-weight:700;color:var(--warn);background:rgba(251,191,36,0.16);
+    border-radius:5px;padding:1px 5px;line-height:1.25;
+  }
+
+  /* --- Panel 3 Tanggal Ringkas --- */
+  .capture-date-bar{
+    display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;
+    padding:9px 12px;margin-bottom:12px;border-radius:10px;
+    background:var(--bg-1);border:1px solid var(--line);
+  }
+  .cdb-lbl{font-size:12px;font-weight:600;color:var(--text-dim);}
+  .capture-date-bar input[type=date]{padding:6px 10px;font-size:13px;}
+  .cdb-today{padding:6px 11px !important;font-size:12.5px !important;}
+  .cdb-sep{color:var(--text-faint);font-size:13px;}
+  .cdb-seq{padding:5px 10px !important;font-size:13px !important;}
+  .cdb-note{margin-left:auto;font-size:12px;color:var(--text-faint);}
+
+  /* --- Kartu Bukti Ringkas Setelah Tersimpan --- */
+  .item.is-saved{
+    padding:9px 12px;align-items:center;gap:10px;
+    border-color:rgba(74,222,128,0.35);background:rgba(74,222,128,0.05);
+  }
+  .item.is-saved .thumb{width:46px;height:34px;border-radius:6px;}
+  .item.is-saved .thumb::after{display:none;}
+  .item.is-saved .thumb-pdf{font-size:10px;}
+  .item.is-saved .thumb-pdf .pdf-ico{font-size:14px;}
+  .saved-compact-body{
+    flex:1;min-width:0;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;
+  }
+  .sc-badge{
+    font-size:11px;font-weight:700;color:var(--good);white-space:nowrap;
+    background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.32);
+    border-radius:99px;padding:2px 8px;
+  }
+  .sc-no{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--violet-2);}
+  .sc-time{font-size:12px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+  .sc-pts{
+    font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:700;color:var(--pink);
+    background:rgba(232,121,185,0.10);border:1px solid rgba(232,121,185,0.28);
+    border-radius:6px;padding:1px 7px;white-space:nowrap;
+  }
+  .sc-title{
+    flex:1;min-width:130px;font-size:13px;font-weight:600;color:var(--text);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .sc-size{font-size:11px;color:var(--text-faint);white-space:nowrap;}
+  .sc-actions{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;}
+  .sc-actions .btn{padding:5px 10px;font-size:11.5px;min-height:28px;}
+
+  /* --- Tampilan 2: Global Drag-and-Drop Overlay --- */
+  .global-drop-overlay{
+    position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;
+    padding:24px;background:rgba(15,10,28,0.84);backdrop-filter:blur(6px);
+    pointer-events:none;
+  }
+  .global-drop-overlay.open{display:flex;animation:fadeIn .15s ease-out;}
+  .gdo-box{
+    max-width:520px;width:100%;padding:36px 28px;border-radius:18px;
+    border:2px dashed var(--violet-2);background:var(--panel);
+    text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.45);
+  }
+  .gdo-ico{font-size:44px;line-height:1;margin-bottom:12px;}
+  .gdo-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .gdo-sub{font-size:13.5px;color:var(--text-dim);line-height:1.5;}
+
+  /* --- Tampilan 4: Sticky Context Bar & Panel Lokasi Ringkas --- */
+  .sticky-ctx-bar{
+    position:fixed;top:0;left:0;right:0;z-index:90;
+    background:rgba(23,15,43,0.92);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);padding:8px 18px;
+    transform:translateY(-110%);opacity:0;pointer-events:none;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .sticky-ctx-bar.visible{transform:translateY(0);opacity:1;pointer-events:auto;}
+  body.view-guide .sticky-ctx-bar, body.view-bridge .sticky-ctx-bar, body.view-analytics .sticky-ctx-bar{display:none;}
+  .scb-inner{
+    max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .scb-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
+  .scb-pill{
+    display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+    color:var(--text);background:var(--panel);border:1px solid var(--line);
+    border-radius:99px;padding:4px 10px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;
+  }
+  .scb-pill.good{border-color:rgba(74,222,128,0.38);color:var(--good);}
+  .scb-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .scb-actions .preset-btn{min-height:28px;padding:4px 10px;font-size:11.5px;}
+  @media (max-width:640px){
+    .sticky-ctx-bar{padding:7px 12px;}
+    .scb-pill{font-size:11px;padding:3px 8px;max-width:165px;}
+    #scbFolder{display:none;}
+  }
+
 </style>
 </head>
 <body>
 
+<div class="sticky-ctx-bar" id="stickyContextBar" aria-hidden="true">
+  <div class="scb-inner">
+    <div class="scb-meta">
+      <span class="scb-pill" id="scbDate">📅 —</span>
+      <span class="scb-pill" id="scbFolder">📂 Folder default</span>
+      <span class="scb-pill good" id="scbProgress" style="display:none;">0 / 100 poin</span>
+    </div>
+    <div class="scb-actions">
+      <button type="button" class="preset-btn" data-scb-target="panelAmbil">📸 Ambil</button>
+      <button type="button" class="preset-btn" data-scb-target="panelDaftar">📑 Bukti (<b id="scbCount">0</b>)</button>
+      <button type="button" class="preset-btn" data-scb-target="panelArsip" id="scbArsipBtn" style="display:none;">🗂️ Arsip</button>
+    </div>
+  </div>
+</div>
+
 <nav class="floating-nav" id="floatingNav" aria-label="Navigasi cepat panel">
   <div class="fnav-title">Panel</div>
-  <button type="button" class="fnav-btn active" data-target="panelTanggal" title="Panel 1: Tanggal Kegiatan">
-    <span class="fnav-icon">📅</span>
-    <span class="fnav-label">Tanggal</span>
+  <button type="button" class="fnav-btn active" data-target="panelOverview" title="Panel 1: Ringkasan Progres Bulan Ini">
+    <span class="fnav-icon">📈</span>
+    <span class="fnav-label">Ringkasan</span>
   </button>
   <button type="button" class="fnav-btn" data-target="panelLokasi" title="Panel 2: Lokasi & Bulan Aktif">
     <span class="fnav-icon">📂</span>
@@ -1182,6 +1586,11 @@
     <span class="fnav-icon">📖</span>
     <span class="fnav-label">Panduan</span>
   </a>
+  <div class="fnav-sep"></div>
+  <button type="button" class="fnav-btn btn-theme-toggle" id="btnThemeToggle" title="Ganti tema Terang / Gelap" aria-label="Ganti tema Terang atau Gelap">
+    <span class="fnav-icon">☀️</span>
+    <span class="fnav-label">Terang</span>
+  </button>
 </nav>
 
 <div class="wrap">
@@ -1221,38 +1630,62 @@
     </div>
   </header>
 
-  <div class="panel" id="panelTanggal">
-    <div class="panel-title"><span class="n">1</span>Tanggal Kegiatan</div>
-    <div class="date-panel-body">
-      <div class="date-grid">
-      <label class="dg-label-date" for="dateInput">Tanggal</label>
-      <label class="dg-label-seq" for="seqPreview">Nomor berikutnya (saran)</label>
-      <div class="dg-date">
-        <input type="date" id="dateInput">
-        <button class="btn btn-ghost" id="btnToday" type="button">📅 Hari ini</button>
-      </div>
-      <output class="seq-preview dg-seq" id="seqPreview">—</output>
-      <span class="date-label dg-note" id="dateLabel"></span>
-      </div>
-      <div class="live-clock-card" id="liveClockCard">
-        <div class="lcc-badge">
-          <span class="lcc-dot"></span>
-          <span id="lccTime">--:--:-- WIB</span>
-        </div>
-        <div class="lcc-date" id="lccFullDate">--</div>
-        <div class="lcc-tip">⏱️ Jam &amp; tanggal sistem aktif untuk pencatatan</div>
+  <div class="panel" id="panelOverview">
+    <div class="panel-head-row">
+      <div class="panel-title"><span class="n">1</span>Ringkasan Progres · <span id="ovMonthTitle">Bulan Ini</span></div>
+      <div class="ov-clock-pill" id="liveClockCard" title="Jam &amp; tanggal sistem aktif">
+        <span class="lcc-dot"></span>
+        <span id="lccTime">--:--:-- WIB</span>
+        <span class="cdb-sep">·</span>
+        <span id="lccFullDate">--</span>
       </div>
     </div>
-    <!-- <p class="hint">Nomor ini otomatis dihitung dari nomor tertinggi yang sudah ada di folder unduhan + sesi berjalan untuk tanggal ini — jadi tetap aman meski ada kegiatan yang belum sempat di-screenshot (misal 25.1 masih kosong tapi 25.2 sudah ada). Nomor tiap item tetap bisa kamu ubah manual di kartu masing-masing.</p> -->
+
+    <div class="ov-empty" id="ovNoFolder">
+      <p><b>Belum ada folder terhubung.</b> Pilih folder induk tahunan agar progres poin, jumlah berkas, dan target bulanan tampil ringkas di sini.</p>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="ov-chip ov-chip-draft" id="ovEmptyDraftsChip" style="display:none;" title="Lihat catatan kegiatan yang menunggu eviden"></button>
+        <button type="button" class="btn btn-primary" id="btnOvConnectFolder">📂 Pilih Folder Induk Tahun</button>
+      </div>
+    </div>
+
+    <div id="ovActive" style="display:none;">
+      <div class="ov-compact">
+        <div class="ov-top-row">
+          <div class="ov-metrics">
+            <span class="ov-main-pts accent" id="ovPointsVal">0 / 100 poin</span>
+            <span class="ov-pct-badge" id="ovPctSub">0%</span>
+            <span class="ov-chip" id="ovRemainVal">Kurang 100 poin</span>
+            <span class="ov-chip" id="ovFilesVal">0 berkas · 0 menit</span>
+            <span class="ov-chip" id="ovDaysVal">0 hari aktif</span>
+            <button type="button" class="ov-chip ov-chip-draft" id="ovDraftsVal" style="display:none;" title="Lihat catatan kegiatan yang menunggu eviden"></button>
+          </div>
+          <div class="target-controls">
+            <label for="monthTargetInput">Target:</label>
+            <input type="number" id="monthTargetInput" class="target-input" min="1" max="999" step="1" value="100" aria-label="Target poin bulan ini">
+            <button type="button" class="preset-btn" data-target-preset="100" title="Atur target normal 100 poin">100</button>
+            <button type="button" class="preset-btn" data-target-preset="80" title="Atur target khusus Ramadhan 80 poin">80 Ramadhan</button>
+          </div>
+        </div>
+        <div class="ov-bar-row">
+          <div class="target-track" aria-hidden="true"><div class="target-fill" id="monthTargetFill" style="width:0%;"></div></div>
+          <div class="ov-foot-row">
+            <span id="monthTargetStatus">Belum ada poin tercatat pada bulan ini.</span>
+            <div class="ov-foot-links">
+              <button type="button" class="preset-btn" id="btnJumpArsip">Kalender &amp; Arsip ↓</button>
+              <a class="preset-btn" href="#analitik" style="text-decoration:none;">📊 Analitik 12 Bulan →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="panel" id="panelLokasi">
-    <div class="panel-title"><span class="n">2</span>Lokasi Unduhan</div>
-    <!-- <div class="storage-tabs" role="tablist" aria-label="Pilih lokasi penyimpanan">
-      <button type="button" class="stab active" data-tab="local" role="tab" aria-selected="true">💻 Drive Lokal</button>
-      <button type="button" class="stab" data-tab="gdrive" role="tab" aria-selected="false">☁️ Google Drive</button>
-      <button type="button" class="stab" data-tab="onedrive" role="tab" aria-selected="false">☁️ OneDrive</button>
-    </div> -->
+    <div class="panel-head-row">
+      <div class="panel-title"><span class="n">2</span>Lokasi Unduhan</div>
+      <button type="button" class="preset-btn" id="btnCollapseLokasi" aria-expanded="true" title="Ringkas atau tampilkan detail struktur bulan">Ringkas</button>
+    </div>
     <div class="folder-row">
       <input type="text" id="cloudFolderName" class="cloud-folder" placeholder="Nama folder di cloud" maxlength="80" aria-label="Nama folder di cloud" style="display:none;">
       <button class="btn btn-ghost" id="btnChooseFolder">📂 Atur Folder Unduhan</button>
@@ -1262,26 +1695,23 @@
     </div>
     <p class="hint" id="storageHint"></p>
 
-    <div class="folder-files" id="folderFilesSection" style="display:none;">
-      <div class="folder-org-bar" id="folderOrgBar">
-        <div class="org-mode-group" id="orgModeGroup">
-          <span class="org-mode-label">Struktur folder:</span>
-          <div class="seg-switch" role="radiogroup" aria-label="Struktur folder penyimpanan">
-            <button type="button" class="seg-btn active" id="btnModeYearly" role="radio" aria-checked="true" title="Pilih 1 folder induk tahun, subfolder otomatis 1. Januari s.d. 12. Desember">Folder Induk (Per Bulan)</button>
-            <button type="button" class="seg-btn" id="btnModeFlat" role="radio" aria-checked="false" title="Simpan berkas langsung di folder yang dipilih">Folder Langsung</button>
+    <div id="lokasiDetails">
+      <div class="folder-files" id="folderFilesSection" style="display:none;">
+        <div class="folder-org-bar" id="folderOrgBar">
+          <div class="org-mode-group" id="orgModeGroup">
+            <span class="org-mode-label">Struktur folder:</span>
+            <div class="seg-switch" role="radiogroup" aria-label="Struktur folder penyimpanan">
+              <button type="button" class="seg-btn active" id="btnModeYearly" role="radio" aria-checked="true" title="Pilih 1 folder induk tahun, subfolder otomatis 1. Januari s.d. 12. Desember">Folder Induk (Per Bulan)</button>
+              <button type="button" class="seg-btn" id="btnModeFlat" role="radio" aria-checked="false" title="Simpan berkas langsung di folder yang dipilih">Folder Langsung</button>
+            </div>
           </div>
+          <a class="btn btn-ghost" href="#analitik" style="padding:6px 12px;font-size:12px;text-decoration:none;" title="Buka halaman khusus Dashboard Analitik Tahunan">📊 Dashboard Analitik</a>
         </div>
-        <a class="btn btn-ghost" href="#analitik" style="padding:6px 12px;font-size:12px;text-decoration:none;" title="Buka halaman khusus Dashboard Analitik Tahunan">📊 Dashboard Analitik</a>
-      </div>
 
-      <div id="monthBarWrap" style="display:none;">
-        <div class="month-bar" id="monthBar" role="tablist" aria-label="Pilih subfolder bulan"></div>
-        <div class="month-sub-hint" id="monthSubHint"></div>
-      </div>
-
-      <div class="folder-mini-bar" id="folderMiniBar">
-        <span id="folderMiniText">Capaian bulan ini: <b>0 / 100 poin</b> (0%) · 0 file</span>
-        <button type="button" class="preset-btn" id="btnJumpArsip">Lihat Kalender &amp; Arsip ↓</button>
+        <div id="monthBarWrap" style="display:none;">
+          <div class="month-bar" id="monthBar" role="tablist" aria-label="Pilih subfolder bulan"></div>
+          <div class="month-sub-hint" id="monthSubHint"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1298,10 +1728,23 @@
         </button>
       </div>
     </div>
+
+    <div class="capture-date-bar">
+      <label class="cdb-lbl" for="dateInput">📅 Tanggal:</label>
+      <input type="date" id="dateInput" aria-label="Tanggal kegiatan">
+      <button class="btn btn-ghost cdb-today" id="btnToday" type="button">Hari ini</button>
+      <span class="cdb-sep">·</span>
+      <span class="cdb-lbl">No. berikut:</span>
+      <output class="seq-preview cdb-seq" id="seqPreview">—</output>
+      <button type="button" class="preset-btn btn-auto-sort-toggle active" id="btnAutoSortToggle" role="switch" aria-checked="true" title="Otomatis mengurutkan nomor bukti harian berdasarkan jam mulai kegiatan">↕ Urut Jam: Aktif</button>
+      <span class="date-label cdb-note" id="dateLabel"></span>
+    </div>
     <div class="row">
       <button class="btn btn-primary" id="btnUpload">📁 Upload Gambar / PDF</button>
       <button class="btn btn-ghost" id="btnScreenCapture">🖥️ Ambil dari Layar</button>
+      <button type="button" class="btn btn-ghost btn-draft-add" id="btnAddDraft" title="Catat kegiatan (tanggal, jam, judul) terlebih dulu sebelum memiliki screenshot atau PDF">📝 Catat Tanpa Eviden</button>
       <input type="file" id="fileInput" accept="image/*,.pdf,application/pdf" multiple hidden>
+      <input type="file" id="draftFileInput" accept="image/*,.pdf,application/pdf" hidden>
     </div>
 
     <div id="dropzone" role="button" tabindex="0" aria-label="Pilih atau seret gambar atau berkas PDF ke sini, atau tekan Ctrl+V untuk menempel screenshot">
@@ -1337,31 +1780,15 @@
         <button type="button" class="btn btn-ghost" id="btnClearSaved" style="display:none;">🧹 Bersihkan yg Tersimpan</button>
       </div>
     </div>
+    <div id="draftsSection" class="drafts-section" style="display:none;"></div>
     <div class="grid" id="itemsGrid">
       <div class="empty" id="emptyState">Belum ada bukti dukung. Tempel (Ctrl+V), upload, atau ambil screenshot di atas.</div>
     </div>
   </div>
 
   <div class="panel" id="panelArsip" style="display:none;">
-    <div class="panel-title"><span class="n">5</span>Arsip, Target &amp; Kalender Folder</div>
+    <div class="panel-title"><span class="n">5</span>Arsip &amp; Kalender Folder</div>
     <div id="viewMonthly">
-      <div class="target-card" id="monthTargetCard">
-        <div class="target-top">
-          <div class="target-summary" id="monthTargetSummary">Capaian bulan ini: <b>0 / 100 poin</b> (0%)</div>
-          <div class="target-controls">
-            <label for="monthTargetInput">Target bulan:</label>
-            <input type="number" id="monthTargetInput" class="target-input" min="1" max="999" step="1" value="100" aria-label="Target poin bulan ini">
-            <button type="button" class="preset-btn" data-target-preset="100" title="Atur target normal 100 poin">100 (Normal)</button>
-            <button type="button" class="preset-btn" data-target-preset="80" title="Atur target khusus 80 poin (misalnya bulan Ramadhan)">80 (Ramadhan)</button>
-          </div>
-        </div>
-        <div class="target-track" aria-hidden="true"><div class="target-fill" id="monthTargetFill" style="width:0%;"></div></div>
-        <div class="target-foot">
-          <span id="monthTargetStatus">Belum ada poin tercatat pada bulan ini.</span>
-          <span id="monthActiveDaysInfo">0 hari terisi eviden</span>
-        </div>
-      </div>
-
       <div class="cal-card" id="monthCalendarCard">
         <div class="cal-head">
           <div class="cal-title">
@@ -1370,11 +1797,13 @@
           </div>
           <div class="cal-legend">
             <span><i class="cal-swatch sw-ev"></i>Sudah ada eviden</span>
+            <span><i class="cal-swatch sw-draft"></i>Menunggu eviden</span>
             <span><i class="cal-swatch sw-empty"></i>Kosong</span>
             <span><i class="cal-swatch sw-sel"></i>Filter aktif</span>
           </div>
         </div>
         <div id="calBody">
+          <div class="cal-missing-bar" id="calMissingBar" style="display:none;"></div>
           <div class="cal-grid" id="calGrid"></div>
           <div class="cal-selected-bar" id="calSelectedBar" style="display:none;">
             <span id="calSelectedText"></span>
@@ -1393,9 +1822,23 @@
             <option value="">Semua Tanggal</option>
           </select>
           <button class="btn btn-danger" id="btnFixMismatch" style="padding:6px 12px;font-size:12px;display:none;">🛠️ Perbaiki File Bermasalah</button>
+          <button type="button" class="btn btn-ghost" id="btnResequenceFolder" style="padding:6px 12px;font-size:12px;" title="Urutkan ulang nomor seluruh berkas di folder sesuai jam mulai">↕ Rapikan Urutan</button>
           <button class="btn btn-ghost" id="btnExportExcel" style="padding:6px 12px;font-size:12px;">📊 Export Excel</button>
           <button class="btn btn-ghost" id="btnRefreshFolder" style="padding:6px 12px;font-size:12px;">🔄 Muat Ulang</button>
         </div>
+      </div>
+      <div class="folder-filter-bar" id="folderFilterBar">
+        <div class="search-box">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="folderSearchInput" class="folder-search-input" placeholder="Cari judul kegiatan, jam, atau nomor..." aria-label="Cari bukti dukung di folder">
+          <button type="button" class="search-clear" id="btnClearSearch" title="Hapus pencarian" aria-label="Hapus pencarian">✕</button>
+        </div>
+        <div class="qf-group" role="radiogroup" aria-label="Filter cepat jenis file">
+          <button type="button" class="qf-btn active" data-qf="all" role="radio" aria-checked="true">Semua</button>
+          <button type="button" class="qf-btn" data-qf="pdf" role="radio" aria-checked="false">PDF</button>
+          <button type="button" class="qf-btn qf-warn" data-qf="mismatch" id="qfMismatchBtn" role="radio" aria-checked="false" style="display:none;">Bermasalah</button>
+        </div>
+        <button type="button" class="preset-btn" id="btnClearFolderFilters" style="display:none;">Reset Filter</button>
       </div>
       <div class="table-scroll">
         <div class="table-inner">
@@ -1414,7 +1857,10 @@
 <main class="guide-page" id="guidePage" aria-label="Panduan penggunaan ESA">
   <div class="guide-toolbar">
     <a class="btn btn-ghost" id="guideBack" href="#">← Kembali ke ESA</a>
-    <button type="button" class="btn btn-ghost" id="guidePrint">🖨️ Cetak / simpan PDF</button>
+    <div class="bridge-toolbar-right">
+      <button type="button" class="btn btn-ghost btn-theme-toggle" title="Ganti tema Terang / Gelap">☀️ Terang</button>
+      <button type="button" class="btn btn-ghost" id="guidePrint">🖨️ Cetak / simpan PDF</button>
+    </div>
   </div>
 
   <header>
@@ -1525,11 +1971,12 @@
       <div>
         <h3>Lengkapi jam dan judul kegiatan</h3>
         <ul>
-          <li><b>Nomor</b> (angka setelah titik): sudah terisi otomatis; ubah hanya bila perlu.</li>
+          <li><b>Nomor</b> (angka setelah titik): jika sakelar <span class="ui">↕ Urut Jam</span> aktif, ESA otomatis mengurutkan nomor <code>.1</code>, <code>.2</code>, dan seterusnya sesuai jam mulai kegiatan di hari yang sama (misal input jam 07:00 setelah 09:00 akan menjadi <code>.1</code> dan berkas 09:00 bergeser rapi ke <code>.2</code>). Matikan sakelar tersebut bila ingin mengatur nomor secara manual.</li>
           <li><b>Jam Mulai</b> dan <b>Jam Selesai</b>: ketik jam dan menit dalam format 24 jam, misalnya <i>8</i> dan <i>0</i> untuk 08:00, atau <i>13</i> dan <i>30</i> untuk 13:30. Tidak ada AM/PM.</li>
           <li><b>Judul kegiatan</b>: tulis sama dengan judul di e-Kinerja, karena akan menjadi bagian nama berkas. Saat mengetik, ESA otomatis menampilkan <b>saran judul kegiatan</b> dari riwayat judul yang pernah kamu simpan di folder maupun sesi sebelumnya (pilih dengan klik atau tombol panah <kbd>↓</kbd>/<kbd>↑</kbd> lalu <kbd>Enter</kbd>).</li>
         </ul>
-        <p><b>Durasi</b> dan <b>Poin</b> terhitung otomatis. Aturannya: 60 menit = 1 poin, jadi 90 menit = 1,5 poin dan 45 menit = 0,75 poin. Kotak jam berwarna oranye berarti jam selesai sama dengan atau lebih awal dari jam mulai — periksa lagi.</p>
+        <p><b>Belum punya screenshot atau PDF saat kegiatan baru selesai?</b> Klik <span class="ui">📝 Catat Tanpa Eviden</span> di Panel 3 untuk mencatat tanggal, jam, dan judul terlebih dulu ke daftar <i>Menunggu Eviden</i> (otomatis tersinkron ke berkas <code>_draft-esa.json</code> di folder induk). Nanti tinggal klik <b>Lampirkan</b> pada catatannya untuk langsung memproses bukti menjadi berkas siap simpan.</p>
+        <p><b>Durasi</b> dan <b>Poin</b> terhitung otomatis. Aturannya: 60 menit = 1 poin, jadi 90 menit = 1,5 poin dan 45 menit = 0,75 poin. Kotak jam berwarna oranye berarti jam selesai sama dengan atau lebih awal dari jam mulai (periksa lagi). Jika rentang jam bertumpuk dengan bukti lain di tanggal yang sama, ESA menampilkan peringatan kuning <b>deteksi bentrok jam</b> dan tombol simpan dinonaktifkan sampai jam tidak bentrok.</p>
         <div class="gtip"><b>Catatan:</b> karakter yang tidak boleh ada di nama berkas (<code>\ / : * ? " &lt; &gt; |</code> dan <code>·</code>) otomatis diganti tanda <code>-</code>. Jam yang dikosongkan akan tampil sebagai <code>--.--</code> pada nama berkas.</div>
       </div>
     </div>
@@ -1537,14 +1984,14 @@
     <div class="gstep">
       <div class="num">5</div>
       <div>
-        <h3>Sensor data sensitif <span style="font-weight:500;color:var(--text-faint);font-size:13px;">(opsional, tetapi dianjurkan)</span></h3>
-        <p>Kalau screenshot memuat NIK, nama pihak lain, nomor rekening, atau data pribadi lain yang tidak perlu terlihat, klik <span class="ui">🛡️ Sensor</span> pada kartunya.</p>
+        <h3>Edit (potong/putar) &amp; sensor data sensitif <span style="font-weight:500;color:var(--text-faint);font-size:13px;">(opsional, tetapi dianjurkan)</span></h3>
+        <p>Kalau gambar perlu dipotong (misalnya membuang taskbar), diputar karena foto miring, atau memuat NIK, nama pihak lain, maupun nomor rekening, klik <span class="ui">✏️ Edit / Sensor</span> pada kartunya.</p>
         <ol>
           <li><b>Seret</b> mouse (atau jari di layar sentuh) pada bagian yang mau ditutup. Bisa lebih dari satu area.</li>
-          <li>Pilih jenis sensor: <span class="ui">🌫️ Blur</span>, <span class="ui">🔳 Pixel</span>, atau <span class="ui">⬛ Blok hitam</span>.</li>
-          <li>Klik <span class="ui">💾 Terapkan</span>. Kartu menampilkan lencana <b>🛡️ N area disensor</b>.</li>
+          <li>Pilih jenis sensor (<span class="ui">🌫️ Blur</span>, <span class="ui">🔳 Pixel</span>, <span class="ui">⬛ Blok hitam</span>), gunakan <span class="ui">✂️ Potong</span> lalu <span class="ui">✓ Terapkan Potong</span> untuk crop, atau klik <span class="ui">↻ Putar 90°</span>.</li>
+          <li>Klik <span class="ui">💾 Terapkan</span>. Kartu menampilkan lencana <b>🛡️ N area disensor</b> bila ada sensor diterapkan.</li>
         </ol>
-        <p>Salah tandai? Gunakan <span class="ui">↶ Urungkan</span> (atau <kbd>Ctrl</kbd>+<kbd>Z</kbd>) dan <span class="ui">Hapus semua</span> saat masih di editor. Setelah diterapkan, <span class="ui">↺ Kembalikan asli</span> bisa membuang semua sensor pada bukti yang belum disimpan.</p>
+        <p>Salah tandai atau potong? Gunakan <span class="ui">↶ Urungkan</span> (atau <kbd>Ctrl</kbd>+<kbd>Z</kbd>) dan <span class="ui">Hapus semua</span> saat masih di editor. Setelah diterapkan, <span class="ui">↺ Kembalikan asli</span> bisa membuang semua perubahan pada bukti yang belum disimpan.</p>
         <div class="gwarn"><b>Penting:</b> untuk teks kecil seperti NIK atau nomor rekening, pilih <b>⬛ Blok hitam</b>. Blur dan pixel pada area yang lebar kadang masih bisa ditebak. Bagian yang disensor benar-benar diganti pada berkas hasil, sehingga tidak bisa dipulihkan darinya.</div>
       </div>
     </div>
@@ -1553,7 +2000,7 @@
       <div class="num">6</div>
       <div>
         <h3>Simpan berkas</h3>
-        <p>Klik <span class="ui">💾 Simpan ke Folder</span> (atau tekan <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) pada satu kartu, atau klik <span class="ui">💾 Simpan Semua</span> di kanan atas Panel 4 untuk menyimpan seluruh antrean sekaligus. Setelah tersimpan, kartu bertanda <b>✓ tersimpan ke folder</b> dan bisa dibersihkan dari antrean dengan <span class="ui">🧹 Bersihkan yg Tersimpan</span>.</p>
+        <p>Klik <span class="ui">💾 Simpan ke Folder</span> (atau tekan <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) pada satu kartu, atau klik <span class="ui">💾 Simpan Semua</span> di kanan atas Panel 4 untuk menyimpan seluruh antrean sekaligus. Setelah tersimpan, kartu otomatis diringkas menjadi 1 baris bertanda <b>✓ Tersimpan</b> (klik <span class="ui">✏️ Ubah</span> bila perlu membuka ulang) dan bisa dibersihkan dengan <span class="ui">🧹 Bersihkan yg Tersimpan</span>.</p>
         <p>Nama berkas dibuat otomatis dengan pola berikut:</p>
         <code class="fname"><span class="f1">25</span>.<span class="f2">2</span> - <span class="f3">08.00-09.30</span> - <span class="f4">Rapat Koordinasi Renja</span>.jpg</code>
         <div class="flegend">
@@ -1593,6 +2040,7 @@
       <div><b>🗑️ Hapus</b><br>Menghapus berkas dari folder setelah konfirmasi. Penghapusan tidak bisa dibatalkan dari ESA, jadi pastikan berkasnya benar.</div>
       <div><b>📊 Export Excel</b><br>Menyimpan daftar bukti (nomor, jam, durasi, poin, judul, ekstensi, plus baris total) sebagai berkas .xlsx di folder yang sama.</div>
       <div><b>🔄 Muat Ulang</b><br>Memuat ulang isi folder, misalnya setelah kamu menambah atau memindahkan berkas lewat File Explorer.</div>
+      <div><b>↕ Rapikan Urutan</b><br>Mengurutkan ulang nomor seluruh berkas di folder secara kronologis berdasarkan jam mulai masing-masing hari.</div>
       <div><b>🛠️ Perbaiki File Bermasalah</b><br>Muncul otomatis bila ada berkas berekstensi .jpg yang isinya sebenarnya PNG. Satu klik mengubahnya menjadi JPEG asli (lihat Masalah umum).</div>
     </div>
   </section>
@@ -1621,21 +2069,20 @@
     <div class="gstep">
       <div class="num">3</div>
       <div>
-        <h3>Kalender eviden bulanan</h3>
-        <p>Kalender menampilkan tanggal Minggu sampai Sabtu untuk bulan aktif. Tanggal berwarna <b>hijau</b> menandakan sudah ada bukti dukung (lengkap dengan jumlah berkas dan poin hari itu), sehingga kamu langsung melihat hari kerja mana yang masih kosong.</p>
-        <p>Klik tanggal mana saja untuk menyaring tabel <b>Isi folder</b>, lalu klik <span class="ui">Pakai untuk Tanggal Kegiatan</span> bila ingin langsung melengkapi eviden pada tanggal tersebut.</p>
+        <h3>Kalender eviden bulanan &amp; chip hari kerja kosong</h3>
+        <p>Kalender menampilkan tanggal Minggu sampai Sabtu untuk bulan aktif. Tanggal berwarna <b>hijau</b> menandakan sudah ada bukti dukung (lengkap dengan jumlah berkas dan poin hari itu), sedangkan di atas kalender muncul daftar cepat <b>hari kerja kosong</b> (Senin sampai Jumat) yang bisa langsung diklik untuk memilih tanggal input tersebut.</p>
+        <p>Klik tanggal mana saja pada kalender untuk menyaring tabel <b>Isi folder</b>, atau manfaatkan kotak pencarian judul dan tombol filter cepat (<b>Semua</b> / <b>PDF</b>) di atas tabel.</p>
       </div>
     </div>
 
     <div class="gstep">
       <div class="num">4</div>
       <div>
-        <h3>Dashboard Analitik Tahunan (halaman <a href="#analitik">#analitik</a>)</h3>
-        <p>Buka menu <span class="ui">📊 Analitik</span> di panel navigasi samping (di atas menu Bridge) untuk memantau capaian 12 bulan tanpa mengganggu layar ambil bukti dukung:</p>
+        <h3>Ringkasan progres, analitik tahunan, &amp; tema Terang/Gelap</h3>
+        <p>Panel 1 langsung menampilkan ringkasan progres capaian poin, jumlah berkas, sisa target, dan hari aktif bulan berjalan, sedangkan menu <span class="ui">📊 Analitik</span> di panel samping menampilkan perbandingan 12 bulan lengkap:</p>
         <ul>
-          <li><b>Ringkasan tahunan:</b> total poin dibanding total target setahun, jumlah bulan yang mencapai target, total berkas, dan total hari aktif terisi eviden.</li>
-          <li><b>Grafik batang 12 bulan:</b> membandingkan capaian tiap bulan terhadap garis target masing-masing bulan (misalnya 80 poin di bulan Ramadhan dan 100 poin di bulan biasa). Klik batang bulan untuk langsung kembali ke folder dan kalender bulan tersebut.</li>
-          <li><b>Tabel rekap &amp; Export Excel Tahunan:</b> ubah target tiap bulan langsung di tabel, lalu klik <span class="ui">📊 Export Excel Tahunan</span> untuk menyimpan berkas <code>rekap-tahunan-esa-{tahun}.xlsx</code> ke folder induk tahun.</li>
+          <li><b>Ringkasan tahunan &amp; grafik 12 bulan:</b> membandingkan total poin, jumlah berkas, dan hari aktif terhadap target masing-masing bulan (misalnya 80 poin di bulan Ramadhan dan 100 poin di bulan biasa). Klik batang bulan untuk kembali ke kalender bulan tersebut, atau simpan Excel lewat <span class="ui">📊 Export Excel Tahunan</span>.</li>
+          <li><b>Tema Terang / Gelap &amp; Bar Konteks:</b> gunakan tombol <span class="ui">☀️ Terang</span> / <span class="ui">🌙 Gelap</span> di panel samping (atau bilah atas halaman Panduan/Analitik), dan tombol <span class="ui">Ringkas</span> di Panel 2 agar layar fokus pada area ambil bukti.</li>
         </ul>
       </div>
     </div>
@@ -1721,6 +2168,7 @@
     <div class="bridge-toolbar-right">
       <button type="button" class="btn btn-ghost" id="btnRefreshAnalytics">🔄 Pindai Ulang 12 Bulan</button>
       <button type="button" class="btn btn-primary" id="btnExportYearExcel">📊 Export Excel Tahunan</button>
+      <button type="button" class="btn btn-ghost btn-theme-toggle" title="Ganti tema Terang / Gelap">☀️ Terang</button>
       <a class="btn btn-ghost" href="#panduan">📖 Panduan</a>
     </div>
   </div>
@@ -1744,6 +2192,7 @@
   <div class="guide-toolbar">
     <a class="btn btn-ghost" href="#">← Kembali ke ESA</a>
     <div class="bridge-toolbar-right">
+      <button type="button" class="btn btn-ghost btn-theme-toggle" title="Ganti tema Terang / Gelap">☀️ Terang</button>
       <a class="btn btn-ghost" href="#panduan">📖 Panduan ESA</a>
       <button type="button" class="btn btn-ghost" id="bridgePrint">🖨️ Cetak / simpan PDF</button>
     </div>
@@ -1915,32 +2364,43 @@
   <div class="lightbox-count" id="lightboxCount"></div>
 </div>
 
-<div class="editor" id="editor" aria-hidden="true" role="dialog" aria-label="Sensor area sensitif">
+<div class="editor" id="editor" aria-hidden="true" role="dialog" aria-label="Edit dan sensor gambar">
   <div class="editor-bar">
     <div class="editor-title">
-      <span>🛡️ Sensor area sensitif · <span id="editorInfo">0 area</span></span>
+      <span>✏️ Edit &amp; Sensor Gambar · <span id="editorInfo">0 area</span></span>
       <small id="editorName"></small>
     </div>
-    <div class="editor-tools" role="radiogroup" aria-label="Jenis sensor">
+    <div class="editor-tools" role="radiogroup" aria-label="Alat editor">
       <button type="button" class="etool active" data-mode="blur" role="radio" aria-checked="true">🌫️ Blur</button>
       <button type="button" class="etool" data-mode="pixel" role="radio" aria-checked="false">🔳 Pixel</button>
       <button type="button" class="etool" data-mode="black" role="radio" aria-checked="false">⬛ Blok hitam</button>
+      <button type="button" class="etool editor-crop-btn" data-mode="crop" role="radio" aria-checked="false" title="Seret area untuk memotong (crop) gambar">✂️ Potong</button>
+      <button type="button" class="etool" id="editorRotate" title="Putar gambar 90 derajat searah jarum jam">↻ Putar 90°</button>
     </div>
     <div class="editor-actions">
+      <button type="button" class="btn btn-primary" id="editorApplyCrop" style="display:none;">✓ Terapkan Potong</button>
+      <button type="button" class="btn btn-ghost" id="editorClearCrop" style="display:none;">Batal Potong</button>
       <button type="button" class="btn btn-ghost" id="editorZoom" title="Tampilkan ukuran asli / pas layar">🔎 100%</button>
       <button type="button" class="btn btn-ghost" id="editorUndo" title="Urungkan (Ctrl+Z)">↶ Urungkan</button>
       <button type="button" class="btn btn-ghost" id="editorClear">Hapus semua</button>
-      <button type="button" class="btn btn-ghost" id="editorReset" style="display:none;" title="Buang semua sensor sebelumnya dan mulai dari gambar asli">↺ Kembalikan asli</button>
+      <button type="button" class="btn btn-ghost" id="editorReset" style="display:none;" title="Buang semua perubahan dan mulai dari gambar asli">↺ Kembalikan asli</button>
       <button type="button" class="btn btn-ghost" id="editorCancel">Batal</button>
       <button type="button" class="btn btn-primary" id="editorSave">💾 Terapkan</button>
     </div>
   </div>
   <div class="editor-stage" id="editorStage"><canvas id="editorCanvas"></canvas></div>
-  <div class="editor-foot"><b>Seret pada gambar</b> untuk menandai area yang mau disensor (NIK, nama, nomor rekening, dll.). <b>⬛ Blok hitam</b> paling aman untuk teks kecil — blur dan pixel pada area yang lebar kadang masih bisa ditebak. Hasil disimpan sebagai gambar baru: bagian yang disensor benar-benar diganti, tidak bisa dipulihkan dari file hasilnya.</div>
+  <div class="editor-foot"><b>Seret pada gambar</b> untuk menyensor data sensitif (NIK, nama, nomor rekening) atau memotong area dengan <b>✂️ Potong</b>, serta gunakan <b>↻ Putar 90°</b> untuk foto dokumen miring. <b>⬛ Blok hitam</b> paling aman untuk teks kecil.</div>
 </div>
 
 <div class="title-suggest-menu" id="titleSuggestMenu" role="listbox" aria-label="Saran judul kegiatan"></div>
 <div class="esa-toast-stack" id="esaToastStack" aria-live="polite" aria-atomic="false"></div>
+<div class="global-drop-overlay" id="globalDropOverlay" aria-hidden="true">
+  <div class="gdo-box">
+    <div class="gdo-ico">📥</div>
+    <div class="gdo-title">Lepaskan berkas di sini untuk menambahkan ke ESA</div>
+    <div class="gdo-sub">Mendukung gambar (JPG/PNG/WebP) dan PDF. Gambar otomatis disiapkan &le; 500 KB.</div>
+  </div>
+</div>
 
 <script>
 // Halaman ini juga menjadi tujuan redirect login Microsoft (jendela popup).
@@ -1978,6 +2438,141 @@ const daftarActions = document.getElementById('daftarActions');
 const btnSaveAll = document.getElementById('btnSaveAll');
 const btnClearSaved = document.getElementById('btnClearSaved');
 const esaToastStack = document.getElementById('esaToastStack');
+const stickyContextBar = document.getElementById('stickyContextBar');
+const scbDate = document.getElementById('scbDate');
+const scbFolder = document.getElementById('scbFolder');
+const scbProgress = document.getElementById('scbProgress');
+const scbCount = document.getElementById('scbCount');
+const scbArsipBtn = document.getElementById('scbArsipBtn');
+const globalDropOverlay = document.getElementById('globalDropOverlay');
+const btnCollapseLokasi = document.getElementById('btnCollapseLokasi');
+const lokasiDetails = document.getElementById('lokasiDetails');
+const folderSearchInput = document.getElementById('folderSearchInput');
+const btnClearSearch = document.getElementById('btnClearSearch');
+const btnClearFolderFilters = document.getElementById('btnClearFolderFilters');
+const qfMismatchBtn = document.getElementById('qfMismatchBtn');
+const calMissingBar = document.getElementById('calMissingBar');
+const ovNoFolder = document.getElementById('ovNoFolder');
+const ovActive = document.getElementById('ovActive');
+const btnOvConnectFolder = document.getElementById('btnOvConnectFolder');
+const ovEmptyDraftsChip = document.getElementById('ovEmptyDraftsChip');
+const ovMonthTitle = document.getElementById('ovMonthTitle');
+const ovPointsVal = document.getElementById('ovPointsVal');
+const ovPctSub = document.getElementById('ovPctSub');
+const ovRemainVal = document.getElementById('ovRemainVal');
+const ovFilesVal = document.getElementById('ovFilesVal');
+const ovDaysVal = document.getElementById('ovDaysVal');
+const ovDraftsVal = document.getElementById('ovDraftsVal');
+const btnAutoSortToggle = document.getElementById('btnAutoSortToggle');
+const btnResequenceFolder = document.getElementById('btnResequenceFolder');
+const btnAddDraft = document.getElementById('btnAddDraft');
+const draftFileInput = document.getElementById('draftFileInput');
+const draftsSection = document.getElementById('draftsSection');
+
+// --- Tampilan 1: Sakelar Tema Terang / Gelap ---
+const THEME_KEY = 'esa-theme';
+function getCurrentTheme(){
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+}
+function applyTheme(theme, persist = true){
+  const next = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  if(persist){
+    try{ localStorage.setItem(THEME_KEY, next); } catch(e){ /* abaikan */ }
+  }
+  document.querySelectorAll('.btn-theme-toggle').forEach(btn => {
+    const iconEl = btn.querySelector('.fnav-icon');
+    const lblEl = btn.querySelector('.fnav-label');
+    if(iconEl && lblEl){
+      iconEl.textContent = next === 'light' ? '🌙' : '☀️';
+      lblEl.textContent = next === 'light' ? 'Gelap' : 'Terang';
+    } else {
+      btn.textContent = next === 'light' ? '🌙 Gelap' : '☀️ Terang';
+    }
+    btn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+    btn.title = next === 'light' ? 'Beralih ke tema Gelap' : 'Beralih ke tema Terang';
+  });
+}
+try{ applyTheme(localStorage.getItem(THEME_KEY) || 'dark', false); } catch(e){ applyTheme('dark', false); }
+document.querySelectorAll('.btn-theme-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyTheme(getCurrentTheme() === 'light' ? 'dark' : 'light');
+  });
+});
+
+// --- Tampilan 4: Panel Lokasi Ringkas & Sticky Context Bar ---
+const LOKASI_COLLAPSE_KEY = 'esa-lokasi-collapsed';
+let lokasiCollapsed = false;
+function applyLokasiCollapsed(collapsed, persist = true){
+  lokasiCollapsed = !!collapsed;
+  if(lokasiDetails) lokasiDetails.style.display = lokasiCollapsed ? 'none' : '';
+  if(btnCollapseLokasi){
+    btnCollapseLokasi.textContent = lokasiCollapsed ? 'Tampilkan' : 'Ringkas';
+    btnCollapseLokasi.setAttribute('aria-expanded', lokasiCollapsed ? 'false' : 'true');
+  }
+  if(persist){
+    try{ localStorage.setItem(LOKASI_COLLAPSE_KEY, lokasiCollapsed ? '1' : '0'); } catch(e){ /* abaikan */ }
+  }
+}
+try{ applyLokasiCollapsed(localStorage.getItem(LOKASI_COLLAPSE_KEY) === '1', false); } catch(e){}
+if(btnCollapseLokasi){
+  btnCollapseLokasi.addEventListener('click', () => applyLokasiCollapsed(!lokasiCollapsed));
+}
+
+let esaReady = false;
+function updateStickyContextBar(){
+  if(!esaReady || !stickyContextBar) return;
+  if(scbDate){
+    const v = dateInput.value;
+    if(v){
+      const [y, m, d] = v.split('-').map(Number);
+      const shortM = MONTH_SHORT_ID[(m || 1) - 1] || '';
+      const seqTxt = (typeof getMaxSeqForDay === 'function') ? `${d}.${getMaxSeqForDay(d) + 1}` : String(d);
+      scbDate.textContent = `📅 ${d} ${shortM} ${y} · #${seqTxt}`;
+    } else {
+      scbDate.textContent = '📅 Pilih tanggal';
+    }
+  }
+  if(scbFolder){
+    if(storage){
+      if(storage.id === 'local' && storage.structureMode === 'yearly'){
+        scbFolder.textContent = `📂 ${storage.activeSubdirName || canonicalMonthFolderName(activeMonth)}`;
+      } else {
+        scbFolder.textContent = `📂 ${storage.folderName || storage.title}`;
+      }
+    } else {
+      scbFolder.textContent = '📂 Folder default';
+    }
+  }
+  if(scbProgress){
+    if(storage && typeof durationMinutes === 'function' && typeof getMonthTarget === 'function'){
+      const mins = folderFilesCache.reduce((sum, f) => sum + (durationMinutes(f.start, f.end) || 0), 0);
+      const tgt = getMonthTarget(activeYear, activeMonth);
+      scbProgress.style.display = '';
+      scbProgress.textContent = `${fmtPoint(mins)} / ${tgt} poin`;
+    } else {
+      scbProgress.style.display = 'none';
+    }
+  }
+  if(scbCount) scbCount.textContent = String(entries.length);
+  if(scbArsipBtn) scbArsipBtn.style.display = storage ? '' : 'none';
+}
+
+function syncStickyBarVisibility(){
+  if(!stickyContextBar) return;
+  const isStandalone = document.body.classList.contains('view-guide') ||
+    document.body.classList.contains('view-bridge') ||
+    document.body.classList.contains('view-analytics');
+  const pLokasi = document.getElementById('panelLokasi');
+  const threshold = pLokasi ? (pLokasi.offsetTop + pLokasi.offsetHeight - 40) : 380;
+  const show = !isStandalone && window.scrollY > threshold;
+  stickyContextBar.classList.toggle('visible', show);
+  stickyContextBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+}
+document.querySelectorAll('[data-scb-target]').forEach(btn => {
+  btn.addEventListener('click', () => focusPanel(btn.dataset.scbTarget));
+});
+
 const dropzone = document.getElementById('dropzone');
 const fileInput = document.getElementById('fileInput');
 const btnUpload = document.getElementById('btnUpload');
@@ -2007,6 +2602,168 @@ let folderFilesCache = []; // parsed records dari folder aktif
 let editingFile = null; // nama file yang sedang diedit di tabel folder
 let dateFilter = ''; // filter tabel folder berdasarkan tanggal (hari) — '' = semua
 
+// Auto-sort nomor urut per hari berdasarkan jam mulai + Catatan Menunggu Eviden (Drafts)
+const AUTO_SORT_SEQ_KEY = 'esa-auto-sort-seq';
+let autoSortSeq = true;
+try{
+  const savedAutoSort = localStorage.getItem(AUTO_SORT_SEQ_KEY);
+  if(savedAutoSort === '0') autoSortSeq = false;
+} catch(e){ /* abaikan */ }
+const DRAFTS_KEY = 'activityDrafts';
+const DRAFTS_DELETED_KEY = 'activityDraftsDeleted';
+const DRAFT_SYNC_FILENAME = '_draft-esa.json';
+let drafts = [];
+let draftDeletedMap = {};
+let activeDraftAttachId = null;
+let pendingPasteDraftId = null;
+let pendingPasteTimer = null;
+let draftSyncTimer = null;
+let draftSyncInFlight = false;
+let lastDraftSyncedRef = null;
+
+function compareChronoRecords(a, b){
+  const aS = minutesOf(a.start);
+  const bS = minutesOf(b.start);
+  const aHas = aS !== null;
+  const bHas = bS !== null;
+  if(aHas !== bHas) return aHas ? -1 : 1;
+  if(aHas && bHas && aS !== bS) return aS - bS;
+  const aE = minutesOf(a.end);
+  const bE = minutesOf(b.end);
+  if(aE !== null && bE !== null && aE !== bE) return aE - bE;
+  if((a.seq || 9999) !== (b.seq || 9999)) return (a.seq || 9999) - (b.seq || 9999);
+  return String(a.name || '').localeCompare(String(b.name || ''));
+}
+
+function getVisibleDrafts(periodOpts = null){
+  const unattached = (drafts || []).filter(d => !entries.some(e => e.fromDraftId === d.id));
+  if(periodOpts && periodOpts.all) return unattached;
+  const targetY = periodOpts && periodOpts.year ? periodOpts.year : (typeof activeYear === 'number' ? activeYear : null);
+  const targetM = periodOpts && periodOpts.month ? periodOpts.month : (typeof activeMonth === 'number' ? activeMonth : null);
+  if(storage && typeof isLocalYearlyMode === 'function' && isLocalYearlyMode() && targetY && targetM){
+    return unattached.filter(d => d.year === targetY && d.month === targetM);
+  }
+  return unattached;
+}
+
+function predictChronoSeqForDay(day, startTime, endTime, targetEntry = null){
+  if(!autoSortSeq || day === null || day === undefined) return getMaxSeqForDay(day) + 1;
+  const pool = [];
+  (folderFilesCache || []).forEach(f => {
+    if(f.day !== day) return;
+    if(targetEntry && targetEntry.savedToFolder && targetEntry.lastSavedName === f.name) return;
+    pool.push({
+      key: 'f:' + f.name,
+      start: f.start || '',
+      end: f.end || '',
+      seq: f.seq || 9999,
+      name: f.name || ''
+    });
+  });
+  (entries || []).forEach(e => {
+    if(e.day !== day || e.savedToFolder) return;
+    if(targetEntry && e.id === targetEntry.id) return;
+    pool.push({
+      key: 'e:' + e.id,
+      start: e.startTime || '',
+      end: e.endTime || '',
+      seq: e.seq || 9999,
+      name: `~entry_${String(e.id).padStart(6, '0')}`
+    });
+  });
+  const selfKey = targetEntry ? ('e:' + targetEntry.id) : '__next__';
+  pool.push({
+    key: selfKey,
+    start: startTime || '',
+    end: endTime || '',
+    seq: (targetEntry && targetEntry.seq) || 9999,
+    name: targetEntry ? `~entry_${String(targetEntry.id).padStart(6, '0')}` : '~~~next'
+  });
+  pool.sort(compareChronoRecords);
+  const idx = pool.findIndex(x => x.key === selfKey);
+  return idx >= 0 ? idx + 1 : 1;
+}
+
+function recomputeUnsavedSeqs(){
+  if(!autoSortSeq) return;
+  const byDay = new Map();
+  (entries || []).forEach(e => {
+    if(e.savedToFolder || e.day === null || e.day === undefined) return;
+    if(!byDay.has(e.day)) byDay.set(e.day, []);
+    byDay.get(e.day).push(e);
+  });
+  byDay.forEach((dayEntries, day) => {
+    const pool = [];
+    (folderFilesCache || []).forEach(f => {
+      if(f.day === day){
+        pool.push({
+          kind: 'folder',
+          start: f.start || '',
+          end: f.end || '',
+          seq: f.seq || 9999,
+          name: f.name || ''
+        });
+      }
+    });
+    dayEntries.forEach(e => {
+      pool.push({
+        kind: 'entry',
+        entry: e,
+        start: e.startTime || '',
+        end: e.endTime || '',
+        seq: e.seq || 9999,
+        name: `~entry_${String(e.id).padStart(6, '0')}`
+      });
+    });
+    pool.sort(compareChronoRecords);
+    pool.forEach((item, idx) => {
+      if(item.kind === 'entry'){
+        const newSeq = idx + 1;
+        item.entry.seq = newSeq;
+        const card = itemsGrid && itemsGrid.querySelector(`.item[data-entry-id="${item.entry.id}"]`);
+        if(card){
+          const seqIn = card.querySelector('.seqInput');
+          if(seqIn && document.activeElement !== seqIn) seqIn.value = String(newSeq);
+          const code = card.querySelector('.fnPreviewCode');
+          if(code && typeof buildFilename === 'function') code.textContent = buildFilename(item.entry);
+        }
+      }
+    });
+  });
+}
+
+function syncAutoSortUI(){
+  if(btnAutoSortToggle){
+    btnAutoSortToggle.classList.toggle('active', autoSortSeq);
+    btnAutoSortToggle.setAttribute('aria-checked', autoSortSeq ? 'true' : 'false');
+    btnAutoSortToggle.textContent = autoSortSeq ? '↕ Urut Jam: Aktif' : '↕ Urut Jam: Manual';
+  }
+  if(autoSortSeq) recomputeUnsavedSeqs();
+  if(itemsGrid){
+    itemsGrid.querySelectorAll('.seqInput').forEach(inp => {
+      inp.disabled = !!autoSortSeq;
+      inp.title = autoSortSeq
+        ? 'Nomor urut diatur otomatis sesuai jam mulai (nonaktifkan "Urut Jam" untuk ubah manual)'
+        : 'Nomor urut manual';
+    });
+  }
+  if(typeof updateSeqPreview === 'function') updateSeqPreview();
+}
+
+if(btnAutoSortToggle){
+  btnAutoSortToggle.addEventListener('click', () => {
+    autoSortSeq = !autoSortSeq;
+    try{ localStorage.setItem(AUTO_SORT_SEQ_KEY, autoSortSeq ? '1' : '0'); } catch(e){ /* abaikan */ }
+    syncAutoSortUI();
+    showToast(
+      autoSortSeq
+        ? 'Urut Jam Aktif: nomor bukti otomatis tersusun kronologis.'
+        : 'Urut Jam Manual: kamu dapat mengatur nomor urut secara bebas.',
+      'info'
+    );
+  });
+}
+
 function todayStr(){
   const d = new Date();
   const pad = n => String(n).padStart(2,'0');
@@ -2029,8 +2786,12 @@ function getMaxSeqForDay(day){
 
 function updateSeqPreview(){
   const day = selectedDay();
-  if(day === null){ seqPreview.textContent = '—'; return; }
-  seqPreview.textContent = `${day}.${getMaxSeqForDay(day) + 1}`;
+  if(day === null){ seqPreview.textContent = '—'; updateStickyContextBar(); return; }
+  const nextSeq = autoSortSeq
+    ? `${folderFilesCache.filter(f => f.day === day).length + entries.filter(e => !e.savedToFolder && e.day === day).length + 1}`
+    : `${getMaxSeqForDay(day) + 1}`;
+  seqPreview.textContent = autoSortSeq ? `${day}.${nextSeq} (auto)` : `${day}.${nextSeq}`;
+  updateStickyContextBar();
 }
 const dateLabel = document.getElementById('dateLabel');
 const btnToday = document.getElementById('btnToday');
@@ -2038,10 +2799,11 @@ let dateManual = false; // true bila pengguna memilih tanggal selain hari ini se
 
 function updateDateLabel(){
   const v = dateInput.value;
-  if(!v){ dateLabel.textContent = 'Pilih tanggal kegiatan'; return; }
+  if(!v){ dateLabel.textContent = 'Pilih tanggal kegiatan'; updateStickyContextBar(); return; }
   const [y, m, d] = v.split('-').map(Number);
   const label = new Date(y, m - 1, d).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   dateLabel.textContent = (v === todayStr() ? 'Hari ini · ' : '') + label;
+  updateStickyContextBar();
 }
 function setToday(){
   dateInput.value = todayStr();
@@ -2185,6 +2947,107 @@ function updateTimeWarnUI(entry, fromInput){
   if(tag) tag.textContent = durationLabel(entry.startTime, entry.endTime);
   const ptag = card.querySelector('.point-tag');
   if(ptag) ptag.textContent = pointLabel(entry.startTime, entry.endTime);
+  if(autoSortSeq) recomputeUnsavedSeqs();
+  refreshAllCardOverlaps();
+  if(typeof refreshAllDraftOverlaps === 'function') refreshAllDraftOverlaps();
+}
+
+// --- Fitur 1: Deteksi Bentrok Jam Kegiatan ---
+function findTimeOverlaps({ day, startTime, endTime, excludeEntryId = null, excludeFileName = null, excludeDraftId = null, periodYear = null, periodMonth = null }){
+  if(day === null || day === undefined || !startTime || !endTime) return [];
+  const s = minutesOf(startTime), e = minutesOf(endTime);
+  if(s === null || e === null || e <= s) return [];
+  const conflicts = [];
+
+  (folderFilesCache || []).forEach(f => {
+    if(f.day !== day || !f.start || !f.end) return;
+    if(excludeFileName && f.name === excludeFileName) return;
+    const fs = minutesOf(f.start), fe = minutesOf(f.end);
+    if(fs === null || fe === null || fe <= fs) return;
+    if(s < fe && fs < e){
+      conflicts.push({
+        label: f.seq ? `${f.day}.${f.seq}` : f.name,
+        range: `${f.start}-${f.end}`,
+        title: f.title || ''
+      });
+    }
+  });
+
+  (entries || []).forEach(other => {
+    if(other.day !== day || other.id === excludeEntryId || !other.startTime || !other.endTime) return;
+    const os = minutesOf(other.startTime), oe = minutesOf(other.endTime);
+    if(os === null || oe === null || oe <= os) return;
+    if(s < oe && os < e){
+      conflicts.push({
+        label: `Antrean ${other.day}.${other.seq}`,
+        range: `${other.startTime}-${other.endTime}`,
+        title: other.title || ''
+      });
+    }
+  });
+
+  const targetY = periodYear || (typeof activeYear === 'number' ? activeYear : null);
+  const targetM = periodMonth || (typeof activeMonth === 'number' ? activeMonth : null);
+  getVisibleDrafts({ year: targetY, month: targetM }).forEach(d => {
+    if(d.day !== day || d.id === excludeDraftId || !d.startTime || !d.endTime) return;
+    const ds = minutesOf(d.startTime), de = minutesOf(d.endTime);
+    if(ds === null || de === null || de <= ds) return;
+    if(s < de && ds < e){
+      conflicts.push({
+        label: `Menunggu Eviden Tgl ${d.day}`,
+        range: `${d.startTime}-${d.endTime}`,
+        title: d.title || ''
+      });
+    }
+  });
+
+  return conflicts;
+}
+
+function formatOverlapMessage(overlaps){
+  if(!overlaps || !overlaps.length) return '';
+  const first = overlaps[0];
+  const titlePart = first.title ? ` (${first.title})` : '';
+  const extra = overlaps.length > 1 ? ` (+${overlaps.length - 1} lainnya)` : '';
+  return `⚠️ Jam bentrok dengan ${first.label} pukul ${first.range}${titlePart}${extra}.`;
+}
+
+function evaluateEntrySaveState(entry){
+  const timeCheck = validateEntryTime(entry);
+  const overlaps = (timeCheck.valid && entry.startTime && entry.endTime)
+    ? findTimeOverlaps({ day: entry.day, startTime: entry.startTime, endTime: entry.endTime, excludeEntryId: entry.id, excludeDraftId: entry.fromDraftId || null })
+    : [];
+  const hasOverlap = overlaps.length > 0;
+  const canSave = !entry.processing && timeCheck.valid && !hasOverlap;
+  let reason = '';
+  if(entry.processing) reason = 'Tunggu proses kompresi selesai.';
+  else if(!timeCheck.valid) reason = timeCheck.message;
+  else if(hasOverlap) reason = formatOverlapMessage(overlaps);
+  return { canSave, timeCheck, overlaps, hasOverlap, reason };
+}
+
+function updateOverlapUI(entry, cardEl){
+  const card = cardEl || itemsGrid.querySelector(`.item[data-entry-id="${entry.id}"]`);
+  if(!card) return;
+  const state = evaluateEntrySaveState(entry);
+  const msgEl = card.querySelector('.time-overlap-msg');
+  if(msgEl){
+    const text = formatOverlapMessage(state.overlaps);
+    msgEl.textContent = text;
+    msgEl.style.display = text ? 'block' : 'none';
+  }
+  const row = card.querySelector('.time-row');
+  if(row) row.classList.toggle('time-warn', !state.timeCheck.valid || state.hasOverlap);
+  const btnDownload = card.querySelector('.btnDownloadOne');
+  if(btnDownload){
+    btnDownload.disabled = !state.canSave;
+    btnDownload.title = state.reason;
+  }
+  updateDaftarBatchUI();
+}
+
+function refreshAllCardOverlaps(){
+  (entries || []).forEach(entry => updateOverlapUI(entry));
 }
 
 async function compressImage(blob, maxBytes, minWidth = 640){
@@ -2216,6 +3079,9 @@ async function compressImage(blob, maxBytes, minWidth = 640){
 
 function showToast(message, variant = 'info', duration = 2600){
   if(!esaToastStack || !message) return;
+  while(esaToastStack.children.length >= 3){
+    esaToastStack.firstElementChild.remove();
+  }
   const el = document.createElement('div');
   el.className = 'esa-toast' + (variant ? ' ' + variant : '');
   el.textContent = message;
@@ -2227,7 +3093,7 @@ function showToast(message, variant = 'info', duration = 2600){
   }, duration);
 }
 
-function getLastEndTimeForDay(day, excludeEntryId){
+function getLastEndTimeForDay(day, excludeEntryId, excludeDraftId){
   const toMins = t => {
     if(!t || !/^\d{2}:\d{2}$/.test(t)) return -1;
     const [h, m] = t.split(':').map(Number);
@@ -2243,6 +3109,12 @@ function getLastEndTimeForDay(day, excludeEntryId){
   (entries || []).forEach(e => {
     if(e.day === day && e.id !== excludeEntryId && e.endTime){
       const m = toMins(e.endTime);
+      if(m > bestMins) bestMins = m;
+    }
+  });
+  getVisibleDrafts().forEach(d => {
+    if(d.day === day && d.id !== excludeDraftId && d.endTime){
+      const m = toMins(d.endTime);
       if(m > bestMins) bestMins = m;
     }
   });
@@ -2278,12 +3150,13 @@ function updateDaftarBatchUI(){
   }
   daftarActions.style.display = 'flex';
   const unsaved = entries.filter(e => !e.savedToFolder && !e.processing);
+  const readyCount = unsaved.filter(e => evaluateEntrySaveState(e).canSave).length;
   const savedCount = entries.filter(e => e.savedToFolder).length;
   btnSaveAll.style.display = unsaved.length ? 'inline-flex' : 'none';
-  btnSaveAll.disabled = unsaved.length === 0;
+  btnSaveAll.disabled = readyCount === 0;
   btnSaveAll.textContent = storage
-    ? `💾 Simpan Semua (${unsaved.length})`
-    : `⬇️ Unduh Semua (${unsaved.length})`;
+    ? `💾 Simpan Semua (${readyCount})`
+    : `⬇️ Unduh Semua (${readyCount})`;
   btnClearSaved.style.display = savedCount > 0 ? 'inline-flex' : 'none';
   btnClearSaved.textContent = `🧹 Bersihkan yg Tersimpan (${savedCount})`;
 }
@@ -2340,18 +3213,21 @@ function renderItems(){
 
   entries.forEach(entry => {
     const el = document.createElement('div');
-    el.className = 'item';
+    const isCompactSaved = !!(entry.savedToFolder && !entry.expanded);
+    el.className = 'item' + (isCompactSaved ? ' is-saved' : '');
     el.dataset.entryId = String(entry.id);
     const sizeClass = entry.processing ? 'size-processing'
       : entry.sizeBytes <= MAX_BYTES ? 'size-ok' : 'size-warn';
     const sizeLabel = entry.processing ? (entry.statusText || 'mengompres…') : fmtSize(entry.sizeBytes);
     const savedTag = entry.savedToFolder ? '<span class="saved-tag">✓ tersimpan ke folder</span>' : '';
-    const timeCheck = validateEntryTime(entry);
-    const timeWarn = !timeCheck.valid ? 'time-warn' : '';
+    const saveState = evaluateEntrySaveState(entry);
+    const timeCheck = saveState.timeCheck;
+    const overlaps = saveState.overlaps;
+    const timeWarn = (!timeCheck.valid || saveState.hasOverlap) ? 'time-warn' : '';
     const warnDisplay = !timeCheck.valid ? 'style="display:block;"' : 'style="display:none;"';
     const warnText = timeCheck.message || '';
-    const downloadDisabled = (!timeCheck.valid || entry.processing)
-      ? 'disabled title="' + escHtml(entry.processing ? 'Tunggu proses kompresi selesai.' : timeCheck.message) + '"'
+    const downloadDisabled = !saveState.canSave
+      ? 'disabled title="' + escHtml(saveState.reason) + '"'
       : '';
     const isPdf = entry.kind === 'pdf';
     const pageCount = (entry.pages && entry.pages.length) || 0;
@@ -2369,6 +3245,32 @@ function renderItems(){
     const saveBtnLabel = storage
       ? (entry.savedToFolder ? '💾 Simpan Ulang' : '💾 Simpan ke Folder')
       : '⬇️ Unduh';
+    const ovText = formatOverlapMessage(overlaps);
+    const ovDisplay = ovText ? 'style="display:block;"' : 'style="display:none;"';
+
+    if(isCompactSaved){
+      const timeRange = (entry.startTime || entry.endTime) ? `${entry.startTime || '--.--'}-${entry.endTime || '--.--'}` : '';
+      const pts = (entry.startTime && entry.endTime) ? pointLabel(entry.startTime, entry.endTime) : '';
+      el.innerHTML = `
+        <div class="thumb" data-id="${entry.id}" role="button" tabindex="0" title="${thumbTitle}" aria-label="Pratinjau ${entry.day}.${entry.seq}">
+          ${thumbContent}
+        </div>
+        <div class="saved-compact-body">
+          <span class="sc-badge">✓ Tersimpan</span>
+          <span class="sc-no">${entry.day}.${entry.seq}</span>
+          ${timeRange ? `<span class="sc-time">${escHtml(timeRange)}</span>` : ''}
+          ${pts && pts !== '—' ? `<span class="sc-pts">${pts} poin</span>` : ''}
+          <span class="sc-title" title="${escHtml(entry.title || 'Tanpa Judul')}">${escHtml(entry.title.trim() || 'Tanpa Judul')}</span>
+          <span class="sc-size">${sizeLabel}</span>
+          <div class="sc-actions">
+            <button type="button" class="btn btn-ghost btnExpandSaved" data-id="${entry.id}" title="Buka kembali detail bukti ini">✏️ Ubah</button>
+            <button type="button" class="btn btn-danger btnRemove" data-id="${entry.id}" title="Singkirkan dari antrean layar (file di folder tetap aman)">✕</button>
+          </div>
+        </div>
+      `;
+      itemsGrid.appendChild(el);
+      return;
+    }
 
     el.innerHTML = `
       <div class="thumb" data-id="${entry.id}" role="button" tabindex="0" title="${thumbTitle}" aria-label="${isPdf ? 'Lihat berkas PDF' : 'Perbesar pratinjau bukti'} ${entry.day}.${entry.seq}">
@@ -2378,7 +3280,7 @@ function renderItems(){
         <div class="item-top">
           <div class="seq-edit">
             <span class="day-part">${entry.day}.</span>
-            <input type="number" min="1" class="seqInput" data-id="${entry.id}" value="${entry.seq}">
+            <input type="number" min="1" class="seqInput" data-id="${entry.id}" value="${entry.seq}" ${autoSortSeq ? 'disabled title="Nomor urut diatur otomatis sesuai jam mulai (nonaktifkan Urut Jam untuk ubah manual)"' : ''}>
           </div>
           ${pdfTagHtml}
           ${entry.censored ? `<span class="censor-tag" title="Area sensitif sudah diganti pada gambar ini">🛡️ ${entry.censored} area disensor</span>` : ''}
@@ -2419,6 +3321,7 @@ function renderItems(){
           <button type="button" class="tchip btnQuickDur" data-id="${entry.id}" data-mins="120" title="Atur durasi 2 jam (2 poin)">+2j</button>
         </div>
         <div class="time-warn-msg" role="status" ${warnDisplay}>${escHtml(warnText)}</div>
+        <div class="time-overlap-msg" role="status" ${ovDisplay}>${escHtml(ovText)}</div>
         <input type="text" placeholder="Judul kegiatan…" value="${entry.title.replace(/"/g,'&quot;')}" data-id="${entry.id}" class="titleInput" autocomplete="off" aria-label="Judul kegiatan" aria-autocomplete="list" aria-controls="titleSuggestMenu">
         <div class="filename-preview" title="Pratinjau nama berkas yang akan disimpan">
           <span>Nama berkas:</span>
@@ -2428,7 +3331,8 @@ function renderItems(){
           <button class="btn btn-primary btnDownloadOne" data-id="${entry.id}" ${downloadDisabled}>${saveBtnLabel}</button>
           ${isPdf
             ? `<button class="btn btn-ghost btnEditPages" data-id="${entry.id}" ${entry.processing ? 'disabled' : ''} title="Kembalikan ke baki untuk menambah, menghapus, mengurutkan, atau menyensor halaman">${entry.rawPdf ? '📑 Ubah / Sensor' : '📑 Ubah halaman'}</button>`
-            : `<button class="btn btn-ghost btnCensor" data-id="${entry.id}" ${entry.processing ? 'disabled' : ''} title="Blur / sensor area sensitif (NIK, nama, nomor, dll.)">🛡️ Sensor</button>`}
+            : `<button class="btn btn-ghost btnCensor" data-id="${entry.id}" ${entry.processing ? 'disabled' : ''} title="Potong, putar 90°, atau sensor area sensitif">✏️ Edit / Sensor</button>`}
+          ${entry.savedToFolder ? `<button type="button" class="btn btn-ghost btnCollapseSaved" data-id="${entry.id}" title="Ringkas kartu menjadi satu baris">Ringkas</button>` : ''}
           <button class="btn btn-danger btnRemove" data-id="${entry.id}">Hapus</button>
           ${savedTag}
           <span class="kbd-hint">Ctrl+Enter simpan</span>
@@ -2440,6 +3344,7 @@ function renderItems(){
 
   if(itemCount) itemCount.textContent = entries.length;
   updateDaftarBatchUI();
+  updateStickyContextBar();
 
   itemsGrid.querySelectorAll('.titleInput').forEach(inp => {
     inp.addEventListener('input', e => {
@@ -2560,12 +3465,29 @@ function renderItems(){
       }
     });
   });
+  itemsGrid.querySelectorAll('.btnExpandSaved').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const entry = entries.find(x => x.id === Number(btn.dataset.id));
+      if(entry){ entry.expanded = true; renderItems(); }
+    });
+  });
+  itemsGrid.querySelectorAll('.btnCollapseSaved').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const entry = entries.find(x => x.id === Number(btn.dataset.id));
+      if(entry){ entry.expanded = false; renderItems(); }
+    });
+  });
   itemsGrid.querySelectorAll('.btnRemove').forEach(btn => {
     btn.addEventListener('click', e => {
-      const gone = entries.find(x => x.id === Number(e.target.dataset.id));
+      const targetId = Number(e.target.dataset.id);
+      const gone = entries.find(x => x.id === targetId);
       if(gone) releaseEntry(gone);
-      entries = entries.filter(x => x.id !== Number(e.target.dataset.id));
+      entries = entries.filter(x => x.id !== targetId);
+      if(autoSortSeq) recomputeUnsavedSeqs();
       renderItems();
+      if(typeof renderDrafts === 'function') renderDrafts();
+      if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
+      if(typeof renderMonthProgress === 'function') renderMonthProgress();
       updateSeqPreview();
     });
   });
@@ -2973,6 +3895,16 @@ function makeLocalProvider(rootDirHandle, initialMode = 'yearly'){
       await w.write(blob);
       await w.close();
     },
+    async readRoot(name){
+      await this.ensureAccess();
+      try{
+        const fh = await rootDirHandle.getFileHandle(name, { create: false });
+        return await fh.getFile();
+      } catch(err){
+        if(err && err.name === 'NotFoundError') return null;
+        throw err;
+      }
+    },
     async remove(rec){
       const targetDir = await this.getTargetDirHandle(false);
       if(!targetDir) return;
@@ -2980,14 +3912,19 @@ function makeLocalProvider(rootDirHandle, initialMode = 'yearly'){
       yearAnalyticsCache = null;
     },
     async rename(rec, newName){
+      if(rec.name === newName) return rec.ref;
       const targetDir = await this.getTargetDirHandle(true);
-      const f = await rec.ref.getFile();
+      const srcHandle = rec.ref || await targetDir.getFileHandle(rec.name);
+      const f = await srcHandle.getFile();
       const fh = await targetDir.getFileHandle(newName, { create: true });
       const w = await fh.createWritable();
       await w.write(f);
       await w.close();
       await targetDir.removeEntry(rec.name);
+      rec.ref = fh;
+      rec.name = newName;
       yearAnalyticsCache = null;
+      return fh;
     },
     async scanYearSummary(){
       await this.ensureAccess();
@@ -3154,9 +4091,11 @@ function makeGDriveProvider(folderName){
     },
     async remove(rec){ await trash(rec.ref.id); },
     async rename(rec, newName){
+      if(rec.name === newName) return;
       const clash = (await findByName(newName)).filter(f => f.id !== rec.ref.id);
       for(const c of clash) await trash(c.id);
       await api(`${API}/files/${rec.ref.id}?fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: newName }) });
+      rec.name = newName;
     }
   };
 }
@@ -3253,12 +4192,14 @@ function makeOneDriveProvider(folderName){
     },
     async remove(rec){ await api(`${GRAPH}/me/drive/items/${rec.ref.id}`, { method: 'DELETE' }); },
     async rename(rec, newName){
+      if(rec.name === newName) return;
       const existing = await api(`${folderPath}/${encodeURIComponent(newName)}`, {}, { allow404: true });
       if(existing.status !== 404){
         const item = await existing.json();
         if(item.id && item.id !== rec.ref.id) await this.remove({ ref: { id: item.id } });
       }
       await api(`${GRAPH}/me/drive/items/${rec.ref.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: newName }) });
+      rec.name = newName;
     }
   };
 }
@@ -3373,11 +4314,18 @@ if(btnPickNewFolder){
 btnClearFolder.addEventListener('click', async () => {
   storage = null;
   pendingStorage = null;
+  lastDraftSyncedRef = null;
   yearAnalyticsCache = null;
   clearFolderThumbs();
   folderFilesCache = [];
   editingFile = null;
   dateFilter = '';
+  folderSearchQuery = '';
+  folderQuickFilter = 'all';
+  if(folderSearchInput) folderSearchInput.value = '';
+  if(btnClearSearch) btnClearSearch.style.display = 'none';
+  if(typeof syncQuickFilterButtons === 'function') syncQuickFilterButtons();
+  if(btnClearFolderFilters) btnClearFolderFilters.style.display = 'none';
   updateFolderLabel();
   updateSeqPreview();
   try{ await idbDel(FOLDER_KEY); await idbDel(CFG_KEY); } catch(e){ /* abaikan */ }
@@ -3442,6 +4390,8 @@ function renderStorageUI(){
     folderLabel.className = 'folder-label set';
     btnClearFolder.style.display = 'inline-flex';
     folderFilesSection.style.display = 'block';
+    if(ovNoFolder) ovNoFolder.style.display = 'none';
+    if(ovActive) ovActive.style.display = 'block';
     if(panelArsip) panelArsip.style.display = 'block';
     if(fnavArsip) fnavArsip.style.display = '';
     if(typeof renderFolderOrgUI === 'function') renderFolderOrgUI();
@@ -3450,6 +4400,10 @@ function renderStorageUI(){
     folderLabel.className = 'folder-label pending';
     btnClearFolder.style.display = 'inline-flex';
     folderFilesSection.style.display = 'none';
+    if(ovNoFolder) ovNoFolder.style.display = '';
+    if(ovActive) ovActive.style.display = 'none';
+    if(btnOvConnectFolder) btnOvConnectFolder.textContent = pendingStorage.id === 'local' ? '🔓 Aktifkan Folder Tersimpan' : '🔓 Masuk & Aktifkan';
+    if(ovMonthTitle) ovMonthTitle.textContent = `${MONTH_NAMES_ID[activeMonth - 1]} ${activeYear}`;
     if(panelArsip) panelArsip.style.display = 'none';
     if(fnavArsip) fnavArsip.style.display = 'none';
   } else {
@@ -3457,6 +4411,10 @@ function renderStorageUI(){
     folderLabel.className = 'folder-label';
     btnClearFolder.style.display = 'none';
     folderFilesSection.style.display = 'none';
+    if(ovNoFolder) ovNoFolder.style.display = '';
+    if(ovActive) ovActive.style.display = 'none';
+    if(btnOvConnectFolder) btnOvConnectFolder.textContent = '📂 Pilih Folder Induk Tahun';
+    if(ovMonthTitle) ovMonthTitle.textContent = `${MONTH_NAMES_ID[activeMonth - 1]} ${activeYear}`;
     if(panelArsip) panelArsip.style.display = 'none';
     if(fnavArsip) fnavArsip.style.display = 'none';
     fileList.innerHTML = '';
@@ -3464,6 +4422,10 @@ function renderStorageUI(){
   }
   if(entries.length) renderItems();
   else updateDaftarBatchUI();
+  updateStickyContextBar();
+}
+if(btnOvConnectFolder){
+  btnOvConnectFolder.addEventListener('click', () => chooseLocalFolder());
 }
 
 function updateFolderLabel(){
@@ -3644,8 +4606,15 @@ async function refreshFolderFiles(){
     folderFilesCache = records.filter(r => visibleExts.includes((r.ext || '').toLowerCase()));
 
     updateDateFilterOptions();
+    const mismatchCount = folderFilesCache.filter(f => f.mismatch).length;
+    if(qfMismatchBtn){
+      qfMismatchBtn.style.display = mismatchCount > 0 ? '' : 'none';
+      qfMismatchBtn.textContent = mismatchCount > 0 ? `Bermasalah (${mismatchCount})` : 'Bermasalah';
+      if(mismatchCount === 0 && folderQuickFilter === 'mismatch') folderQuickFilter = 'all';
+    }
+    syncQuickFilterButtons();
     renderFolderTable();
-    folderFilesCount.textContent = `Isi folder (${visibleFolderRows().length} dari ${folderFilesCache.length} file)`;
+    updateFolderFilesSummaryUI();
     if(storage) folderLabel.textContent = storageDescribe(storage);
     if(typeof renderFolderOrgUI === 'function') renderFolderOrgUI();
     if(typeof renderMonthProgress === 'function') renderMonthProgress();
@@ -3654,9 +4623,14 @@ async function refreshFolderFiles(){
       recordTitleHistory(folderFilesCache.map(f => f.title), { bumpCount: false });
     }
     if(isAnalyticsPageOpen()) renderYearAnalytics();
+    if(typeof syncDraftsWithFolder === 'function' && lastDraftSyncedRef !== provider){
+      lastDraftSyncedRef = provider;
+      syncDraftsWithFolder().catch(err => console.warn('Sinkronisasi draft gagal:', err));
+    }
+    if(autoSortSeq) recomputeUnsavedSeqs();
     updateSeqPreview();
-
-    const mismatchCount = folderFilesCache.filter(f => f.mismatch).length;
+    refreshAllCardOverlaps();
+    if(typeof refreshAllDraftOverlaps === 'function') refreshAllDraftOverlaps();
     if(mismatchCount > 0){
       btnFixMismatch.style.display = 'inline-flex';
       btnFixMismatch.textContent = `🛠️ Perbaiki ${mismatchCount} File Bermasalah`;
@@ -3670,8 +4644,8 @@ async function refreshFolderFiles(){
     fileList.innerHTML = `
       <div class="file-empty" style="padding:24px 16px;text-align:center;">
         <div style="font-size:26px;margin-bottom:8px;">⚠️</div>
-        <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--text-primary,#e2e8f0);">Tidak bisa membaca isi folder</div>
-        <div style="font-size:13px;color:var(--text-secondary,#94a3b8);max-width:520px;margin:0 auto 16px;line-height:1.5;">
+        <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:var(--text);">Tidak bisa membaca isi folder</div>
+        <div style="font-size:13px;color:var(--text-dim);max-width:520px;margin:0 auto 16px;line-height:1.5;">
           ${(err && err.message) || 'Izin akses dicabut, folder dipindahkan, atau folder telah dihapus di Windows Explorer.'}
         </div>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
@@ -3684,10 +4658,82 @@ async function refreshFolderFiles(){
 }
 btnRefreshFolder.addEventListener('click', refreshFolderFiles);
 
+let folderSearchQuery = '';
+let folderQuickFilter = 'all'; // 'all' | 'pdf' | 'mismatch'
+
+function syncQuickFilterButtons(){
+  document.querySelectorAll('.qf-btn[data-qf]').forEach(btn => {
+    const on = btn.dataset.qf === folderQuickFilter;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+}
+
+function updateFolderFilesSummaryUI(){
+  const visLen = visibleFolderRows().length;
+  folderFilesCount.textContent = `Isi folder (${visLen} dari ${folderFilesCache.length} file)`;
+  const hasFilter = !!(dateFilter || folderSearchQuery.trim() || folderQuickFilter !== 'all');
+  if(btnClearFolderFilters) btnClearFolderFilters.style.display = hasFilter ? 'inline-flex' : 'none';
+}
+
 function visibleFolderRows(){
+  const q = folderSearchQuery.trim().toLowerCase();
   return folderFilesCache
     .map((f, idx) => ({ f, idx }))
-    .filter(({ f }) => !dateFilter || String(f.day) === dateFilter);
+    .filter(({ f }) => {
+      if(dateFilter && String(f.day) !== dateFilter) return false;
+      if(folderQuickFilter === 'pdf' && (f.ext || '').toLowerCase() !== 'pdf') return false;
+      if(folderQuickFilter === 'mismatch' && !f.mismatch) return false;
+      if(q){
+        const num = f.day !== null ? `${f.day}.${f.seq}` : '';
+        const hay = `${num} ${f.start || ''} ${f.end || ''} ${f.title || ''} ${f.name || ''}`.toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+}
+
+if(folderSearchInput){
+  folderSearchInput.addEventListener('input', () => {
+    folderSearchQuery = folderSearchInput.value || '';
+    if(btnClearSearch) btnClearSearch.style.display = folderSearchQuery ? 'flex' : 'none';
+    renderFolderTable();
+    updateFolderFilesSummaryUI();
+  });
+}
+if(btnClearSearch){
+  btnClearSearch.addEventListener('click', () => {
+    folderSearchQuery = '';
+    if(folderSearchInput){
+      folderSearchInput.value = '';
+      folderSearchInput.focus();
+    }
+    btnClearSearch.style.display = 'none';
+    renderFolderTable();
+    updateFolderFilesSummaryUI();
+  });
+}
+document.querySelectorAll('.qf-btn[data-qf]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    folderQuickFilter = btn.dataset.qf || 'all';
+    syncQuickFilterButtons();
+    renderFolderTable();
+    updateFolderFilesSummaryUI();
+  });
+});
+if(btnClearFolderFilters){
+  btnClearFolderFilters.addEventListener('click', () => {
+    dateFilter = '';
+    folderDateFilter.value = '';
+    folderSearchQuery = '';
+    if(folderSearchInput) folderSearchInput.value = '';
+    if(btnClearSearch) btnClearSearch.style.display = 'none';
+    folderQuickFilter = 'all';
+    syncQuickFilterButtons();
+    renderFolderTable();
+    updateFolderFilesSummaryUI();
+    renderMonthCalendar();
+  });
 }
 
 function updateDateFilterOptions(){
@@ -3704,7 +4750,7 @@ function updateDateFilterOptions(){
 folderDateFilter.addEventListener('change', () => {
   dateFilter = folderDateFilter.value;
   renderFolderTable();
-  folderFilesCount.textContent = `Isi folder (${visibleFolderRows().length} dari ${folderFilesCache.length} file)`;
+  updateFolderFilesSummaryUI();
   renderMonthCalendar();
 });
 
@@ -3715,11 +4761,9 @@ const btnModeFlat = document.getElementById('btnModeFlat');
 const monthBarWrap = document.getElementById('monthBarWrap');
 const monthBar = document.getElementById('monthBar');
 const monthSubHint = document.getElementById('monthSubHint');
-const monthTargetSummary = document.getElementById('monthTargetSummary');
 const monthTargetInput = document.getElementById('monthTargetInput');
 const monthTargetFill = document.getElementById('monthTargetFill');
 const monthTargetStatus = document.getElementById('monthTargetStatus');
-const monthActiveDaysInfo = document.getElementById('monthActiveDaysInfo');
 const calMonthTitle = document.getElementById('calMonthTitle');
 const btnToggleCalendar = document.getElementById('btnToggleCalendar');
 const calBody = document.getElementById('calBody');
@@ -3798,6 +4842,7 @@ async function setActiveMonth(monthNum, opts = {}){
   }
   const comingFromAna = isAnalyticsPageOpen() && !opts.stayOnAnalytics;
   renderFolderOrgUI();
+  if(typeof renderDrafts === 'function') renderDrafts();
   if(storage && (changed || !opts.onlyIfChanged)){
     await refreshFolderFiles();
   }
@@ -3854,41 +4899,96 @@ function syncPeriodFromDateInput(){
   }
 }
 
+function updateOverviewDraftChips(){
+  const waitingCount = getVisibleDrafts({ year: activeYear, month: activeMonth }).length;
+  const label = `📌 ${waitingCount} menunggu eviden`;
+  if(ovDraftsVal){
+    ovDraftsVal.style.display = waitingCount > 0 ? '' : 'none';
+    ovDraftsVal.textContent = label;
+  }
+  if(ovEmptyDraftsChip){
+    const allWaiting = getVisibleDrafts({ all: true }).length;
+    ovEmptyDraftsChip.style.display = allWaiting > 0 ? '' : 'none';
+    ovEmptyDraftsChip.textContent = `📌 ${allWaiting} menunggu eviden`;
+  }
+}
+
 function renderMonthProgress(){
   const totalMinutes = folderFilesCache.reduce((sum, f) => sum + (durationMinutes(f.start, f.end) || 0), 0);
   const points = totalMinutes / MENIT_PER_POIN;
   const target = getMonthTarget(activeYear, activeMonth);
   const pct = target > 0 ? Math.min(999, (points / target) * 100) : 0;
+  const pctStr = pct.toLocaleString('id-ID', { maximumFractionDigits: 1 });
   const pctClamped = Math.min(100, pct);
   const hit = points >= target;
-  const activeDays = new Set(folderFilesCache.map(f => f.day).filter(d => d !== null)).size;
+  const activeDaySet = new Set(folderFilesCache.map(f => f.day).filter(d => d !== null));
+  const activeDays = activeDaySet.size;
   const monthLabel = `${MONTH_NAMES_ID[activeMonth - 1]} ${activeYear}`;
 
-  monthTargetSummary.innerHTML = `Capaian ${escHtml(monthLabel)}: <b>${fmtPoint(totalMinutes)} / ${target} poin</b> (<b class="${hit ? 'pct-ok' : 'pct-mid'}">${pct.toLocaleString('id-ID', { maximumFractionDigits: 1 })}%</b>)`;
-  if(folderMiniText){
-    const pctStr = pct.toLocaleString('id-ID', { maximumFractionDigits: 1 });
-    folderMiniText.innerHTML = `Capaian ${escHtml(monthLabel)}: <b>${fmtPoint(totalMinutes)} / ${target} poin</b> (<b class="${hit ? 'mini-pct-ok' : 'mini-pct-mid'}">${pctStr}%</b>) · ${folderFilesCache.length} file`;
+  if(ovMonthTitle) ovMonthTitle.textContent = monthLabel;
+  if(ovPointsVal){
+    ovPointsVal.textContent = `${fmtPoint(totalMinutes)} / ${target} poin`;
+    ovPointsVal.className = 'ov-main-pts ' + (hit ? 'good' : 'accent');
   }
-  if(document.activeElement !== monthTargetInput){
+  if(ovPctSub){
+    ovPctSub.textContent = `${pctStr}%`;
+    ovPctSub.className = 'ov-pct-badge' + (hit ? ' good' : '');
+  }
+  if(ovRemainVal){
+    if(hit){
+      const extra = (points - target).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+      ovRemainVal.textContent = extra === '0' ? 'Target tercapai' : `+${extra} poin`;
+      ovRemainVal.className = 'ov-chip good';
+    } else {
+      const sisa = (target - points).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+      ovRemainVal.textContent = `Kurang ${sisa} poin`;
+      ovRemainVal.className = 'ov-chip';
+    }
+  }
+  if(ovFilesVal){
+    const durText = totalMinutes > 0 ? fmtDuration(totalMinutes) : '0 menit';
+    ovFilesVal.textContent = `${folderFilesCache.length} berkas · ${durText}`;
+  }
+  if(ovDaysVal) ovDaysVal.textContent = `${activeDays} hari aktif`;
+  updateOverviewDraftChips();
+
+  if(monthTargetInput && document.activeElement !== monthTargetInput){
     monthTargetInput.value = String(target);
   }
   document.querySelectorAll('.preset-btn[data-target-preset]').forEach(btn => {
     btn.classList.toggle('active', Number(btn.dataset.targetPreset) === target);
   });
-  monthTargetFill.style.width = `${pctClamped.toFixed(1)}%`;
-  monthTargetFill.classList.toggle('done', hit);
-
-  if(points === 0){
-    monthTargetStatus.textContent = `Belum ada poin tercatat. Target bulan ini: ${target} poin.`;
-  } else if(hit){
-    const extra = (points - target).toLocaleString('id-ID', { maximumFractionDigits: 2 });
-    monthTargetStatus.textContent = extra === '0' ? 'Target bulanan tercapai tepat.' : `Target bulanan tercapai (+${extra} poin).`;
-  } else {
-    const sisa = (target - points).toLocaleString('id-ID', { maximumFractionDigits: 2 });
-    monthTargetStatus.textContent = `Kurang ${sisa} poin lagi untuk mencapai target ${target} poin.`;
+  if(monthTargetFill){
+    monthTargetFill.style.width = `${pctClamped.toFixed(1)}%`;
+    monthTargetFill.classList.toggle('done', hit);
   }
-  monthActiveDaysInfo.textContent = `${activeDays} hari terisi eviden · ${folderFilesCache.length} berkas`;
+
+  if(monthTargetStatus){
+    const now = new Date();
+    const curYm = now.getFullYear() * 12 + (now.getMonth() + 1);
+    const viewYm = activeYear * 12 + activeMonth;
+    const daysInM = new Date(activeYear, activeMonth, 0).getDate();
+    const maxD = viewYm > curYm ? 0 : (viewYm === curYm ? now.getDate() : daysInM);
+    let miss = 0;
+    for(let d = 1; d <= maxD; d++){
+      const dw = new Date(activeYear, activeMonth - 1, d).getDay();
+      if(dw >= 1 && dw <= 5 && !activeDaySet.has(d)) miss++;
+    }
+    const missNote = maxD === 0 ? '' : (miss === 0 ? ' · Semua hari kerja terisi' : ` · ${miss} hari kerja kosong`);
+    if(points === 0){
+      monthTargetStatus.textContent = `Belum ada poin tercatat. Target: ${target} poin${missNote}`;
+    } else if(hit){
+      const extra = (points - target).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+      monthTargetStatus.textContent = (extra === '0' ? 'Target bulanan tercapai tepat' : `Target bulanan tercapai (+${extra} poin)`) + missNote;
+    } else {
+      const sisa = (target - points).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+      monthTargetStatus.textContent = `Kurang ${sisa} poin lagi untuk mencapai target ${target} poin${missNote}`;
+    }
+  }
+  updateStickyContextBar();
 }
+if(ovDraftsVal) ovDraftsVal.addEventListener('click', () => focusPanel('panelDaftar'));
+if(ovEmptyDraftsChip) ovEmptyDraftsChip.addEventListener('click', () => focusPanel('panelDaftar'));
 
 monthTargetInput.addEventListener('change', () => {
   setMonthTarget(activeYear, activeMonth, monthTargetInput.value);
@@ -3920,6 +5020,12 @@ function renderMonthCalendar(){
     if(mins !== null) d.minutes += mins;
   });
 
+  const draftDayMap = new Map();
+  getVisibleDrafts({ year, month }).forEach(dr => {
+    if(!dr.day) return;
+    draftDayMap.set(dr.day, (draftDayMap.get(dr.day) || 0) + 1);
+  });
+
   const firstDow = new Date(year, month - 1, 1).getDay(); // Minggu = 0 .. Sabtu = 6
   const daysInMonth = new Date(year, month, 0).getDate();
   const now = new Date();
@@ -3935,33 +5041,69 @@ function renderMonthCalendar(){
     const dow = (firstDow + day - 1) % 7;
     const isWknd = dow === 0 || dow === 6;
     const stat = dayMap.get(day);
+    const draftCount = draftDayMap.get(day) || 0;
     const isSel = dateFilter === String(day);
     const isToday = isThisMonth && day === todayDay;
     const cls = [
       'cal-cell',
       isWknd ? 'wknd' : '',
       stat ? 'has-ev' : '',
+      draftCount > 0 ? 'has-draft' : '',
       isToday ? 'is-today' : '',
       isSel ? 'selected' : ''
     ].filter(Boolean).join(' ');
     const ptsText = stat
       ? (stat.minutes > 0 ? `${fmtPoint(stat.minutes)} poin` : `${stat.count} berkas`)
-      : (isWknd ? 'Libur' : 'Kosong');
-    const aria = `Tanggal ${day} ${MONTH_NAMES_ID[month - 1]} ${year}: ${stat ? `${stat.count} eviden, ${fmtPoint(stat.minutes)} poin` : 'belum ada eviden'}`;
+      : (draftCount > 0 ? `${draftCount} menunggu` : (isWknd ? 'Libur' : 'Kosong'));
+    const badgesHtml = (stat || draftCount > 0)
+      ? `<span class="cal-day-badges">${draftCount > 0 ? `<span class="cal-draft-badge" title="${draftCount} kegiatan menunggu eviden">📌 ${draftCount}</span>` : ''}${stat ? `<span class="cal-day-badge">${stat.count}</span>` : ''}</span>`
+      : '';
+    const aria = `Tanggal ${day} ${MONTH_NAMES_ID[month - 1]} ${year}: ${stat ? `${stat.count} eviden, ${fmtPoint(stat.minutes)} poin` : 'belum ada eviden'}${draftCount > 0 ? `, ${draftCount} menunggu eviden` : ''}`;
     html += `<button type="button" class="${cls}" data-cal-day="${day}" aria-label="${escHtml(aria)}" aria-pressed="${isSel ? 'true' : 'false'}">
-      <span class="cal-day-top"><span>${day}</span>${stat ? `<span class="cal-day-badge">${stat.count}</span>` : ''}</span>
+      <span class="cal-day-top"><span>${day}</span>${badgesHtml}</span>
       <span class="cal-day-pts">${escHtml(ptsText)}</span>
     </button>`;
   }
   calGrid.innerHTML = html;
 
+  // Fitur 5: Chip Hari Kerja Kosong (Senin - Jumat yang belum memiliki eviden sampai hari ini / akhir bulan)
+  if(calMissingBar){
+    const curYm = now.getFullYear() * 12 + (now.getMonth() + 1);
+    const viewYm = year * 12 + month;
+    const maxCheckDay = viewYm > curYm ? 0 : (viewYm === curYm ? todayDay : daysInMonth);
+    const missingWorkdays = [];
+    for(let d = 1; d <= maxCheckDay; d++){
+      const jsDow = new Date(year, month - 1, d).getDay(); // 0=Min .. 6=Sab
+      if(jsDow >= 1 && jsDow <= 5 && !dayMap.has(d)) missingWorkdays.push(d);
+    }
+    if(maxCheckDay === 0){
+      calMissingBar.style.display = 'none';
+      calMissingBar.innerHTML = '';
+    } else if(missingWorkdays.length === 0){
+      calMissingBar.className = 'cal-missing-bar all-ok';
+      calMissingBar.style.display = 'flex';
+      calMissingBar.innerHTML = `✓ Semua hari kerja (${maxCheckDay > 1 ? 's.d. Tgl ' + maxCheckDay : 'Tgl 1'}) sudah terisi eviden.`;
+    } else {
+      calMissingBar.className = 'cal-missing-bar';
+      calMissingBar.style.display = 'flex';
+      const limitChips = missingWorkdays.slice(0, 12);
+      const extraCount = missingWorkdays.length - limitChips.length;
+      calMissingBar.innerHTML =
+        `<span class="cal-missing-label">⚠️ ${missingWorkdays.length} hari kerja kosong:</span>` +
+        limitChips.map(d => `<button type="button" class="cal-missing-chip" data-missing-day="${d}" title="Klik untuk langsung mengatur Tanggal Kegiatan ke tanggal ${d}">Tgl ${d}</button>`).join('') +
+        (extraCount > 0 ? `<span style="color:var(--text-faint);">+${extraCount} lainnya</span>` : '');
+    }
+  }
+
   if(dateFilter){
     const dNum = Number(dateFilter);
     const stat = dayMap.get(dNum);
+    const dDrafts = draftDayMap.get(dNum) || 0;
+    const draftNote = dDrafts > 0 ? ` · 📌 ${dDrafts} menunggu eviden` : '';
     calSelectedBar.style.display = 'flex';
     calSelectedText.innerHTML = stat
-      ? `Menampilkan <b>Tanggal ${dNum} ${MONTH_NAMES_ID[month - 1]} ${year}</b>: ${stat.count} bukti · ${fmtDuration(stat.minutes)} (${fmtPoint(stat.minutes)} poin)`
-      : `<b>Tanggal ${dNum} ${MONTH_NAMES_ID[month - 1]} ${year}</b> belum memiliki bukti dukung di folder ini.`;
+      ? `Menampilkan <b>Tanggal ${dNum} ${MONTH_NAMES_ID[month - 1]} ${year}</b>: ${stat.count} bukti · ${fmtDuration(stat.minutes)} (${fmtPoint(stat.minutes)} poin)${draftNote}`
+      : `<b>Tanggal ${dNum} ${MONTH_NAMES_ID[month - 1]} ${year}</b> belum memiliki bukti dukung di folder ini${draftNote}.`;
   } else {
     calSelectedBar.style.display = 'none';
   }
@@ -3971,6 +5113,21 @@ btnToggleCalendar.addEventListener('click', () => {
   calendarCollapsed = !calendarCollapsed;
   renderMonthCalendar();
 });
+
+if(calMissingBar){
+  calMissingBar.addEventListener('click', e => {
+    const chip = e.target.closest('.cal-missing-chip[data-missing-day]');
+    if(!chip) return;
+    const day = Number(chip.dataset.missingDay);
+    if(!day) return;
+    dateInput.value = `${activeYear}-${pad2(activeMonth)}-${pad2(day)}`;
+    dateManual = dateInput.value !== todayStr();
+    updateDateLabel();
+    updateSeqPreview();
+    showToast(`Tanggal kegiatan diatur ke ${day} ${MONTH_NAMES_ID[activeMonth - 1]} ${activeYear}.`, 'info');
+    focusPanel('panelAmbil');
+  });
+}
 
 calGrid.addEventListener('click', e => {
   const btn = e.target.closest('.cal-cell[data-cal-day]');
@@ -3983,7 +5140,7 @@ calGrid.addEventListener('click', e => {
     folderDateFilter.value = '';
   }
   renderFolderTable();
-  folderFilesCount.textContent = `Isi folder (${visibleFolderRows().length} dari ${folderFilesCache.length} file)`;
+  updateFolderFilesSummaryUI();
   renderMonthCalendar();
 });
 
@@ -3991,7 +5148,7 @@ btnCalClearFilter.addEventListener('click', () => {
   dateFilter = '';
   folderDateFilter.value = '';
   renderFolderTable();
-  folderFilesCount.textContent = `Isi folder (${visibleFolderRows().length} dari ${folderFilesCache.length} file)`;
+  updateFolderFilesSummaryUI();
   renderMonthCalendar();
 });
 
@@ -4269,7 +5426,10 @@ function renderFolderTable(){
     return;
   }
   if(rows.length === 0){
-    fileList.innerHTML = `<div class="file-empty">Tidak ada bukti untuk Tanggal ${dateFilter}.</div>`;
+    const msg = (folderSearchQuery.trim() || folderQuickFilter !== 'all')
+      ? 'Tidak ada bukti dukung yang cocok dengan filter atau pencarian saat ini.'
+      : `Tidak ada bukti untuk Tanggal ${dateFilter}.`;
+    fileList.innerHTML = `<div class="file-empty">${msg}</div>`;
     folderTotal.textContent = '';
     return;
   }
@@ -4282,7 +5442,7 @@ function renderFolderTable(){
         <div class="file-row edit-row" data-idx="${idx}">
           <div class="edit-grid">
             <div class="field"><label>Hari</label><input type="number" min="1" class="editDay" value="${f.day ?? ''}"></div>
-            <div class="field"><label>No.</label><input type="number" min="1" class="editSeq" value="${f.seq ?? ''}"></div>
+            <div class="field"><label>No.</label><input type="number" min="1" class="editSeq" value="${f.seq ?? ''}" ${autoSortSeq ? 'disabled title="Nomor urut diatur otomatis sesuai jam mulai"' : ''}></div>
             <div class="field"><label>Jam Mulai</label><div class="hm-group">
               <input type="number" min="0" max="23" placeholder="jj" class="editStartH" value="${sParts[0] || ''}">
               <span>:</span>
@@ -4314,8 +5474,8 @@ function renderFolderTable(){
         <span class="col-size">${f.size !== null && f.size !== undefined ? fmtSize(f.size) : '—'}</span>
         <span class="col-ext">${f.ext}${f.mismatch ? `<span class="mismatch-badge" title="Nama file .${f.ext} tapi isinya sebenarnya ${f.actualFormat.toUpperCase()}">⚠ ${f.actualFormat.toUpperCase()}</span>` : ''}</span>
         <span class="col-actions">
-          ${f.ext.toLowerCase() === 'pdf' ? '' : `<button class="btn-copy btnCensorFile" data-idx="${idx}" title="Sensor area sensitif" aria-label="Sensor area sensitif">🛡️</button>`}
-          <button class="btn-copy btnEditFile" data-idx="${idx}" title="Edit" aria-label="Edit detail file">✏️</button>
+          ${f.ext.toLowerCase() === 'pdf' ? '' : `<button class="btn-copy btnCensorFile" data-idx="${idx}" title="Potong, putar 90°, atau sensor gambar" aria-label="Edit atau sensor gambar">✏️</button>`}
+          <button class="btn-copy btnEditFile" data-idx="${idx}" title="Edit detail nama/jam" aria-label="Edit detail file">📝</button>
           <button class="btn-copy btnDeleteFile" data-idx="${idx}" title="Hapus" aria-label="Hapus file">🗑️</button>
         </span>
       </div>
@@ -4402,16 +5562,130 @@ function renderFolderTable(){
   `;
 }
 
+async function resequenceDayInFolder(day, opts = {}){
+  if(!storage || day === null || day === undefined) return { renamedCount: 0, trackedFinalName: opts.trackName || null, trackedFinalSeq: null };
+  const listed = await storage.list();
+  const visibleExts = ['jpg', 'jpeg', 'png', 'pdf'];
+  const dayItems = listed
+    .map(item => {
+      const parsed = parseFilename(item.name);
+      return { ...item, ...parsed };
+    })
+    .filter(r => visibleExts.includes((r.ext || '').toLowerCase()) && r.day === day);
+
+  if(!dayItems.length) return { renamedCount: 0, trackedFinalName: opts.trackName || null, trackedFinalSeq: null };
+  dayItems.sort(compareChronoRecords);
+
+  let trackedFinalName = opts.trackName || null;
+  let trackedFinalSeq = null;
+  const toRename = [];
+  dayItems.forEach((it, idx) => {
+    const newSeq = idx + 1;
+    const titleSafe = sanitize(it.title || 'Tanpa Judul');
+    const targetName = `${day}.${newSeq} - ${fmtTimeForFile(it.start)}-${fmtTimeForFile(it.end)} - ${titleSafe}.${it.ext}`;
+    if(opts.trackName && it.name === opts.trackName){
+      trackedFinalName = targetName;
+      trackedFinalSeq = newSeq;
+    }
+    if(it.name !== targetName){
+      toRename.push({ rec: it, targetName, origName: it.name, tmpName: '' });
+    }
+  });
+
+  if(!toRename.length) return { renamedCount: 0, trackedFinalName, trackedFinalSeq };
+
+  const token = Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+  for(let i = 0; i < toRename.length; i++){
+    const item = toRename[i];
+    item.tmpName = `__esa_reseq_${token}_${i}.${item.rec.ext}`;
+    await storage.rename(item.rec, item.tmpName);
+  }
+  for(let i = 0; i < toRename.length; i++){
+    const item = toRename[i];
+    await storage.rename(item.rec, item.targetName);
+  }
+  return { renamedCount: toRename.length, trackedFinalName, trackedFinalSeq };
+}
+
+async function resequenceAllDaysInFolder(){
+  if(!storage){
+    showToast('Pilih folder penyimpanan terlebih dulu.', 'warn');
+    return;
+  }
+  const days = Array.from(new Set(folderFilesCache.map(f => f.day).filter(d => d !== null))).sort((a, b) => a - b);
+  if(!days.length){
+    showToast('Belum ada berkas bernomor tanggal untuk dirapikan.', 'info');
+    return;
+  }
+  if(btnResequenceFolder) btnResequenceFolder.disabled = true;
+  let totalRenamed = 0;
+  try{
+    for(const d of days){
+      const res = await resequenceDayInFolder(d);
+      totalRenamed += res.renamedCount;
+    }
+    await refreshFolderFiles();
+    if(totalRenamed > 0){
+      showToast(`Urutan ${totalRenamed} berkas berhasil dirapikan sesuai jam mulai.`, 'ok', 3000);
+    } else {
+      showToast('Semua nomor urut sudah sesuai urutan jam mulai.', 'info');
+    }
+  } catch(err){
+    console.error('Gagal merapikan urutan:', err);
+    await esaAlert('Gagal merapikan urutan berkas: ' + ((err && err.message) || err), 'Gagal Merapikan Urutan', '⚠️');
+  } finally {
+    if(btnResequenceFolder) btnResequenceFolder.disabled = false;
+  }
+}
+if(btnResequenceFolder) btnResequenceFolder.addEventListener('click', resequenceAllDaysInFolder);
+
 async function saveFileEdit(record, draft){
   const day = parseInt(draft.day, 10);
   const seq = parseInt(draft.seq, 10);
-  if(isNaN(day) || isNaN(seq) || day < 1 || seq < 1){
+  if(isNaN(day) || (isNaN(seq) && !autoSortSeq) || day < 1 || (!autoSortSeq && seq < 1)){
     alert('Hari dan No. harus diisi dengan angka yang valid.');
     return;
   }
   const start = combineTime(draft.startH, draft.startM);
   const end = combineTime(draft.endH, draft.endM);
   const title = draft.title.trim() || 'Tanpa Judul';
+
+  if(start && end){
+    const overlaps = findTimeOverlaps({ day, startTime: start, endTime: end, excludeFileName: record.name });
+    if(overlaps.length){
+      await esaAlert(
+        `${formatOverlapMessage(overlaps)}\n\nUbah jam agar tidak bertumpuk dengan kegiatan lain di tanggal yang sama.`,
+        'Jam Kegiatan Bentrok',
+        '⚠️'
+      );
+      return;
+    }
+  }
+
+  if(autoSortSeq && storage){
+    const tempSeq = Math.max(9000, getMaxSeqForDay(day) + 100);
+    const tempName = `${day}.${tempSeq} - ${fmtTimeForFile(start)}-${fmtTimeForFile(end)} - ${sanitize(title)}.${record.ext}`;
+    try{
+      const prevDay = record.day;
+      await storage.rename(record, tempName);
+      await resequenceDayInFolder(day);
+      if(prevDay !== null && prevDay !== day){
+        await resequenceDayInFolder(prevDay);
+      }
+    } catch(err){
+      console.error(err);
+      alert('Gagal menyimpan perubahan: ' + err.message);
+      return;
+    }
+    if(title && title !== 'Tanpa Judul' && typeof recordTitleHistory === 'function'){
+      recordTitleHistory([title], { bumpCount: true });
+    }
+    editingFile = null;
+    await refreshFolderFiles();
+    showToast('Detail berkas diperbarui dan urutan disesuaikan.', 'ok');
+    return;
+  }
+
   const newName = `${day}.${seq} - ${fmtTimeForFile(start)}-${fmtTimeForFile(end)} - ${sanitize(title)}.${record.ext}`;
 
   if(newName === record.name){
@@ -4444,7 +5718,11 @@ async function deleteFile(record){
   const ok = await esaConfirm(`Hapus file "${record.name}" dari folder? Tindakan ini tidak bisa dibatalkan.`, 'Hapus File', { confirmText: 'Hapus', danger: true, icon: '🗑️' });
   if(!ok) return;
   try{
+    const removedDay = record.day;
     await storage.remove(record);
+    if(autoSortSeq && removedDay !== null){
+      await resequenceDayInFolder(removedDay);
+    }
     await refreshFolderFiles();
   } catch(err){
     console.error(err);
@@ -4627,9 +5905,13 @@ ${xrefOffset}
 
 
 async function downloadEntry(entry, opts = {}){
-  const timeCheck = validateEntryTime(entry);
-  if(!timeCheck.valid){
-    showToast(timeCheck.message || 'Periksa jam kegiatan terlebih dulu.', 'warn');
+  const saveState = evaluateEntrySaveState(entry);
+  if(!saveState.timeCheck.valid){
+    showToast(saveState.timeCheck.message || 'Periksa jam kegiatan terlebih dulu.', 'warn');
+    return false;
+  }
+  if(saveState.hasOverlap){
+    showToast(formatOverlapMessage(saveState.overlaps), 'warn', 3200);
     return false;
   }
   if(!entry.title.trim() && !opts.allowEmptyTitle){
@@ -4649,25 +5931,69 @@ async function downloadEntry(entry, opts = {}){
       return false;
     }
   }
-  if(storage){
-    const conflict = findFolderConflict(entry);
-    if(conflict){
-      const ok = await esaConfirm(`Nomor ${entry.day}.${entry.seq} sudah ada di folder ("${conflict.title}"). Timpa file itu dengan bukti ini?`, 'Konfirmasi Timpa File', { confirmText: 'Timpa File', icon: '⚠️' });
-      if(!ok) return false;
+
+  let saved = false;
+  let finalFilename = '';
+  let reseqCount = 0;
+
+  if(storage && autoSortSeq){
+    if(entry.savedToFolder && entry.lastSavedName){
+      const oldRec = folderFilesCache.find(f => f.name === entry.lastSavedName);
+      if(oldRec){
+        try{ await storage.remove(oldRec); } catch(e){ /* abaikan jika file lama sudah dipindah */ }
+      }
     }
+    const tempSeq = Math.max(9000, getMaxSeqForDay(entry.day) + 100);
+    const tempFilename = `${entry.day}.${tempSeq} - ${fmtTimeForFile(entry.startTime)}-${fmtTimeForFile(entry.endTime)} - ${sanitize(entry.title)}.${entryExt(entry)}`;
+    saved = await saveBlobToFolder(entry.blob, tempFilename);
+    if(saved){
+      try{
+        const res = await resequenceDayInFolder(entry.day, { trackName: tempFilename });
+        reseqCount = res.renamedCount || 0;
+        if(res.trackedFinalSeq) entry.seq = res.trackedFinalSeq;
+        finalFilename = res.trackedFinalName || tempFilename;
+      } catch(err){
+        console.warn('Urut ulang otomatis gagal, berkas tetap tersimpan:', err);
+        finalFilename = tempFilename;
+      }
+      entry.lastSavedName = finalFilename;
+    } else {
+      finalFilename = buildFilename(entry);
+    }
+  } else {
+    if(!storage && autoSortSeq) recomputeUnsavedSeqs();
+    if(storage){
+      const conflict = findFolderConflict(entry);
+      if(conflict){
+        const ok = await esaConfirm(`Nomor ${entry.day}.${entry.seq} sudah ada di folder ("${conflict.title}"). Timpa file itu dengan bukti ini?`, 'Konfirmasi Timpa File', { confirmText: 'Timpa File', icon: '⚠️' });
+        if(!ok) return false;
+      }
+    }
+    finalFilename = buildFilename(entry);
+    saved = await saveBlobToFolder(entry.blob, finalFilename);
+    if(saved) entry.lastSavedName = finalFilename;
   }
-  const filename = buildFilename(entry);
-  const saved = await saveBlobToFolder(entry.blob, filename);
+
   if(entry.title && entry.title.trim() && typeof recordTitleHistory === 'function'){
     recordTitleHistory([entry.title.trim()], { bumpCount: true });
   }
   entry.savedToFolder = saved;
+  if(saved) entry.expanded = false;
+  if(entry.fromDraftId && typeof removeDraftById === 'function'){
+    const draftId = entry.fromDraftId;
+    entry.fromDraftId = null;
+    await removeDraftById(draftId, { silent: true });
+  }
+  if(autoSortSeq) recomputeUnsavedSeqs();
   renderItems();
   if(saved){
     await refreshFolderFiles();
-    if(!opts.silentToast) showToast(`Tersimpan ke folder: ${filename}`, 'ok');
+    if(!opts.silentToast){
+      const shiftNote = reseqCount > 1 ? ` (${reseqCount} berkas disusun ulang)` : '';
+      showToast(`Tersimpan ke folder: ${finalFilename}${shiftNote}`, 'ok');
+    }
   } else if(!opts.silentToast){
-    showToast(`Berhasil diunduh: ${filename}`, 'ok');
+    showToast(`Berhasil diunduh: ${finalFilename}`, 'ok');
   }
   return true;
 }
@@ -4675,7 +6001,12 @@ async function downloadEntry(entry, opts = {}){
 async function saveAllEntries(){
   const pending = entries.filter(e => !e.savedToFolder && !e.processing);
   if(!pending.length) return;
-  const emptyTitleList = pending.filter(e => !e.title.trim());
+  const ready = pending.filter(e => evaluateEntrySaveState(e).canSave);
+  if(!ready.length){
+    showToast('Tidak ada bukti yang siap disimpan (periksa jam tidak valid atau bentrok).', 'warn', 3200);
+    return;
+  }
+  const emptyTitleList = ready.filter(e => !e.title.trim());
   let allowEmpty = false;
   if(emptyTitleList.length){
     const okEmpty = await esaConfirm(
@@ -4697,7 +6028,7 @@ async function saveAllEntries(){
   let savedCount = 0;
   let skippedInvalid = 0;
   for(const entry of pending){
-    if(!validateEntryTime(entry).valid){
+    if(!evaluateEntrySaveState(entry).canSave){
       skippedInvalid++;
       continue;
     }
@@ -4705,10 +6036,10 @@ async function saveAllEntries(){
     if(ok) savedCount++;
   }
   if(savedCount > 0){
-    const tail = skippedInvalid ? ` (${skippedInvalid} dilewati karena jam tidak valid)` : '';
+    const tail = skippedInvalid ? ` (${skippedInvalid} dilewati karena jam tidak valid atau bentrok)` : '';
     showToast(`${savedCount} bukti berhasil ${storage ? 'disimpan ke folder' : 'diunduh'}${tail}.`, 'ok', 3200);
   } else if(skippedInvalid > 0){
-    showToast(`${skippedInvalid} bukti belum disimpan karena jam selesai tidak valid.`, 'warn', 3200);
+    showToast(`${skippedInvalid} bukti belum disimpan karena jam tidak valid atau bentrok.`, 'warn', 3200);
   }
 }
 
@@ -5031,12 +6362,13 @@ function updateEntryProgressUI(entry, text){
   if(tag) tag.textContent = text;
 }
 
-async function addPdfFile(file){
-  const day = selectedDay();
+async function addPdfFile(file, opts = {}){
+  const prefill = opts.prefill || null;
+  const day = prefill && prefill.day ? prefill.day : selectedDay();
   if(day === null){ alert('Pilih tanggal kegiatan terlebih dulu.'); return; }
 
   // Mode Multi halaman: ekstrak seluruh halaman PDF ke baki agar bisa digabung / disensor
-  if(captureMode === 'multi'){
+  if(captureMode === 'multi' && !opts.forceSingle){
     const prevLabel = btnBuildPdf.textContent;
     btnBuildPdf.disabled = true;
     try{
@@ -5057,9 +6389,18 @@ async function addPdfFile(file){
     return;
   }
 
+  const initStartH = prefill ? (prefill.startH || '') : '';
+  const initStartM = prefill ? (prefill.startM || '') : '';
+  const initEndH = prefill ? (prefill.endH || '') : '';
+  const initEndM = prefill ? (prefill.endM || '') : '';
+  const initStart = prefill ? (prefill.startTime || '') : '';
+  const initEnd = prefill ? (prefill.endTime || '') : '';
+  const initTitle = (prefill && prefill.title && prefill.title.trim()) ? prefill.title : pdfBaseTitle(file);
+  const initDraftId = prefill ? (prefill.fromDraftId || null) : null;
+
   // Mode Tunggal & PDF sudah <= 500 KB: pertahankan asli (teks dan TTE tetap utuh)
   if(file.size <= MAX_BYTES){
-    const seq = getMaxSeqForDay(day) + 1;
+    const seq = autoSortSeq ? predictChronoSeqForDay(day, initStart, initEnd) : (getMaxSeqForDay(day) + 1);
     const entry = {
       id: ++idCounter,
       kind: 'pdf',
@@ -5070,9 +6411,10 @@ async function addPdfFile(file){
       pages: [],
       day,
       seq,
-      title: pdfBaseTitle(file),
-      startH: '', startM: '', endH: '', endM: '',
-      startTime: '', endTime: '',
+      title: initTitle,
+      startH: initStartH, startM: initStartM, endH: initEndH, endM: initEndM,
+      startTime: initStart, endTime: initEnd,
+      fromDraftId: initDraftId,
       sizeBytes: file.size,
       processing: false,
       savedToFolder: false,
@@ -5080,7 +6422,9 @@ async function addPdfFile(file){
       censored: 0
     };
     entries.push(entry);
+    if(autoSortSeq) recomputeUnsavedSeqs();
     renderItems();
+    if(initDraftId && typeof renderDrafts === 'function') renderDrafts();
     updateSeqPreview();
     showToast(`PDF ${entry.day}.${entry.seq} ditambahkan ke daftar.`, 'ok');
     focusNewEntryCard(entry.id);
@@ -5088,7 +6432,7 @@ async function addPdfFile(file){
   }
 
   // Mode Tunggal & PDF > 500 KB: render halaman + kompres otomatis <= 500 KB
-  const seq = getMaxSeqForDay(day) + 1;
+  const seq = autoSortSeq ? predictChronoSeqForDay(day, initStart, initEnd) : (getMaxSeqForDay(day) + 1);
   const entry = {
     id: ++idCounter,
     kind: 'pdf',
@@ -5098,9 +6442,10 @@ async function addPdfFile(file){
     pages: [],
     day,
     seq,
-    title: pdfBaseTitle(file),
-    startH: '', startM: '', endH: '', endM: '',
-    startTime: '', endTime: '',
+    title: initTitle,
+    startH: initStartH, startM: initStartM, endH: initEndH, endM: initEndM,
+    startTime: initStart, endTime: initEnd,
+    fromDraftId: initDraftId,
     sizeBytes: file.size,
     processing: true,
     statusText: 'Memuat PDF…',
@@ -5109,7 +6454,9 @@ async function addPdfFile(file){
     censored: 0
   };
   entries.push(entry);
+  if(autoSortSeq) recomputeUnsavedSeqs();
   renderItems();
+  if(initDraftId && typeof renderDrafts === 'function') renderDrafts();
   updateSeqPreview();
   showToast(`PDF ${entry.day}.${entry.seq} ditambahkan, sedang mengompres <= 500 KB...`, 'info', 3000);
   focusNewEntryCard(entry.id);
@@ -5146,7 +6493,9 @@ async function addPdfFile(file){
     console.error('Kompresi PDF gagal', err);
     releaseEntry(entry);
     entries = entries.filter(x => x.id !== entry.id);
+    if(autoSortSeq) recomputeUnsavedSeqs();
     renderItems();
+    if(typeof renderDrafts === 'function') renderDrafts();
     updateSeqPreview();
     alert('Gagal mengompres PDF: ' + ((err && err.message) || err));
   }
@@ -5166,19 +6515,23 @@ async function buildPdfFromTray(){
       pg.finalUrl = URL.createObjectURL(blobs[i]);
     });
     const meta = trayMeta || {};
+    const initSeq = meta.seq || (autoSortSeq ? predictChronoSeqForDay(day, meta.startTime || '', meta.endTime || '') : (getMaxSeqForDay(day) + 1));
     const entry = {
       id: ++idCounter, kind: 'pdf', blob: pdf, url: trayPages[0].finalUrl, pages: trayPages,
-      day, seq: meta.seq || (getMaxSeqForDay(day) + 1),
+      day, seq: initSeq,
       title: meta.title || '', startH: meta.startH || '', startM: meta.startM || '', endH: meta.endH || '', endM: meta.endM || '',
       startTime: meta.startTime || '', endTime: meta.endTime || '',
+      fromDraftId: meta.fromDraftId || null,
       sizeBytes: pdf.size, processing: false, savedToFolder: false, sourceBlob: null,
       censored: trayPages.reduce((sum, pg) => sum + (pg.censored || 0), 0)
     };
     entries.push(entry);
     trayPages = [];   // kepemilikan gambar pindah ke kartu PDF
     trayMeta = null;
+    if(autoSortSeq) recomputeUnsavedSeqs();
     renderTray();
     renderItems();
+    if(entry.fromDraftId && typeof renderDrafts === 'function') renderDrafts();
     updateSeqPreview();
     if(pdf.size > MAX_BYTES){
       alert(`PDF berukuran ${fmtSize(pdf.size)}, masih di atas batas 500 KB walau halamannya sudah dikecilkan. Kurangi jumlah halaman atau ambil screenshot pada area yang lebih kecil.`);
@@ -5243,18 +6596,34 @@ async function editPdfPages(entry){
   trayEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
-async function addEntry(rawBlob){
-  if(isPdfFile(rawBlob)) return addPdfFile(rawBlob);
-  if(captureMode === 'multi') return addTrayPage(rawBlob);
-  const day = selectedDay();
+async function addEntry(rawBlob, opts = {}){
+  if(isPdfFile(rawBlob)) return addPdfFile(rawBlob, opts);
+  if(captureMode === 'multi' && !opts.forceSingle) return addTrayPage(rawBlob);
+  const prefill = opts.prefill || null;
+  const day = prefill && prefill.day ? prefill.day : selectedDay();
   if(day === null){ alert('Pilih tanggal kegiatan terlebih dulu.'); return; }
-  const seq = getMaxSeqForDay(day) + 1;
+  const initStart = prefill ? (prefill.startTime || '') : '';
+  const initEnd = prefill ? (prefill.endTime || '') : '';
+  const seq = autoSortSeq ? predictChronoSeqForDay(day, initStart, initEnd) : (getMaxSeqForDay(day) + 1);
   const id = ++idCounter;
 
   const placeholderUrl = URL.createObjectURL(rawBlob);
-  const entry = { id, blob: rawBlob, url: placeholderUrl, day, seq, title: '', startH: '', startM: '', endH: '', endM: '', startTime: '', endTime: '', sizeBytes: rawBlob.size, processing: true, savedToFolder: false, sourceBlob: rawBlob, censored: 0 };
+  const entry = {
+    id, blob: rawBlob, url: placeholderUrl, day, seq,
+    title: prefill ? (prefill.title || '') : '',
+    startH: prefill ? (prefill.startH || '') : '',
+    startM: prefill ? (prefill.startM || '') : '',
+    endH: prefill ? (prefill.endH || '') : '',
+    endM: prefill ? (prefill.endM || '') : '',
+    startTime: initStart,
+    endTime: initEnd,
+    fromDraftId: prefill ? (prefill.fromDraftId || null) : null,
+    sizeBytes: rawBlob.size, processing: true, savedToFolder: false, sourceBlob: rawBlob, censored: 0
+  };
   entries.push(entry);
+  if(autoSortSeq) recomputeUnsavedSeqs();
   renderItems();
+  if(entry.fromDraftId && typeof renderDrafts === 'function') renderDrafts();
   updateSeqPreview();
   showToast(`Bukti ${entry.day}.${entry.seq} ditambahkan ke daftar.`, 'ok');
   focusNewEntryCard(entry.id);
@@ -5283,7 +6652,16 @@ document.addEventListener('paste', (e) => {
   for(const item of items){
     if(item.type && (item.type.startsWith('image/') || item.type === 'application/pdf')){
       const blob = item.getAsFile();
-      if(blob) addEntry(blob);
+      if(blob){
+        if(pendingPasteDraftId && typeof attachFileToDraft === 'function'){
+          const targetDraftId = pendingPasteDraftId;
+          pendingPasteDraftId = null;
+          if(pendingPasteTimer){ clearTimeout(pendingPasteTimer); pendingPasteTimer = null; }
+          attachFileToDraft(targetDraftId, blob);
+          break;
+        }
+        addEntry(blob);
+      }
     }
   }
 });
@@ -5307,10 +6685,64 @@ fileInput.addEventListener('change', (e) => {
 ['dragleave','drop'].forEach(evt => {
   dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('drag'); });
 });
-dropzone.addEventListener('drop', e => {
-  const files = Array.from(e.dataTransfer.files || []).filter(f => (f.type && f.type.startsWith('image/')) || isPdfFile(f));
+
+// --- Tampilan 2: Drag-and-Drop Layar Penuh (Global Drop Overlay) ---
+let globalDragDepth = 0;
+function hasDroppedFiles(e){
+  const types = e.dataTransfer && e.dataTransfer.types;
+  if(!types) return false;
+  return Array.from(types).includes('Files');
+}
+function canAcceptGlobalDrop(){
+  if(document.body.classList.contains('view-guide') ||
+     document.body.classList.contains('view-bridge') ||
+     document.body.classList.contains('view-analytics')) return false;
+  if(document.getElementById('editor')?.classList.contains('open')) return false;
+  if(document.getElementById('lightbox')?.classList.contains('open')) return false;
+  return true;
+}
+function hideGlobalDropOverlay(){
+  globalDragDepth = 0;
+  if(globalDropOverlay){
+    globalDropOverlay.classList.remove('open');
+    globalDropOverlay.setAttribute('aria-hidden', 'true');
+  }
+  dropzone.classList.remove('drag');
+}
+window.addEventListener('dragenter', e => {
+  if(!hasDroppedFiles(e) || !canAcceptGlobalDrop()) return;
+  e.preventDefault();
+  globalDragDepth++;
+  if(globalDropOverlay){
+    globalDropOverlay.classList.add('open');
+    globalDropOverlay.setAttribute('aria-hidden', 'false');
+  }
+});
+window.addEventListener('dragover', e => {
+  if(!hasDroppedFiles(e) || !canAcceptGlobalDrop()) return;
+  e.preventDefault();
+  if(e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+});
+window.addEventListener('dragleave', e => {
+  if(globalDragDepth > 0){
+    globalDragDepth--;
+    if(globalDragDepth === 0 || !e.relatedTarget || e.clientX <= 0 || e.clientY <= 0) hideGlobalDropOverlay();
+  }
+});
+window.addEventListener('drop', e => {
+  if(!hasDroppedFiles(e)) return;
+  e.preventDefault();
+  const accept = canAcceptGlobalDrop();
+  hideGlobalDropOverlay();
+  if(!accept) return;
+  const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []).filter(f => (f.type && f.type.startsWith('image/')) || isPdfFile(f));
+  if(!files.length){
+    showToast('Hanya file gambar atau PDF yang dapat ditambahkan.', 'warn');
+    return;
+  }
   files.forEach(f => addEntry(f));
 });
+window.addEventListener('blur', hideGlobalDropOverlay);
 
 btnScreenCapture.addEventListener('click', async () => {
   try{
@@ -5535,12 +6967,15 @@ document.addEventListener('keydown', e => {
   else if(e.key === 'ArrowRight') stepPreview(1);
 });
 
-// --- Sensor area sensitif (blur / pixel / blok hitam) ---
+// --- Editor Gambar: Sensor (blur / pixel / blok hitam), Potong (Crop), & Putar 90° ---
 const editor = document.getElementById('editor');
 const editorCanvas = document.getElementById('editorCanvas');
 const editorStage = document.getElementById('editorStage');
 const editorInfo = document.getElementById('editorInfo');
 const editorName = document.getElementById('editorName');
+const btnEditorRotate = document.getElementById('editorRotate');
+const btnEditorApplyCrop = document.getElementById('editorApplyCrop');
+const btnEditorClearCrop = document.getElementById('editorClearCrop');
 const btnEditorUndo = document.getElementById('editorUndo');
 const btnEditorClear = document.getElementById('editorClear');
 const btnEditorReset = document.getElementById('editorReset');
@@ -5551,6 +6986,36 @@ let ed = null; // keadaan editor yang sedang terbuka
 
 function canvasToBlob(canvas, type, quality){
   return new Promise(resolve => canvas.toBlob(resolve, type, quality));
+}
+
+function cloneEditorCanvas(src){
+  const c = document.createElement('canvas');
+  c.width = src.width;
+  c.height = src.height;
+  c.getContext('2d').drawImage(src, 0, 0);
+  return c;
+}
+
+function bakeEditorRegionsToCanvas(){
+  if(!ed) return null;
+  const out = document.createElement('canvas');
+  out.width = ed.base.width;
+  out.height = ed.base.height;
+  const ctx = out.getContext('2d');
+  ctx.drawImage(ed.base, 0, 0);
+  ed.regions.forEach(r => applyRegion(ctx, r, r.mode));
+  return out;
+}
+
+function pushEditorSnapshot(){
+  if(!ed) return;
+  ed.history.push({
+    base: cloneEditorCanvas(ed.base),
+    regions: ed.regions.map(r => ({ ...r })),
+    transformed: ed.transformed,
+    totalCensored: ed.totalCensored
+  });
+  if(ed.history.length > 12) ed.history.shift();
 }
 
 // Menerapkan satu area sensor langsung ke piksel kanvas (hasil benar-benar menggantikan isi aslinya)
@@ -5597,26 +7062,97 @@ function renderEditor(){
   ctx.setLineDash([lw * 3, lw * 2]);
   ctx.strokeStyle = 'rgba(167,139,250,0.95)';
   ed.regions.forEach(r => ctx.strokeRect(r.x + lw / 2, r.y + lw / 2, Math.max(0, r.w - lw), Math.max(0, r.h - lw)));
-  if(ed.draft){
+
+  const cropPreview = (ed.draft && ed.mode === 'crop') ? ed.draft : ed.cropRect;
+  if(cropPreview && cropPreview.w >= 4 && cropPreview.h >= 4){
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(5, 3, 12, 0.58)';
+    ctx.beginPath();
+    ctx.rect(0, 0, editorCanvas.width, editorCanvas.height);
+    ctx.rect(cropPreview.x, cropPreview.y, cropPreview.w, cropPreview.h);
+    ctx.fill('evenodd');
+    ctx.setLineDash([lw * 3, lw * 2]);
+    ctx.strokeStyle = 'rgba(232,121,185,1)';
+    ctx.strokeRect(cropPreview.x + lw / 2, cropPreview.y + lw / 2, Math.max(0, cropPreview.w - lw), Math.max(0, cropPreview.h - lw));
+  } else if(ed.draft){
     ctx.fillStyle = 'rgba(232,121,185,0.18)';
     ctx.strokeStyle = 'rgba(232,121,185,1)';
     ctx.fillRect(ed.draft.x, ed.draft.y, ed.draft.w, ed.draft.h);
     ctx.strokeRect(ed.draft.x, ed.draft.y, ed.draft.w, ed.draft.h);
   }
   ctx.restore();
-  const n = ed.regions.length;
-  editorInfo.textContent = `${n} area` + (ed.usedSource ? ' · dari gambar asli' : '');
-  btnEditorUndo.disabled = n === 0;
-  btnEditorClear.disabled = n === 0;
+
+  const totalAreas = ed.totalCensored + ed.regions.length;
+  const parts = [`${totalAreas} area`, `${ed.base.width}×${ed.base.height} px`];
+  if(ed.cropRect) parts.push(`potong ${Math.round(ed.cropRect.w)}×${Math.round(ed.cropRect.h)} px`);
+  if(ed.usedSource) parts.push('dari gambar asli');
+  editorInfo.textContent = parts.join(' · ');
+
+  if(btnEditorApplyCrop) btnEditorApplyCrop.style.display = ed.cropRect ? 'inline-flex' : 'none';
+  if(btnEditorClearCrop) btnEditorClearCrop.style.display = ed.cropRect ? 'inline-flex' : 'none';
+  btnEditorUndo.disabled = ed.regions.length === 0 && !ed.cropRect && ed.history.length === 0;
+  btnEditorClear.disabled = ed.regions.length === 0 && !ed.cropRect;
 }
 
 function setEditorMode(mode){
+  if(!mode) return;
   if(ed) ed.mode = mode;
-  editor.querySelectorAll('.etool').forEach(b => {
+  editor.querySelectorAll('.etool[data-mode]').forEach(b => {
     const on = b.dataset.mode === mode;
     b.classList.toggle('active', on);
     b.setAttribute('aria-checked', on ? 'true' : 'false');
   });
+}
+
+function applyEditorCrop(){
+  if(!ed || !ed.cropRect) return false;
+  const cw = ed.base.width, ch = ed.base.height;
+  const x = Math.max(0, Math.min(cw - 1, Math.round(ed.cropRect.x)));
+  const y = Math.max(0, Math.min(ch - 1, Math.round(ed.cropRect.y)));
+  const w = Math.max(1, Math.min(cw - x, Math.round(ed.cropRect.w)));
+  const h = Math.max(1, Math.min(ch - y, Math.round(ed.cropRect.h)));
+  if(w < 16 || h < 16){
+    showToast('Area potong terlalu kecil (minimal 16×16 piksel).', 'warn');
+    return false;
+  }
+  pushEditorSnapshot();
+  const baked = bakeEditorRegionsToCanvas();
+  ed.totalCensored += ed.regions.length;
+  const nextBase = document.createElement('canvas');
+  nextBase.width = w;
+  nextBase.height = h;
+  nextBase.getContext('2d').drawImage(baked, x, y, w, h, 0, 0, w, h);
+  ed.base = nextBase;
+  editorCanvas.width = w;
+  editorCanvas.height = h;
+  ed.regions = [];
+  ed.cropRect = null;
+  ed.transformed = true;
+  setEditorMode('blur');
+  renderEditor();
+  return true;
+}
+
+function rotateEditorBase(){
+  if(!ed || ed.saving) return;
+  pushEditorSnapshot();
+  const baked = bakeEditorRegionsToCanvas();
+  ed.totalCensored += ed.regions.length;
+  const nw = baked.height, nh = baked.width;
+  const rot = document.createElement('canvas');
+  rot.width = nw;
+  rot.height = nh;
+  const rctx = rot.getContext('2d');
+  rctx.translate(nw, 0);
+  rctx.rotate(Math.PI / 2);
+  rctx.drawImage(baked, 0, 0);
+  ed.base = rot;
+  editorCanvas.width = nw;
+  editorCanvas.height = nh;
+  ed.regions = [];
+  ed.cropRect = null;
+  ed.transformed = true;
+  renderEditor();
 }
 
 async function loadEditorBase(blob){
@@ -5636,7 +7172,12 @@ async function openEditor(opts){
   let base;
   try{ base = await loadEditorBase(opts.blob); }
   catch(err){ alert('Gambar tidak bisa dibuka di editor sensor: ' + ((err && err.message) || err)); return; }
-  ed = { opts, base, regions: [], draft: null, drag: null, mode: 'blur', usedSource: false, saving: false, lastFocus: document.activeElement };
+  ed = {
+    opts, base, regions: [], cropRect: null, history: [],
+    draft: null, drag: null, mode: 'blur',
+    usedSource: false, transformed: false, totalCensored: 0,
+    saving: false, lastFocus: document.activeElement
+  };
   editorName.textContent = opts.title || '';
   btnEditorReset.style.display = opts.source ? '' : 'none';
   editorStage.classList.remove('actual');
@@ -5651,8 +7192,8 @@ async function openEditor(opts){
 
 async function closeEditor(force){
   if(!ed) return;
-  if(!force && !ed.saving && (ed.regions.length || ed.usedSource)){
-    const ok = await esaConfirm('Buang sensor yang belum diterapkan?', 'Tutup Sensor', { confirmText: 'Buang Sensor', danger: true, icon: '⚠️' });
+  if(!force && !ed.saving && (ed.regions.length || ed.cropRect || ed.transformed || ed.usedSource)){
+    const ok = await esaConfirm('Buang perubahan gambar yang belum diterapkan?', 'Tutup Editor Gambar', { confirmText: 'Buang Perubahan', danger: true, icon: '⚠️' });
     if(!ok) return;
   }
   const back = ed.lastFocus;
@@ -5693,17 +7234,45 @@ function endDrag(e, cancelled){
   ed.drag = null;
   ed.draft = null;
   if(!cancelled && rect.w >= minSize && rect.h >= minSize){
-    ed.regions.push({ x: Math.round(rect.x), y: Math.round(rect.y), w: Math.round(rect.w), h: Math.round(rect.h), mode: ed.mode });
+    const cleanRect = { x: Math.round(rect.x), y: Math.round(rect.y), w: Math.round(rect.w), h: Math.round(rect.h) };
+    if(ed.mode === 'crop'){
+      ed.cropRect = cleanRect;
+    } else {
+      ed.regions.push({ ...cleanRect, mode: ed.mode });
+    }
   }
   renderEditor();
 }
 editorCanvas.addEventListener('pointerup', e => endDrag(e, false));
 editorCanvas.addEventListener('pointercancel', e => endDrag(e, true));
 
-editor.querySelectorAll('.etool').forEach(b => b.addEventListener('click', () => setEditorMode(b.dataset.mode)));
-function undoRegion(){ if(ed && ed.regions.length){ ed.regions.pop(); renderEditor(); } }
+editor.querySelectorAll('.etool[data-mode]').forEach(b => b.addEventListener('click', () => setEditorMode(b.dataset.mode)));
+if(btnEditorRotate) btnEditorRotate.addEventListener('click', rotateEditorBase);
+if(btnEditorApplyCrop) btnEditorApplyCrop.addEventListener('click', applyEditorCrop);
+if(btnEditorClearCrop) btnEditorClearCrop.addEventListener('click', () => { if(ed){ ed.cropRect = null; renderEditor(); } });
+
+function undoRegion(){
+  if(!ed) return;
+  if(ed.cropRect){
+    ed.cropRect = null;
+    renderEditor();
+  } else if(ed.regions.length){
+    ed.regions.pop();
+    renderEditor();
+  } else if(ed.history.length){
+    const snap = ed.history.pop();
+    ed.base = snap.base;
+    editorCanvas.width = snap.base.width;
+    editorCanvas.height = snap.base.height;
+    ed.regions = snap.regions;
+    ed.transformed = snap.transformed;
+    ed.totalCensored = snap.totalCensored;
+    ed.cropRect = null;
+    renderEditor();
+  }
+}
 btnEditorUndo.addEventListener('click', undoRegion);
-btnEditorClear.addEventListener('click', () => { if(ed){ ed.regions = []; renderEditor(); } });
+btnEditorClear.addEventListener('click', () => { if(ed){ ed.regions = []; ed.cropRect = null; renderEditor(); } });
 btnEditorCancel.addEventListener('click', () => closeEditor(false));
 btnEditorZoom.addEventListener('click', () => {
   const actual = editorStage.classList.toggle('actual');
@@ -5711,33 +7280,35 @@ btnEditorZoom.addEventListener('click', () => {
 });
 btnEditorReset.addEventListener('click', async () => {
   if(!ed || !ed.opts.source) return;
-  const ok = await esaConfirm('Buang semua sensor sebelumnya dan kembali ke gambar asli? Area yang sudah disensor akan terlihat lagi di editor.', 'Kembalikan Asli', { confirmText: 'Kembalikan', danger: true, icon: '🔄' });
+  const ok = await esaConfirm('Buang semua perubahan dan sensor sebelumnya lalu kembali ke gambar asli?', 'Kembalikan Asli', { confirmText: 'Kembalikan', danger: true, icon: '🔄' });
   if(!ok) return;
   try{
     ed.base = await loadEditorBase(ed.opts.source);
     ed.regions = [];
+    ed.cropRect = null;
+    ed.history = [];
+    ed.transformed = false;
+    ed.totalCensored = 0;
     ed.usedSource = true;
     renderEditor();
   } catch(err){ alert('Gagal memuat gambar asli: ' + ((err && err.message) || err)); }
 });
 btnEditorSave.addEventListener('click', async () => {
   if(!ed || ed.saving) return;
-  if(!ed.regions.length && !ed.usedSource){ closeEditor(true); return; } // tidak ada perubahan
+  if(ed.cropRect && !applyEditorCrop()) return;
+  if(!ed.regions.length && !ed.transformed && !ed.usedSource){ closeEditor(true); return; } // tidak ada perubahan
   ed.saving = true;
   btnEditorSave.disabled = true;
   btnEditorSave.textContent = '⏳ Menerapkan…';
   const current = ed;
   try{
-    const out = document.createElement('canvas'); // hasil bersih: tanpa garis bantu
-    out.width = current.base.width; out.height = current.base.height;
-    const c = out.getContext('2d');
-    c.drawImage(current.base, 0, 0);
-    current.regions.forEach(r => applyRegion(c, r, r.mode));
-    await current.opts.onSave(out, current.regions.length, current.usedSource);
+    const out = bakeEditorRegionsToCanvas();
+    const totalCount = current.totalCensored + current.regions.length;
+    await current.opts.onSave(out, totalCount, current.usedSource);
     closeEditor(true);
   } catch(err){
     console.error(err);
-    alert('Gagal menerapkan sensor: ' + ((err && err.message) || err));
+    alert('Gagal menerapkan perubahan gambar: ' + ((err && err.message) || err));
   } finally {
     current.saving = false;
     btnEditorSave.disabled = false;
@@ -5765,6 +7336,7 @@ function censorEntry(entry){
       entry.sizeBytes = out.size;
       entry.censored = (fromSource ? 0 : (entry.censored || 0)) + count;
       entry.savedToFolder = false; // versi tersensor perlu disimpan ulang
+      entry.expanded = false;
       renderItems();
     }
   });
@@ -5829,7 +7401,8 @@ document.querySelectorAll('[data-copy-url]').forEach(btn => {
 });
 
 window.addEventListener('scroll', () => {
-  const panelIds = ['panelTanggal', 'panelLokasi', 'panelAmbil', 'panelDaftar', 'panelArsip'];
+  syncStickyBarVisibility();
+  const panelIds = ['panelOverview', 'panelLokasi', 'panelAmbil', 'panelDaftar', 'panelArsip'];
   let current = '';
   const scrollPos = window.scrollY + 180;
   for(const id of panelIds){
@@ -5844,6 +7417,627 @@ window.addEventListener('scroll', () => {
     });
   }
 }, { passive: true });
+window.addEventListener('resize', syncStickyBarVisibility, { passive: true });
+
+// ===== Catatan Kegiatan Menunggu Eviden (Drafts) & Sinkron _draft-esa.json =====
+function makeDraftId(){
+  return 'dr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+function normalizeDraftItem(raw){
+  if(!raw || typeof raw !== 'object' || !raw.id) return null;
+  const now = Date.now();
+  const sh = raw.startH !== undefined ? String(raw.startH) : '';
+  const sm = raw.startM !== undefined ? String(raw.startM) : '';
+  const eh = raw.endH !== undefined ? String(raw.endH) : '';
+  const em = raw.endM !== undefined ? String(raw.endM) : '';
+  return {
+    id: String(raw.id),
+    year: Number(raw.year) || activeYear,
+    month: Number(raw.month) || activeMonth,
+    day: Math.max(1, Math.min(31, Number(raw.day) || 1)),
+    startH: sh,
+    startM: sm,
+    endH: eh,
+    endM: em,
+    startTime: combineTime(sh, sm),
+    endTime: combineTime(eh, em),
+    title: String(raw.title || ''),
+    createdAt: Number(raw.createdAt) || now,
+    updatedAt: Number(raw.updatedAt) || now,
+    compact: !!raw.compact
+  };
+}
+
+function draftDateInputValue(d){
+  return `${d.year}-${pad2(d.month)}-${pad2(d.day)}`;
+}
+
+async function saveDraftsLocal(){
+  try{ await idbSet(DRAFTS_KEY, drafts); } catch(e){ /* abaikan */ }
+  try{ await idbSet(DRAFTS_DELETED_KEY, draftDeletedMap); } catch(e){ /* abaikan */ }
+}
+
+async function writeDraftsToFolder(){
+  if(!storage || typeof storage.writeRoot !== 'function') return false;
+  try{
+    const payload = {
+      version: 1,
+      updatedAt: Date.now(),
+      drafts: drafts.map(d => ({
+        id: d.id, year: d.year, month: d.month, day: d.day,
+        startH: d.startH, startM: d.startM, endH: d.endH, endM: d.endM,
+        startTime: d.startTime, endTime: d.endTime, title: d.title,
+        createdAt: d.createdAt, updatedAt: d.updatedAt, compact: !!d.compact
+      })),
+      deleted: draftDeletedMap
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    await storage.writeRoot(DRAFT_SYNC_FILENAME, blob);
+    const chip = document.getElementById('draftsSyncChip');
+    if(chip){
+      chip.className = 'drafts-sync-chip synced';
+      chip.textContent = `✓ Tersinkron ke ${DRAFT_SYNC_FILENAME}`;
+    }
+    return true;
+  } catch(err){
+    console.warn('Gagal menulis _draft-esa.json:', err);
+    return false;
+  }
+}
+
+function persistDrafts(opts = {}){
+  saveDraftsLocal();
+  if(storage && typeof storage.writeRoot === 'function'){
+    if(draftSyncTimer){ clearTimeout(draftSyncTimer); draftSyncTimer = null; }
+    if(opts.immediate){
+      return writeDraftsToFolder();
+    }
+    draftSyncTimer = setTimeout(() => {
+      draftSyncTimer = null;
+      writeDraftsToFolder();
+    }, 320);
+  }
+  return Promise.resolve(false);
+}
+
+async function initDrafts(){
+  try{
+    const saved = await idbGet(DRAFTS_KEY);
+    if(Array.isArray(saved)) drafts = saved.map(normalizeDraftItem).filter(Boolean);
+  } catch(e){ /* abaikan */ }
+  try{
+    const delMap = await idbGet(DRAFTS_DELETED_KEY);
+    if(delMap && typeof delMap === 'object'){
+      const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
+      const clean = {};
+      Object.entries(delMap).forEach(([k, ts]) => {
+        if(Number(ts) > cutoff) clean[k] = Number(ts);
+      });
+      draftDeletedMap = clean;
+    }
+  } catch(e){ /* abaikan */ }
+  renderDrafts();
+  if(typeof renderMonthProgress === 'function') renderMonthProgress();
+  if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
+}
+
+async function syncDraftsWithFolder(){
+  if(!storage || typeof storage.readRoot !== 'function' || draftSyncInFlight) return;
+  draftSyncInFlight = true;
+  try{
+    const file = await storage.readRoot(DRAFT_SYNC_FILENAME);
+    let remote = null;
+    if(file){
+      try{
+        remote = JSON.parse(await file.text());
+      } catch(err){
+        console.warn('Isi _draft-esa.json tidak valid:', err);
+      }
+    }
+    const mergedDeleted = { ...draftDeletedMap };
+    if(remote && remote.deleted && typeof remote.deleted === 'object'){
+      Object.entries(remote.deleted).forEach(([k, ts]) => {
+        const n = Number(ts) || 0;
+        if(n > (mergedDeleted[k] || 0)) mergedDeleted[k] = n;
+      });
+    }
+    const byId = new Map();
+    drafts.forEach(d => {
+      const delTs = mergedDeleted[d.id] || 0;
+      if(d.updatedAt > delTs) byId.set(d.id, d);
+    });
+    if(remote && Array.isArray(remote.drafts)){
+      remote.drafts.forEach(raw => {
+        const rd = normalizeDraftItem(raw);
+        if(!rd) return;
+        const delTs = mergedDeleted[rd.id] || 0;
+        if(rd.updatedAt <= delTs) return;
+        const local = byId.get(rd.id);
+        if(!local || rd.updatedAt > local.updatedAt){
+          byId.set(rd.id, rd);
+        }
+      });
+    }
+    draftDeletedMap = mergedDeleted;
+    drafts = Array.from(byId.values()).sort((a, b) => (a.day - b.day) || (a.createdAt - b.createdAt));
+    await saveDraftsLocal();
+
+    const remoteSig = remote ? JSON.stringify({ d: remote.drafts || [], del: remote.deleted || {} }) : '';
+    const mergedSig = JSON.stringify({
+      d: drafts.map(d => ({
+        id: d.id, year: d.year, month: d.month, day: d.day,
+        startH: d.startH, startM: d.startM, endH: d.endH, endM: d.endM,
+        startTime: d.startTime, endTime: d.endTime, title: d.title,
+        createdAt: d.createdAt, updatedAt: d.updatedAt, compact: !!d.compact
+      })),
+      del: draftDeletedMap
+    });
+    if((drafts.length > 0 || Object.keys(draftDeletedMap).length > 0) && remoteSig !== mergedSig){
+      await writeDraftsToFolder();
+    }
+    renderDrafts();
+    if(typeof renderMonthProgress === 'function') renderMonthProgress();
+    if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
+    refreshAllCardOverlaps();
+  } finally {
+    draftSyncInFlight = false;
+  }
+}
+
+function evaluateDraftSaveState(draft){
+  const timeCheck = validateEntryTime(draft);
+  const overlaps = (timeCheck.valid && draft.startTime && draft.endTime)
+    ? findTimeOverlaps({
+        day: draft.day,
+        startTime: draft.startTime,
+        endTime: draft.endTime,
+        excludeDraftId: draft.id,
+        periodYear: draft.year,
+        periodMonth: draft.month
+      })
+    : [];
+  const hasOverlap = overlaps.length > 0;
+  const canSave = timeCheck.valid && !hasOverlap;
+  let reason = '';
+  if(!timeCheck.valid) reason = timeCheck.message;
+  else if(hasOverlap) reason = formatOverlapMessage(overlaps);
+  return { canSave, timeCheck, overlaps, hasOverlap, reason };
+}
+
+function updateDraftWarnUI(draft, cardEl){
+  const card = cardEl || (draftsSection && draftsSection.querySelector(`.draft-card[data-draft-id="${draft.id}"]`));
+  if(!card) return;
+  const state = evaluateDraftSaveState(draft);
+  const row = card.querySelector('.time-row');
+  if(row) row.classList.toggle('time-warn', !state.timeCheck.valid || state.hasOverlap);
+  const warnMsg = card.querySelector('.time-warn-msg');
+  if(warnMsg){
+    warnMsg.textContent = state.timeCheck.message || '';
+    warnMsg.style.display = state.timeCheck.valid ? 'none' : 'block';
+  }
+  const ovMsg = card.querySelector('.draft-overlap-msg');
+  if(ovMsg){
+    const text = formatOverlapMessage(state.overlaps);
+    ovMsg.textContent = text;
+    ovMsg.style.display = text ? 'block' : 'none';
+  }
+  const durTag = card.querySelector('.duration-tag');
+  if(durTag) durTag.textContent = durationLabel(draft.startTime, draft.endTime);
+  const ptsTag = card.querySelector('.point-tag');
+  if(ptsTag) ptsTag.textContent = pointLabel(draft.startTime, draft.endTime);
+  const saveBtn = card.querySelector('.btnSaveDraft');
+  if(saveBtn){
+    saveBtn.disabled = !state.canSave;
+    saveBtn.title = state.reason || 'Simpan catatan ke daftar tunggu';
+  }
+}
+
+function refreshAllDraftOverlaps(){
+  if(!draftsSection) return;
+  drafts.forEach(d => updateDraftWarnUI(d));
+}
+
+function applyQuickDurationToDraft(draft, addMins, cardEl){
+  let startTotal = null;
+  if(draft.startTime && /^\d{2}:\d{2}$/.test(draft.startTime)){
+    const [sh, sm] = draft.startTime.split(':').map(Number);
+    startTotal = sh * 60 + sm;
+  } else {
+    const now = new Date();
+    startTotal = Math.max(0, now.getHours() * 60 + now.getMinutes() - addMins);
+  }
+  const endTotal = Math.min(23 * 60 + 59, startTotal + addMins);
+  draft.startH = pad2(Math.floor(startTotal / 60));
+  draft.startM = pad2(startTotal % 60);
+  draft.endH = pad2(Math.floor(endTotal / 60));
+  draft.endM = pad2(endTotal % 60);
+  draft.startTime = combineTime(draft.startH, draft.startM);
+  draft.endTime = combineTime(draft.endH, draft.endM);
+  draft.updatedAt = Date.now();
+
+  if(cardEl){
+    const sH = cardEl.querySelector('.draftStartH'); if(sH) sH.value = draft.startH;
+    const sM = cardEl.querySelector('.draftStartM'); if(sM) sM.value = draft.startM;
+    const eH = cardEl.querySelector('.draftEndH'); if(eH) eH.value = draft.endH;
+    const eM = cardEl.querySelector('.draftEndM'); if(eM) eM.value = draft.endM;
+    updateDraftWarnUI(draft, cardEl);
+    const titleInp = cardEl.querySelector('.draftTitleInput');
+    if(titleInp && !draft.title.trim()) titleInp.focus();
+  }
+  persistDrafts();
+  refreshAllCardOverlaps();
+  refreshAllDraftOverlaps();
+}
+
+async function removeDraftById(draftId, opts = {}){
+  const idx = drafts.findIndex(d => d.id === draftId);
+  if(idx < 0) return false;
+  drafts.splice(idx, 1);
+  draftDeletedMap[draftId] = Date.now();
+  await persistDrafts({ immediate: true });
+  renderDrafts();
+  if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
+  if(typeof renderMonthProgress === 'function') renderMonthProgress();
+  refreshAllCardOverlaps();
+  if(!opts.silent) showToast('Catatan menunggu eviden dihapus.', 'info');
+  return true;
+}
+
+async function attachFileToDraft(draftId, file){
+  const draft = drafts.find(d => d.id === draftId);
+  if(!draft || !file) return;
+  const isAccepted = isPdfFile(file) || (file.type && file.type.startsWith('image/'));
+  if(!isAccepted){
+    showToast('Hanya file gambar (JPG/PNG/WebP) atau PDF yang dapat dilampirkan.', 'warn');
+    return;
+  }
+  const targetDateVal = draftDateInputValue(draft);
+  if(dateInput && dateInput.value !== targetDateVal){
+    dateInput.value = targetDateVal;
+    dateManual = dateInput.value !== todayStr();
+    updateDateLabel();
+    if(typeof syncPeriodFromDateInput === 'function') syncPeriodFromDateInput();
+  }
+  await addEntry(file, {
+    forceSingle: true,
+    prefill: {
+      day: draft.day,
+      startH: draft.startH,
+      startM: draft.startM,
+      endH: draft.endH,
+      endM: draft.endM,
+      startTime: draft.startTime,
+      endTime: draft.endTime,
+      title: draft.title,
+      fromDraftId: draft.id
+    }
+  });
+}
+
+function renderDrafts(){
+  if(!draftsSection) return;
+  const list = getVisibleDrafts();
+  const totalAll = getVisibleDrafts({ all: true }).length;
+  if(!list.length && totalAll === 0){
+    draftsSection.style.display = 'none';
+    draftsSection.innerHTML = '';
+    if(typeof updateOverviewDraftChips === 'function') updateOverviewDraftChips();
+    return;
+  }
+
+  draftsSection.style.display = 'block';
+  const syncLabel = (storage && typeof storage.writeRoot === 'function')
+    ? `✓ Sinkron ke ${DRAFT_SYNC_FILENAME}`
+    : 'Tersimpan di browser (pilih folder untuk sinkron JSON)';
+  const syncCls = (storage && typeof storage.writeRoot === 'function')
+    ? 'drafts-sync-chip synced'
+    : 'drafts-sync-chip';
+
+  const cardsHtml = list.length ? list.map(d => {
+    const state = evaluateDraftSaveState(d);
+    const timeWarnCls = (!state.timeCheck.valid || state.hasOverlap) ? 'time-warn' : '';
+    const dateTxt = `${d.day} ${MONTH_SHORT_ID[(d.month || 1) - 1] || ''} ${d.year}`;
+    if(d.compact){
+      const timeRange = (d.startTime || d.endTime) ? `${d.startTime || '--.--'}-${d.endTime || '--.--'}` : 'Jam belum diisi';
+      const pts = (d.startTime && d.endTime) ? pointLabel(d.startTime, d.endTime) : '';
+      return `
+        <div class="draft-card is-compact" data-draft-id="${escHtml(d.id)}">
+          <div class="draft-compact-meta">
+            <span class="draft-badge">📌 Menunggu Eviden</span>
+            <span class="draft-date-chip">${escHtml(dateTxt)}</span>
+            <span class="sc-time">${escHtml(timeRange)}</span>
+            ${pts && pts !== '—' ? `<span class="sc-pts">${pts} poin</span>` : ''}
+            <span class="draft-compact-title" title="${escHtml(d.title || 'Tanpa Judul')}">${escHtml(d.title.trim() || 'Tanpa Judul')}</span>
+          </div>
+          <div class="draft-actions">
+            <button type="button" class="btn btn-primary btnAttachDraft" data-draft-id="${escHtml(d.id)}" title="Unggah atau seret gambar/PDF ke kartu ini untuk mengubahnya menjadi bukti dukung">📎 Lampirkan</button>
+            <button type="button" class="btn btn-ghost btnEditDraft" data-draft-id="${escHtml(d.id)}">✏️ Ubah</button>
+            <button type="button" class="btn btn-danger btnDeleteDraft" data-draft-id="${escHtml(d.id)}" title="Hapus catatan ini">✕</button>
+          </div>
+        </div>
+      `;
+    }
+    const lastEnd = getLastEndTimeForDay(d.day, null, d.id);
+    const warnDisplay = !state.timeCheck.valid ? 'style="display:block;"' : 'style="display:none;"';
+    const ovText = formatOverlapMessage(state.overlaps);
+    const ovDisplay = ovText ? 'style="display:block;"' : 'style="display:none;"';
+    return `
+      <div class="draft-card" data-draft-id="${escHtml(d.id)}">
+        <div class="draft-card-top">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="draft-badge">📌 Menunggu Eviden</span>
+            <input type="date" class="draftDateInput" data-draft-id="${escHtml(d.id)}" value="${escHtml(draftDateInputValue(d))}" aria-label="Tanggal kegiatan draft" style="padding:5px 9px;font-size:12.5px;">
+          </div>
+          <span class="date-label">Isi rencana kegiatan dulu, lalu lampirkan gambar atau PDF kapan saja</span>
+        </div>
+        <div class="time-row ${timeWarnCls}">
+          <div class="field">
+            <label>Jam Mulai</label>
+            <div class="hm-group">
+              <input type="number" min="0" max="23" placeholder="jj" class="draftStartH" data-draft-id="${escHtml(d.id)}" value="${escHtml(d.startH)}">
+              <span>:</span>
+              <input type="number" min="0" max="59" placeholder="mm" class="draftStartM" data-draft-id="${escHtml(d.id)}" value="${escHtml(d.startM)}">
+            </div>
+          </div>
+          <div class="field">
+            <label>Jam Selesai</label>
+            <div class="hm-group">
+              <input type="number" min="0" max="23" placeholder="jj" class="draftEndH" data-draft-id="${escHtml(d.id)}" value="${escHtml(d.endH)}">
+              <span>:</span>
+              <input type="number" min="0" max="59" placeholder="mm" class="draftEndM" data-draft-id="${escHtml(d.id)}" value="${escHtml(d.endM)}">
+            </div>
+          </div>
+          <div class="field">
+            <label>Durasi</label>
+            <div class="duration-tag">${durationLabel(d.startTime, d.endTime)}</div>
+          </div>
+          <div class="field">
+            <label>Poin</label>
+            <div class="point-tag">${pointLabel(d.startTime, d.endTime)}</div>
+          </div>
+        </div>
+        <div class="time-quick-row">
+          <span class="tchip-label">Isi cepat:</span>
+          ${lastEnd ? `<button type="button" class="tchip tchip-cont btnDraftContTime" data-draft-id="${escHtml(d.id)}" data-time="${lastEnd}">⏱ Mulai ${lastEnd}</button>` : ''}
+          <button type="button" class="tchip btnDraftQuickDur" data-draft-id="${escHtml(d.id)}" data-mins="30">+30m</button>
+          <button type="button" class="tchip btnDraftQuickDur" data-draft-id="${escHtml(d.id)}" data-mins="60">+1j</button>
+          <button type="button" class="tchip btnDraftQuickDur" data-draft-id="${escHtml(d.id)}" data-mins="90">+1,5j</button>
+          <button type="button" class="tchip btnDraftQuickDur" data-draft-id="${escHtml(d.id)}" data-mins="120">+2j</button>
+        </div>
+        <div class="time-warn-msg" role="status" ${warnDisplay}>${escHtml(state.timeCheck.message || '')}</div>
+        <div class="draft-overlap-msg" role="status" ${ovDisplay}>${escHtml(ovText)}</div>
+        <input type="text" class="draftTitleInput" data-draft-id="${escHtml(d.id)}" placeholder="Judul kegiatan yang menunggu eviden..." value="${escHtml(d.title)}" autocomplete="off" aria-label="Judul kegiatan menunggu eviden" aria-autocomplete="list" aria-controls="titleSuggestMenu" style="width:100%;">
+        <div class="draft-actions">
+          <button type="button" class="btn btn-primary btnSaveDraft" data-draft-id="${escHtml(d.id)}" ${!state.canSave ? `disabled title="${escHtml(state.reason)}"` : ''}>✓ Simpan Catatan</button>
+          <button type="button" class="btn btn-ghost btnAttachDraft" data-draft-id="${escHtml(d.id)}">📎 Lampirkan Gambar / PDF</button>
+          <button type="button" class="btn btn-ghost btnPasteDraft" data-draft-id="${escHtml(d.id)}" title="Tempel screenshot dari clipboard langsung ke catatan ini">📋 Tempel</button>
+          <button type="button" class="btn btn-danger btnDeleteDraft" data-draft-id="${escHtml(d.id)}">🗑️ Hapus</button>
+        </div>
+      </div>
+    `;
+  }).join('') : `<div style="font-size:12.5px;color:var(--text-dim);padding:4px 2px;">Tidak ada catatan menunggu eviden pada bulan ini (${totalAll} catatan tersimpan di bulan lain).</div>`;
+
+  draftsSection.innerHTML = `
+    <div class="drafts-head">
+      <div class="drafts-title">
+        <span>📌 Menunggu Eviden (${list.length})</span>
+        <span class="${syncCls}" id="draftsSyncChip">${escHtml(syncLabel)}</span>
+      </div>
+      <span style="font-size:11.5px;color:var(--text-dim);">Seret atau tempel file langsung ke catatan untuk melengkapi eviden</span>
+    </div>
+    <div class="drafts-list">${cardsHtml}</div>
+  `;
+
+  draftsSection.querySelectorAll('.draft-card').forEach(card => {
+    const id = card.dataset.draftId;
+    card.addEventListener('dragover', e => {
+      if(!hasDroppedFiles(e)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      card.classList.add('is-drag-over');
+    });
+    card.addEventListener('dragleave', () => card.classList.remove('is-drag-over'));
+    card.addEventListener('drop', e => {
+      if(!hasDroppedFiles(e)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      card.classList.remove('is-drag-over');
+      hideGlobalDropOverlay();
+      const file = Array.from((e.dataTransfer && e.dataTransfer.files) || [])[0];
+      if(file) attachFileToDraft(id, file);
+    });
+  });
+
+  draftsSection.querySelectorAll('.draftDateInput').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const dr = drafts.find(x => x.id === inp.dataset.draftId);
+      if(!dr || !inp.value) return;
+      const [y, m, day] = inp.value.split('-').map(Number);
+      if(y && m && day){
+        dr.year = y; dr.month = m; dr.day = day; dr.updatedAt = Date.now();
+        persistDrafts({ immediate: true });
+        renderDrafts();
+        if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
+        if(typeof renderMonthProgress === 'function') renderMonthProgress();
+        refreshAllCardOverlaps();
+      }
+    });
+  });
+
+  const bindTimeField = (cls, prop, nextCls) => {
+    draftsSection.querySelectorAll('.' + cls).forEach(inp => {
+      inp.addEventListener('input', () => {
+        const dr = drafts.find(x => x.id === inp.dataset.draftId);
+        if(!dr) return;
+        dr[prop] = inp.value;
+        dr.startTime = combineTime(dr.startH, dr.startM);
+        dr.endTime = combineTime(dr.endH, dr.endM);
+        dr.updatedAt = Date.now();
+        updateDraftWarnUI(dr, inp.closest('.draft-card'));
+        refreshAllCardOverlaps();
+        persistDrafts();
+        if(nextCls && inp.value.length >= 2){
+          const nxt = inp.closest('.draft-card')?.querySelector('.' + nextCls);
+          if(nxt){ nxt.focus(); nxt.select(); }
+        }
+      });
+    });
+  };
+  bindTimeField('draftStartH', 'startH', 'draftStartM');
+  bindTimeField('draftStartM', 'startM', 'draftEndH');
+  bindTimeField('draftEndH', 'endH', 'draftEndM');
+  bindTimeField('draftEndM', 'endM', 'draftTitleInput');
+
+  draftsSection.querySelectorAll('.draftTitleInput').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const dr = drafts.find(x => x.id === inp.dataset.draftId);
+      if(!dr) return;
+      dr.title = inp.value;
+      dr.updatedAt = Date.now();
+      persistDrafts();
+    });
+  });
+
+  draftsSection.querySelectorAll('.btnDraftContTime').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dr = drafts.find(x => x.id === btn.dataset.draftId);
+      const t = btn.dataset.time || '';
+      if(!dr || !/^\d{2}:\d{2}$/.test(t)) return;
+      const [h, m] = t.split(':');
+      dr.startH = h; dr.startM = m; dr.startTime = combineTime(h, m); dr.updatedAt = Date.now();
+      const card = btn.closest('.draft-card');
+      if(card){
+        const sH = card.querySelector('.draftStartH'); if(sH) sH.value = h;
+        const sM = card.querySelector('.draftStartM'); if(sM) sM.value = m;
+        updateDraftWarnUI(dr, card);
+        const eH = card.querySelector('.draftEndH'); if(eH){ eH.focus(); eH.select(); }
+      }
+      refreshAllCardOverlaps();
+      persistDrafts();
+    });
+  });
+
+  draftsSection.querySelectorAll('.btnDraftQuickDur').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dr = drafts.find(x => x.id === btn.dataset.draftId);
+      const mins = Number(btn.dataset.mins);
+      if(dr && mins > 0) applyQuickDurationToDraft(dr, mins, btn.closest('.draft-card'));
+    });
+  });
+
+  draftsSection.querySelectorAll('.btnSaveDraft').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const dr = drafts.find(x => x.id === btn.dataset.draftId);
+      if(!dr) return;
+      const st = evaluateDraftSaveState(dr);
+      if(!st.canSave){
+        showToast(st.reason || 'Periksa jam catatan terlebih dulu.', 'warn');
+        return;
+      }
+      if(dr.title && dr.title.trim() && typeof recordTitleHistory === 'function'){
+        recordTitleHistory([dr.title.trim()], { bumpCount: true });
+      }
+      dr.compact = true;
+      dr.updatedAt = Date.now();
+      await persistDrafts({ immediate: true });
+      renderDrafts();
+      if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
+      if(typeof renderMonthProgress === 'function') renderMonthProgress();
+      showToast('Catatan kegiatan tersimpan (menunggu eviden).', 'ok');
+    });
+  });
+
+  draftsSection.querySelectorAll('.btnEditDraft').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dr = drafts.find(x => x.id === btn.dataset.draftId);
+      if(!dr) return;
+      dr.compact = false;
+      renderDrafts();
+    });
+  });
+
+  draftsSection.querySelectorAll('.btnAttachDraft').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeDraftAttachId = btn.dataset.draftId;
+      if(draftFileInput) draftFileInput.click();
+    });
+  });
+
+  draftsSection.querySelectorAll('.btnPasteDraft').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.draftId;
+      if(navigator.clipboard && navigator.clipboard.read){
+        try{
+          const clipItems = await navigator.clipboard.read();
+          for(const ci of clipItems){
+            const imgType = ci.types.find(t => t.startsWith('image/'));
+            if(imgType){
+              const blob = await ci.getType(imgType);
+              if(blob){
+                await attachFileToDraft(id, blob);
+                return;
+              }
+            }
+          }
+        } catch(e){ /* fallback ke Ctrl+V */ }
+      }
+      pendingPasteDraftId = id;
+      if(pendingPasteTimer) clearTimeout(pendingPasteTimer);
+      pendingPasteTimer = setTimeout(() => { pendingPasteDraftId = null; }, 15000);
+      showToast('Tekan Ctrl+V sekarang untuk menempel screenshot ke catatan ini.', 'info', 3500);
+    });
+  });
+
+  draftsSection.querySelectorAll('.btnDeleteDraft').forEach(btn => {
+    btn.addEventListener('click', () => removeDraftById(btn.dataset.draftId));
+  });
+
+  if(typeof updateOverviewDraftChips === 'function') updateOverviewDraftChips();
+}
+
+function addNewDraft(){
+  const v = dateInput && dateInput.value ? dateInput.value : todayStr();
+  const [y, m, d] = v.split('-').map(Number);
+  const now = Date.now();
+  const draft = {
+    id: makeDraftId(),
+    year: y || activeYear,
+    month: m || activeMonth,
+    day: d || 1,
+    startH: '', startM: '', endH: '', endM: '',
+    startTime: '', endTime: '',
+    title: '',
+    createdAt: now,
+    updatedAt: now,
+    compact: false
+  };
+  drafts.push(draft);
+  persistDrafts({ immediate: true });
+  renderDrafts();
+  if(typeof renderMonthProgress === 'function') renderMonthProgress();
+  if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
+  requestAnimationFrame(() => {
+    const card = draftsSection && draftsSection.querySelector(`.draft-card[data-draft-id="${draft.id}"]`);
+    if(card){
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const sH = card.querySelector('.draftStartH');
+      if(sH) sH.focus({ preventScroll: true });
+    }
+  });
+  showToast('Catatan menunggu eviden ditambahkan di Panel 4.', 'info');
+}
+
+if(btnAddDraft) btnAddDraft.addEventListener('click', addNewDraft);
+if(draftFileInput){
+  draftFileInput.addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0];
+    const targetId = activeDraftAttachId;
+    activeDraftAttachId = null;
+    draftFileInput.value = '';
+    if(file && targetId) await attachFileToDraft(targetId, file);
+  });
+}
 
 // ===== Saran Judul Kegiatan Otomatis (dari folder + riwayat IndexedDB) =====
 const TITLE_HISTORY_KEY = 'titleHistory';
@@ -5911,6 +8105,12 @@ function collectTitleSuggestions(query){
     if(!t || t.toLowerCase() === 'tanpa judul') return;
     const k = t.toLowerCase();
     if(!pool.has(k)) pool.set(k, { title: t, count: 1, lastUsed: Date.now() });
+  });
+  drafts.forEach(d => {
+    const t = String(d.title || '').trim();
+    if(!t || t.toLowerCase() === 'tanpa judul') return;
+    const k = t.toLowerCase();
+    if(!pool.has(k)) pool.set(k, { title: t, count: 1, lastUsed: d.updatedAt || Date.now() });
   });
 
   let items = Array.from(pool.values());
@@ -6005,7 +8205,7 @@ function highlightSuggestIdx(nextIdx){
 }
 
 function isTitleSuggestTarget(el){
-  return !!(el && el.matches && (el.matches('.titleInput') || el.matches('.editTitle')));
+  return !!(el && el.matches && (el.matches('.titleInput') || el.matches('.editTitle') || el.matches('.draftTitleInput')));
 }
 
 document.addEventListener('focusin', e => {
@@ -6069,10 +8269,13 @@ function syncPageView(){
   document.body.classList.toggle('view-analytics', isAnalytics);
   document.title = isGuide ? GUIDE_TITLE : (isBridge ? BRIDGE_TITLE : (isAnalytics ? ANALYTICS_TITLE : APP_TITLE));
   closeSuggestMenu();
+  syncStickyBarVisibility();
   if(isGuide || isBridge || isAnalytics) window.scrollTo(0, 0);
   if(isAnalytics && typeof renderYearAnalytics === 'function') renderYearAnalytics();
 }
 window.addEventListener('hashchange', syncPageView);
+esaReady = true;
+updateStickyContextBar();
 syncPageView();
 document.querySelectorAll('[data-guide-target]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -6092,8 +8295,9 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => { guideOpened.forEach(d => { d.open = false; }); guideOpened = []; });
 
 if(!IS_AUTH_POPUP){
+  syncAutoSortUI();
   renderItems();
-  Promise.all([initMonthlyTargets(), initTitleHistory()]).then(() => {
+  Promise.all([initMonthlyTargets(), initTitleHistory(), initDrafts()]).then(() => {
     initCaptureMode();
     initStorage();
     initVisitCounter();
