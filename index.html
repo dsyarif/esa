@@ -55,14 +55,45 @@
       radial-gradient(840px 460px at 100% 0%, rgba(190,24,93,0.06), transparent 55%),
       var(--bg-0);
   }
-  html[data-theme="light"] .floating-nav{
-    background:rgba(255,255,255,0.94);border-color:var(--line);
-    box-shadow:0 12px 32px rgba(24,16,43,0.12);
+  html[data-theme="light"] .hdr-nav{
+    background:rgba(255,255,255,0.88);border-color:var(--line);
   }
-  html[data-theme="light"] .fnav-btn.active{
-    background:linear-gradient(135deg, #7c3aed, #5b21b6);color:#fff;
-    box-shadow:0 4px 12px rgba(109,40,217,0.28);
+  html[data-theme="light"] .hdr-nav-link:hover{
+    background:rgba(109,40,217,0.10);color:var(--violet-2);
   }
+  html[data-theme="light"] .hdr-nav-link.active{
+    background:rgba(109,40,217,0.14);color:var(--violet-2);
+    box-shadow:inset 0 0 0 1px rgba(109,40,217,0.28);
+  }
+  html[data-theme="light"] .guide-toolbar{
+    background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);
+    box-shadow:0 4px 16px rgba(24,16,43,0.06);
+  }
+  html[data-theme="light"] .ov-hero-card{
+    background:linear-gradient(135deg, #ffffff 0%, #f5f1ff 100%);
+    border-color:var(--line);
+    box-shadow:0 4px 18px rgba(109,40,217,0.06);
+  }
+  html[data-theme="light"] .ov-remain-pill{
+    background:#ffffff;border-color:var(--line);color:var(--text-dim);
+  }
+  html[data-theme="light"] .ov-remain-pill.good{
+    background:rgba(21,128,61,0.10);border-color:rgba(21,128,61,0.35);color:var(--good);
+  }
+  html[data-theme="light"] .theme-icon-btn{
+    background:rgba(109,40,217,0.08);border-color:var(--line);color:var(--violet-2);
+  }
+  html[data-theme="light"] .theme-icon-btn:hover{
+    background:rgba(109,40,217,0.16);border-color:var(--violet);color:var(--violet);
+  }
+  html[data-theme="light"] .cal-cell.is-picked{
+    background:rgba(109,40,217,0.14);border-color:var(--violet);box-shadow:0 0 0 1px rgba(109,40,217,0.22);
+  }
+  html[data-theme="light"] .cal-cell.has-ev.is-picked{
+    background:linear-gradient(135deg, rgba(21,128,61,0.14), rgba(109,40,217,0.14));
+  }
+  html[data-theme="light"] .cal-nav-btn{background:#fff;border-color:var(--line);color:var(--text-dim);}
+  html[data-theme="light"] .cal-nav-btn:hover{border-color:var(--violet);color:var(--violet-2);}
   html[data-theme="light"] .live-clock-card{
     background:linear-gradient(135deg, #f5f2ff, #ffffff);
     border-color:var(--line);box-shadow:0 6px 18px rgba(24,16,43,0.07);
@@ -97,8 +128,14 @@
   html[data-theme="light"] #dropzone{background:rgba(109,40,217,0.04);}
   html[data-theme="light"] .modal-backdrop{background:rgba(24,16,43,0.45);}
   html[data-theme="light"] .modal-card{
+    background:linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
+    border-color:var(--line);
     box-shadow:0 20px 50px rgba(24,16,43,0.18), 0 0 0 1px rgba(24,16,43,0.06);
   }
+  html[data-theme="light"] .settings-section{background:#f7f5fd;}
+  html[data-theme="light"] .ov-folder-pill{background:#ffffff;}
+  html[data-theme="light"] .cal-month-picker{background:#f9f7ff;}
+  html[data-theme="light"] .hdr-status-dot{border-color:#ffffff;}
   html[data-theme="light"] .editor{background:rgba(244,242,250,0.97);}
   html[data-theme="light"] .sticky-ctx-bar{
     background:rgba(255,255,255,0.94);box-shadow:0 8px 24px rgba(24,16,43,0.08);
@@ -106,6 +143,8 @@
   html[data-theme="light"] .esa-toast{box-shadow:0 10px 26px rgba(24,16,43,0.14);}
   html[data-theme="light"] .global-drop-overlay{background:rgba(244,242,250,0.90);}
   html[data-theme="light"] .ana-table tr:hover td{background:rgba(109,40,217,0.04);}
+  html[data-theme="light"] .ana-table tfoot tr.ana-row-avg td{background:rgba(190,24,93,0.06);}
+  html[data-theme="light"] .ana-table tfoot tr.ana-row-total td{background:#f3f0fa;}
   html[data-theme="light"] .etool.active{color:#fff;}
   html[data-theme="light"] .mode-opt.active{
     background:rgba(109,40,217,0.12);border-color:rgba(109,40,217,0.45);color:var(--violet-2);
@@ -143,12 +182,30 @@
     color:var(--text);
     font-family:'Inter',sans-serif;
     min-height:100vh;
-    padding:32px 20px 60px;
+    padding:32px 20px 56px;
   }
   a[href], button, summary, select, label[for], input[type=checkbox], input[type=radio], [role=button], [role=radio]{cursor:pointer;}
   button:disabled, input:disabled, select:disabled{cursor:not-allowed;}
   :focus-visible{outline:2px solid var(--violet-2);outline-offset:2px;}
-  .wrap{max-width:1100px;margin:0 auto;}
+  .wrap{max-width:1360px;margin:0 auto;}
+  .workspace-layout{
+    display:grid;
+    grid-template-columns:336px minmax(0, 1fr);
+    gap:20px;
+    align-items:start;
+  }
+  .workspace-main{min-width:0;}
+  .workspace-aside{
+    position:sticky;
+    top:18px;
+    min-width:0;
+    transition:top .2s ease;
+  }
+  body.sticky-bar-on .workspace-aside{top:62px;}
+  @media (max-width:1080px){
+    .workspace-layout{grid-template-columns:1fr;}
+    .workspace-aside{position:static;}
+  }
   header{margin-bottom:28px;}
   .eyebrow{
     font-size:12px;letter-spacing:.14em;text-transform:uppercase;
@@ -315,7 +372,7 @@
 
   .folder-files{margin-top:14px;}
   .table-scroll{overflow-x:auto;}
-  .table-inner{min-width:900px;}
+  .table-inner{min-width:780px;}
   .fthumb{
     width:44px;height:32px;border-radius:6px;overflow:hidden;background:#000;
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
@@ -675,13 +732,14 @@
   .guide-link.bridge-pill:hover, .guide-link.bridge-pill:focus-visible{
     border-color:var(--good);color:#fff;background:rgba(74,222,128,0.18);
   }
-  .guide-page, .bridge-page, .analytics-page{display:none;max-width:1100px;margin:0 auto;line-height:1.65;}
+  .guide-page, .bridge-page, .analytics-page{display:none;max-width:1360px;margin:0 auto;line-height:1.65;}
   body.view-guide .wrap, body.view-bridge .wrap, body.view-analytics .wrap{display:none;}
   body.view-guide .guide-page{display:block;}
   body.view-bridge .bridge-page{display:block;}
   body.view-analytics .analytics-page{display:block;}
-  .guide-toolbar{position:sticky;top:12px;z-index:20;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:22px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);}
-  .guide-toolbar .btn{text-decoration:none;}
+  .guide-toolbar{position:sticky;top:12px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:22px;padding:9px 12px;border-radius:13px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(8,5,18,0.22);}
+  .gtb-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .guide-toolbar .btn, .ana-page-meta .btn{padding:7px 13px;font-size:12.5px;min-height:34px;border-radius:9px;text-decoration:none;}
   .guide-title{
     font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.2vw,36px);margin:0 0 10px;font-weight:700;letter-spacing:-0.01em;
     background:linear-gradient(135deg, var(--text), var(--violet-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
@@ -844,7 +902,8 @@
 
   /* --- Table Size Column & Total Inner --- */
   .file-head-row, .file-row{
-    grid-template-columns:46px 52px 76px 76px 90px 48px 1fr 68px 50px 92px !important;
+    grid-template-columns:44px 40px 78px 78px 92px 42px minmax(100px, 1fr) 52px 36px 108px !important;
+    gap:6px !important;
   }
   .file-row .col-size{color:var(--text-dim);font-size:11.5px;font-family:'Space Grotesk',sans-serif;white-space:nowrap;}
   .folder-total-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;width:100%;}
@@ -887,31 +946,58 @@
   .modal-desc{font-size:13.5px;line-height:1.55;color:var(--text-dim);margin:0;word-break:break-word;white-space:pre-line;}
   .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px;}
   .modal-actions .btn{min-height:38px;padding:8px 16px;font-size:13px;}
+  #folderSettingsModal{z-index:950;}
+  .settings-modal-card{max-width:560px;gap:16px;max-height:90vh;overflow-y:auto;}
+  .settings-close-btn{
+    margin-left:auto;width:32px;height:32px;border-radius:8px;
+    border:1px solid var(--line);background:transparent;color:var(--text-dim);
+    font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .settings-close-btn:hover{border-color:var(--violet);color:var(--text);background:rgba(139,92,246,0.12);}
+  .settings-section{
+    display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:11px;
+    background:rgba(15,10,28,0.45);border:1px solid var(--line);
+  }
+  .settings-section .folder-row{margin-bottom:0;}
+  .settings-section .hint{margin-top:2px;}
+  .settings-section .folder-org-bar{margin-bottom:0;padding:0;background:transparent;border:none;}
+  .settings-section .month-sub-hint{margin:2px 0 0;}
 
 
-  /* --- Floating Navigation Menu (Left) --- */
-  .floating-nav{
-    position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:95;
-    background:linear-gradient(180deg, rgba(31,22,61,0.92) 0%, rgba(23,15,43,0.96) 100%);
-    border:1px solid rgba(139,92,246,0.35);backdrop-filter:blur(12px);
-    border-radius:16px;padding:10px 8px;display:flex;flex-direction:column;gap:6px;
-    box-shadow:0 18px 45px rgba(0,0,0,0.5);transition:all .25s ease;
+  /* --- Navigasi Header (Analitik, Bridge, Panduan) & Tombol Tema --- */
+  .hdr-nav{
+    display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;
+    background:rgba(29,20,54,0.65);border:1px solid var(--line);
+    border-radius:999px;padding:3px 4px;
   }
-  .fnav-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);text-align:center;padding:4px 6px 2px;}
-  .fnav-btn{
-    background:transparent;border:1px solid transparent;border-radius:10px;padding:8px 11px;
-    display:flex;align-items:center;gap:10px;color:var(--text-dim);font-size:12.5px;font-weight:600;
-    font-family:'Inter',sans-serif;text-decoration:none;cursor:pointer;
-    transition:all .18s cubic-bezier(0.16,1,0.3,1);white-space:nowrap;
+  .hdr-nav-link{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 11px;border-radius:999px;
+    font-size:12px;font-weight:600;color:var(--text-dim);text-decoration:none;white-space:nowrap;
+    transition:background .15s ease, color .15s ease;
   }
-  .fnav-btn:hover{background:rgba(139,92,246,0.16);border-color:rgba(139,92,246,0.3);color:var(--text);transform:translateX(3px);}
-  .fnav-btn.active{
-    background:linear-gradient(135deg, rgba(124,58,237,0.4), rgba(91,33,182,0.5));
-    border-color:var(--violet);color:#ffffff;box-shadow:0 4px 14px rgba(124,58,237,0.3);
+  .hdr-nav-link:hover{background:rgba(139,92,246,0.18);color:var(--text);}
+  .hdr-nav-link.active{
+    background:rgba(139,92,246,0.24);color:var(--text);
+    box-shadow:inset 0 0 0 1px rgba(139,92,246,0.42);
   }
-  .fnav-icon{font-size:15px;line-height:1;}
-  .fnav-label{line-height:1;}
-  .fnav-sep{height:1px;background:var(--line);margin:4px 2px;}
+  .theme-icon-btn{
+    appearance:none;width:34px;height:34px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(139,92,246,0.10);border:1px solid rgba(139,92,246,0.28);
+    color:var(--violet-2);cursor:pointer;padding:0;
+    transition:border-color .15s ease, background .15s ease, transform .12s ease;
+  }
+  .theme-icon-btn:hover{border-color:var(--violet-2);background:rgba(139,92,246,0.20);transform:scale(1.05);}
+  .theme-icon-btn svg{display:block;}
+  .settings-icon-btn{position:relative;}
+  .hdr-status-dot{
+    position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:99px;
+    background:var(--text-faint);border:1.5px solid var(--bg-0);transition:background .15s ease;
+  }
+  .hdr-status-dot.is-set{background:var(--good);}
+  .hdr-status-dot.is-pending{background:var(--warn);}
 
   @keyframes panelGlow{
     0%{box-shadow:0 0 0 4px rgba(139,92,246,0.55);border-color:var(--violet);}
@@ -919,27 +1005,16 @@
   }
   .panel.panel-highlight{animation:panelGlow 1.2s ease-out;}
 
-  /* Responsive floating nav */
-  @media (max-width:1380px){
-    .floating-nav .fnav-label, .floating-nav .fnav-title{display:none;}
-    .floating-nav{left:10px;padding:8px 6px;border-radius:12px;}
-    .fnav-btn{padding:8px;justify-content:center;}
-  }
-  @media (max-width:768px){
-    .floating-nav{
-      left:50%;top:auto;bottom:14px;transform:translateX(-50%);
-      flex-direction:row;border-radius:999px;padding:6px 12px;gap:4px;
-    }
-    .floating-nav .fnav-sep{width:1px;height:20px;margin:2px 4px;}
-    .floating-nav .fnav-btn:hover{transform:translateY(-2px);}
-  }
-  body.view-guide .floating-nav, body.view-bridge .floating-nav, body.view-analytics .floating-nav{display:none;}
-
   .time-row.time-warn{border-color:rgba(248,113,113,0.5);background:rgba(248,113,113,0.06);}
   .time-warn-msg{display:none;font-size:12px;color:var(--bad);font-weight:600;margin:4px 0 2px;}
 
   /* --- Halaman Ekstensi ESA Pamomong Bridge (#bridge) --- */
   .bridge-toolbar-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  @media (max-width:640px){
+    .guide-toolbar{padding:8px 10px;gap:8px;}
+    .gtb-left, .bridge-toolbar-right{width:100%;justify-content:space-between;}
+    .guide-toolbar .btn{padding:6px 10px;font-size:12px;min-height:32px;}
+  }
   .bridge-page-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
   .bridge-page-head .guide-title{margin:0;}
   .bridge-hero{
@@ -1075,37 +1150,61 @@
     margin-top:6px;font-size:11.5px;color:var(--text-dim);
   }
 
-  /* --- Kalender Eviden Bulanan --- */
-  .cal-card{
-    background:var(--bg-1);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:14px;
+  /* --- Kalender Eviden (Sticky Sidebar Kiri) --- */
+  .cal-sidebar-panel{padding:15px 15px 14px;margin-bottom:0;}
+  .cal-side-head{
+    display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;
   }
-  .cal-head{
-    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;
+  .cal-side-head .panel-title{margin-bottom:0;font-size:13.5px;}
+  .cal-side-head-actions{display:flex;align-items:center;gap:5px;}
+  .cal-side-head-actions .preset-btn{min-height:26px;padding:3px 8px;font-size:11px;}
+  .cal-month-nav{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;
   }
-  .cal-title{
-    font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:700;color:var(--text);
-    display:flex;align-items:center;gap:8px;
+  .cal-nav-btn{
+    appearance:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);
+    background:var(--bg-1);color:var(--text-dim);font-size:15px;font-weight:700;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:border-color .15s ease, color .15s ease;
   }
-  .cal-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--text-dim);}
-  .cal-legend span{display:inline-flex;align-items:center;gap:5px;}
-  .cal-swatch{width:10px;height:10px;border-radius:3px;display:inline-block;padding:0;flex:none;}
+  .cal-nav-btn:hover{border-color:var(--violet);color:var(--violet-2);}
+  .cal-month-btn{
+    appearance:none;flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    padding:4px 8px;border-radius:8px;border:1px solid transparent;background:transparent;
+    font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--text);
+    cursor:pointer;transition:border-color .15s ease, background .15s ease;
+  }
+  .cal-month-btn:hover, .cal-month-btn.open{
+    border-color:var(--line);background:rgba(139,92,246,0.10);
+  }
+  .cal-month-caret{font-size:11px;color:var(--text-dim);transition:transform .15s ease;line-height:1;}
+  .cal-month-btn.open .cal-month-caret{transform:rotate(180deg);color:var(--violet-2);}
+  .cal-month-picker{
+    margin-bottom:10px;padding:8px;border-radius:10px;background:var(--bg-1);border:1px solid var(--line);
+  }
+  .cal-month-grid{grid-template-columns:repeat(3, minmax(0, 1fr));gap:5px;margin-bottom:0;}
+  .cal-month-grid .month-pill{padding:5px 7px;min-height:30px;font-size:11.5px;}
+  .cal-legend{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;font-size:10.5px;color:var(--text-dim);margin-top:9px;}
+  .cal-legend span{display:inline-flex;align-items:center;gap:4px;}
+  .cal-swatch{width:9px;height:9px;border-radius:3px;display:inline-block;padding:0;flex:none;}
+  .cal-swatch.sw-picked{background:rgba(139,92,246,0.32);border:1.5px solid var(--violet-2);}
   .cal-swatch.sw-ev{background:rgba(74,222,128,0.28);border:1px solid rgba(74,222,128,0.7);}
-  .cal-swatch.sw-empty{background:var(--panel);border:1px solid var(--line);}
-  .cal-swatch.sw-sel{background:rgba(139,92,246,0.35);border:1px solid var(--violet-2);}
+  .cal-swatch.sw-today{background:transparent;border:1.5px solid var(--pink);}
   .cal-swatch.sw-draft{background:rgba(251,191,36,0.25);border:1px dashed rgba(251,191,36,0.85);}
   .cal-grid{
-    display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:5px;
+    display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px;
   }
   .cal-dow{
-    text-align:center;font-size:11px;font-weight:600;color:var(--text-dim);padding:3px 0 5px;
+    text-align:center;font-size:10.5px;font-weight:600;color:var(--text-dim);padding:2px 0 4px;
   }
   .cal-dow.wknd{color:var(--text-faint);}
-  .cal-pad{min-height:48px;}
+  .cal-pad{min-height:44px;}
   .cal-cell{
     appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
-    border-radius:8px;padding:5px 6px;min-height:50px;cursor:pointer;
-    display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2px;
+    border-radius:8px;padding:4px 3px;min-height:46px;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:2px;
     font-family:'Inter',sans-serif;text-align:left;transition:border-color .15s ease, background .15s ease;
+    min-width:0;
   }
   .cal-cell:hover{border-color:var(--violet-2);color:var(--text);}
   .cal-cell.wknd{background:var(--bg-0);opacity:.72;}
@@ -1113,25 +1212,35 @@
     background:rgba(74,222,128,0.10);border-color:rgba(74,222,128,0.42);color:var(--text);
   }
   .cal-cell.is-today{box-shadow:inset 0 0 0 1.5px var(--pink);}
-  .cal-cell.selected{
+  .cal-cell.is-picked{
     background:rgba(139,92,246,0.24);border-color:var(--violet-2);color:var(--text);
+    box-shadow:0 0 0 1px rgba(139,92,246,0.45);
+  }
+  .cal-cell.has-ev.is-picked{
+    background:linear-gradient(135deg, rgba(74,222,128,0.16), rgba(139,92,246,0.24));
+    border-color:var(--violet-2);
+  }
+  .cal-cell.selected:not(.is-picked){
+    outline:1.5px dashed var(--violet);outline-offset:-2px;
   }
   .cal-day-top{
-    width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;
+    width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;gap:1px;
   }
   .cal-day-badge{
-    font-size:10px;font-weight:700;color:var(--good);background:rgba(74,222,128,0.16);
-    border-radius:5px;padding:1px 5px;line-height:1.25;
+    font-size:9px;font-weight:700;color:var(--good);background:rgba(74,222,128,0.16);
+    border-radius:4px;padding:0 3px;line-height:1.3;
   }
   .cal-day-pts{
-    font-size:10.5px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+    font-size:9.5px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center;
   }
-  .cal-cell.has-ev .cal-day-pts{color:#bbf7d0;font-weight:600;}
+  .cal-cell.has-ev .cal-day-pts{color:#bbf7d0;font-weight:700;}
   .cal-selected-bar{
-    margin-top:10px;padding:8px 10px;border-radius:8px;background:rgba(139,92,246,0.10);
-    border:1px solid rgba(139,92,246,0.28);display:flex;justify-content:space-between;align-items:center;
-    gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text);
+    margin-top:9px;padding:8px 9px;border-radius:8px;background:rgba(139,92,246,0.10);
+    border:1px solid rgba(139,92,246,0.28);display:flex;flex-direction:column;align-items:stretch;
+    gap:6px;font-size:11.5px;color:var(--text);line-height:1.4;
   }
+  .cal-selected-bar .preset-btn{align-self:flex-start;min-height:26px;padding:3px 9px;font-size:11px;}
+  .cal-missing-bar{margin-top:9px;margin-bottom:0 !important;}
 
   /* --- Dashboard Analitik Tahunan (12 Bulan) --- */
   .ana-head{
@@ -1139,7 +1248,7 @@
   }
   .ana-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
   .ana-kpis{
-    display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-bottom:14px;
+    display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:10px;margin-bottom:14px;
   }
   .ana-kpi{
     background:var(--bg-1);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
@@ -1147,6 +1256,7 @@
   .ana-kpi-lbl{font-size:11.5px;color:var(--text-dim);margin-bottom:4px;}
   .ana-kpi-val{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--text);}
   .ana-kpi-val.good{color:var(--good);}
+  .ana-kpi-val.accent{color:var(--violet-2);}
   .ana-kpi-sub{font-size:11.5px;color:var(--text-dim);margin-top:3px;}
 
   .ana-chart-card{
@@ -1155,7 +1265,17 @@
   .ana-chart-title{
     font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;
   }
-  .ana-chart-sub{font-size:11.5px;color:var(--text-dim);margin-bottom:12px;}
+  .ana-chart-sub{font-size:11.5px;color:var(--text-dim);margin-bottom:8px;}
+  .ana-chart-legend{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;
+    font-size:11.5px;color:var(--text-dim);
+  }
+  .ana-leg-item{display:inline-flex;align-items:center;gap:6px;}
+  .ana-leg-swatch{display:inline-block;width:14px;height:0;flex:none;}
+  .ana-leg-swatch.sw-tgt{border-top:2px dashed var(--warn);}
+  .ana-leg-swatch.sw-avg{border-top:2px dotted var(--pink);}
+  .ana-leg-swatch.sw-hit{width:10px;height:10px;border-radius:3px;background:var(--good);}
+  .ana-leg-swatch.sw-prog{width:10px;height:10px;border-radius:3px;background:var(--violet);}
   .ana-chart-scroll{overflow-x:auto;padding-bottom:4px;}
   .ana-bars{
     display:grid;grid-template-columns:repeat(12, minmax(56px, 1fr));gap:8px;align-items:end;min-width:680px;
@@ -1175,7 +1295,10 @@
   .ana-bar-fill{width:100%;background:var(--violet);border-radius:4px 4px 0 0;transition:height .25s ease;}
   .ana-bar-fill.hit{background:var(--good);}
   .ana-target-line{
-    position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--warn);pointer-events:none;
+    position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--warn);pointer-events:none;z-index:1;
+  }
+  .ana-avg-line{
+    position:absolute;left:0;right:0;height:0;border-top:2px dotted var(--pink);pointer-events:none;z-index:2;
   }
   .ana-col-lbl{font-size:11.5px;font-weight:600;color:var(--text);}
   .ana-col-tgt{font-size:10px;color:var(--text-dim);}
@@ -1187,8 +1310,14 @@
     border-bottom:1px solid var(--line);background:var(--bg-0);
   }
   .ana-table td{padding:8px 10px;border-bottom:1px solid rgba(53,42,88,0.55);color:var(--text);vertical-align:middle;}
-  .ana-table tr:last-child td{border-bottom:none;}
+  .ana-table tbody tr:last-child td{border-bottom:none;}
   .ana-table tr.is-active-month td{background:rgba(139,92,246,0.08);}
+  .ana-table tfoot tr.ana-row-avg td{
+    background:rgba(232,121,185,0.08);border-top:2px solid var(--line);font-weight:600;
+  }
+  .ana-table tfoot tr.ana-row-total td{
+    background:var(--bg-0);border-top:1px solid var(--line);border-bottom:none;font-weight:700;
+  }
   .ana-tgt-in{
     width:62px !important;padding:4px 6px !important;font-size:12px !important;text-align:center;font-weight:700;
   }
@@ -1203,6 +1332,9 @@
     text-align:center;color:var(--text-dim);font-size:13px;line-height:1.55;
   }
 
+  @media (max-width:1024px){
+    .ana-kpis{grid-template-columns:repeat(3, minmax(0, 1fr));}
+  }
   @media (max-width:760px){
     .month-bar{grid-template-columns:repeat(4, minmax(0, 1fr));}
     .ana-kpis{grid-template-columns:repeat(2, minmax(0, 1fr));}
@@ -1320,9 +1452,21 @@
   }
   .cal-missing-chip:hover{border-color:var(--violet);background:rgba(139,92,246,0.2);color:var(--violet-2);}
 
-  /* --- Panel 1 Overview Progres Bulan Ini (Ringkas) --- */
-  #panelOverview{padding:15px 18px;}
-  #panelOverview .panel-head-row{margin-bottom:10px;}
+  /* --- Panel 1 Overview Progres Bulan Ini (Fokus Poin, Progres & Target) --- */
+  #panelOverview{padding:16px 18px;}
+  #panelOverview .panel-head-row{margin-bottom:12px;}
+  .ov-head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .ov-folder-pill{
+    appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:260px;
+    padding:4px 11px;border-radius:99px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;
+    background:var(--bg-1);border:1px solid var(--line);color:var(--text-dim);cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .ov-folder-pill:hover{border-color:var(--violet);color:var(--text);}
+  .ov-folder-pill.is-set{border-color:rgba(74,222,128,0.42);color:var(--good);}
+  .ov-folder-pill.is-pending{border-color:rgba(251,191,36,0.45);color:var(--warn);}
+  .ov-empty-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .ov-clock-pill{
     display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
     background:var(--bg-1);border:1px solid var(--line);border-radius:99px;
@@ -1332,52 +1476,72 @@
     font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--violet-2);
   }
   .ov-empty{
-    background:var(--bg-1);border:1px dashed var(--line);border-radius:11px;
-    padding:12px 14px;display:flex;align-items:center;justify-content:space-between;
+    background:var(--bg-1);border:1px dashed var(--line);border-radius:12px;
+    padding:14px 16px;display:flex;align-items:center;justify-content:space-between;
     gap:10px 14px;flex-wrap:wrap;
   }
-  .ov-empty p{margin:0;font-size:12.5px;color:var(--text-dim);line-height:1.45;max-width:62ch;}
-  .ov-compact{
-    background:var(--bg-1);border:1px solid var(--line);border-radius:11px;padding:11px 13px;
-    display:flex;flex-direction:column;gap:8px;
+  .ov-empty p{margin:0;font-size:13px;color:var(--text-dim);line-height:1.45;max-width:60ch;}
+  .ov-hero-card{
+    background:linear-gradient(135deg, rgba(139,92,246,0.08) 0%, rgba(232,121,185,0.05) 100%), var(--bg-1);
+    border:1px solid rgba(139,92,246,0.28);border-radius:13px;
+    padding:14px 16px;display:flex;flex-direction:column;gap:12px;
   }
-  .ov-top-row{
-    display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+  .ov-hero-top{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
   }
-  .ov-metrics{
-    display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;min-width:0;
+  .ov-score-block{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .ov-score-label{
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);
   }
-  .ov-main-pts{
-    font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--text);line-height:1.2;
+  .ov-score-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .ov-hero-num{
+    font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;
+    line-height:1;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:var(--text);
   }
-  .ov-main-pts.accent{color:var(--violet-2);}
-  .ov-main-pts.good{color:var(--good);}
+  .ov-hero-num.accent{color:var(--violet-2);}
+  .ov-hero-num.good{color:var(--good);}
+  .ov-hero-den{
+    font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--text-dim);
+  }
   .ov-pct-badge{
-    font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:700;
-    color:var(--violet-2);background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.32);
-    border-radius:99px;padding:2px 8px;white-space:nowrap;
+    font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;align-self:center;
+    color:var(--violet-2);background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.34);
+    border-radius:99px;padding:3px 10px;white-space:nowrap;
   }
-  .ov-pct-badge.good{color:var(--good);background:rgba(74,222,128,0.14);border-color:rgba(74,222,128,0.35);}
-  .ov-chip{
-    font-size:12px;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);
-    border-radius:99px;padding:3px 9px;white-space:nowrap;font-weight:500;
+  .ov-pct-badge.good{color:var(--good);background:rgba(74,222,128,0.14);border-color:rgba(74,222,128,0.38);}
+  .ov-target-capsule{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 8px;
   }
-  .ov-chip.good{color:var(--good);border-color:rgba(74,222,128,0.35);}
-  .ov-chip-draft{
-    appearance:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;
-    color:var(--warn);background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.38);
+  .ov-target-capsule label{font-size:11.5px;color:var(--text-dim);font-weight:600;padding-left:2px;}
+  .ov-target-capsule .target-input{
+    width:60px !important;padding:4px 6px !important;font-size:13px !important;
   }
-  .ov-chip-draft:hover{filter:brightness(1.06);}
-  .ov-bar-row{display:flex;flex-direction:column;gap:6px;}
-  .ov-bar-row .target-track{height:7px;}
-  .ov-foot-row{
+  .ov-target-unit{font-size:11.5px;color:var(--text-faint);font-weight:600;padding-right:2px;}
+  .ov-progress-track{
+    width:100%;height:10px;border-radius:999px;background:var(--bg-0);
+    border:1px solid var(--line);overflow:hidden;position:relative;
+  }
+  .ov-progress-fill{
+    height:100%;border-radius:999px;
+    background:linear-gradient(90deg, var(--violet) 0%, var(--pink) 100%);
+    box-shadow:0 0 12px rgba(139,92,246,0.45);
+    transition:width .35s cubic-bezier(0.16,1,0.3,1), background .25s ease;
+  }
+  .ov-progress-fill.done{
+    background:linear-gradient(90deg, #22c55e 0%, var(--good) 100%);
+    box-shadow:0 0 12px rgba(74,222,128,0.45);
+  }
+  .ov-hero-foot{
     display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;
     font-size:12px;color:var(--text-dim);
   }
-  .ov-foot-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-  .btn-auto-sort-toggle.active{
-    border-color:rgba(74,222,128,0.45);background:rgba(74,222,128,0.10);color:var(--good);
+  .ov-remain-pill{
+    font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:700;
+    color:var(--text-dim);background:var(--panel);border:1px solid var(--line);
+    border-radius:99px;padding:3px 10px;white-space:nowrap;
   }
+  .ov-remain-pill.good{color:var(--good);background:rgba(74,222,128,0.12);border-color:rgba(74,222,128,0.35);}
 
   /* --- Catatan Kegiatan Menunggu Eviden (Drafts) & Sinkron JSON --- */
   .btn-draft-add{
@@ -1515,7 +1679,7 @@
   .sticky-ctx-bar.visible{transform:translateY(0);opacity:1;pointer-events:auto;}
   body.view-guide .sticky-ctx-bar, body.view-bridge .sticky-ctx-bar, body.view-analytics .sticky-ctx-bar{display:none;}
   .scb-inner{
-    max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   }
   .scb-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
   .scb-pill{
@@ -1540,7 +1704,7 @@
   <div class="scb-inner">
     <div class="scb-meta">
       <span class="scb-pill" id="scbDate">📅 —</span>
-      <span class="scb-pill" id="scbFolder">📂 Folder default</span>
+      <span class="scb-pill" id="scbFolder" role="button" tabindex="0" title="Klik untuk membuka pengaturan lokasi folder" style="cursor:pointer;">📂 Folder default</span>
       <span class="scb-pill good" id="scbProgress" style="display:none;">0 / 100 poin</span>
     </div>
     <div class="scb-actions">
@@ -1550,48 +1714,6 @@
     </div>
   </div>
 </div>
-
-<nav class="floating-nav" id="floatingNav" aria-label="Navigasi cepat panel">
-  <div class="fnav-title">Panel</div>
-  <button type="button" class="fnav-btn active" data-target="panelOverview" title="Panel 1: Ringkasan Progres Bulan Ini">
-    <span class="fnav-icon">📈</span>
-    <span class="fnav-label">Ringkasan</span>
-  </button>
-  <button type="button" class="fnav-btn" data-target="panelLokasi" title="Panel 2: Lokasi & Bulan Aktif">
-    <span class="fnav-icon">📂</span>
-    <span class="fnav-label">Lokasi</span>
-  </button>
-  <button type="button" class="fnav-btn" data-target="panelAmbil" title="Panel 3: Ambil Bukti">
-    <span class="fnav-icon">📸</span>
-    <span class="fnav-label">Ambil</span>
-  </button>
-  <button type="button" class="fnav-btn" data-target="panelDaftar" title="Panel 4: Daftar Bukti Dukung">
-    <span class="fnav-icon">📑</span>
-    <span class="fnav-label">Bukti</span>
-  </button>
-  <button type="button" class="fnav-btn" data-target="panelArsip" id="fnavArsip" title="Panel 5: Arsip, Target & Kalender Folder">
-    <span class="fnav-icon">🗂️</span>
-    <span class="fnav-label">Arsip</span>
-  </button>
-  <div class="fnav-sep"></div>
-  <a class="fnav-btn" href="#analitik" title="Dashboard Analitik Tahunan (12 Bulan)">
-    <span class="fnav-icon">📊</span>
-    <span class="fnav-label">Analitik</span>
-  </a>
-  <a class="fnav-btn" href="#bridge" title="Unduh & Pasang Ekstensi ESA Pamomong Bridge">
-    <span class="fnav-icon">🧩</span>
-    <span class="fnav-label">Bridge</span>
-  </a>
-  <a class="fnav-btn" href="#panduan" title="Tata Cara Penggunaan ESA">
-    <span class="fnav-icon">📖</span>
-    <span class="fnav-label">Panduan</span>
-  </a>
-  <div class="fnav-sep"></div>
-  <button type="button" class="fnav-btn btn-theme-toggle" id="btnThemeToggle" title="Ganti tema Terang / Gelap" aria-label="Ganti tema Terang atau Gelap">
-    <span class="fnav-icon">☀️</span>
-    <span class="fnav-label">Terang</span>
-  </button>
-</nav>
 
 <div class="wrap">
 
@@ -1625,92 +1747,114 @@
         </div>
       </div>
       <div class="header-actions">
+        <nav class="hdr-nav" aria-label="Menu halaman ESA">
+          <a class="hdr-nav-link" href="#analitik" title="Dashboard Analitik Tahunan (12 Bulan)">📊 Analitik</a>
+          <a class="hdr-nav-link" href="#bridge" title="Unduh & Pasang Ekstensi ESA Pamomong Bridge">🧩 Bridge</a>
+          <a class="hdr-nav-link" href="#panduan" title="Tata Cara Penggunaan ESA">📖 Panduan</a>
+        </nav>
         <div class="visit-stats" id="visitStats" style="margin-top:0;"></div>
+        <button type="button" class="theme-icon-btn settings-icon-btn" id="btnFolderSettings" title="Pengaturan Lokasi Folder" aria-label="Pengaturan Lokasi Folder" aria-haspopup="dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span class="hdr-status-dot" id="hdrFolderDot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="theme-icon-btn btn-theme-toggle" id="btnThemeToggle" title="Ganti tema Terang / Gelap" aria-label="Ganti tema Terang atau Gelap" aria-pressed="false"></button>
       </div>
     </div>
   </header>
 
+  <div class="workspace-layout">
+    <aside class="workspace-aside" aria-label="Kalender dan pemilihan tanggal">
+      <div class="panel cal-sidebar-panel" id="panelCalendarSidebar">
+        <div class="cal-side-head">
+          <div class="panel-title">📅 Kalender Eviden</div>
+          <div class="cal-side-head-actions">
+            <button type="button" class="preset-btn" id="btnToday">Hari ini</button>
+            <button type="button" class="preset-btn" id="btnToggleCalendar" aria-expanded="true">Sembunyikan</button>
+          </div>
+        </div>
+
+        <div class="cal-month-nav">
+          <button type="button" class="cal-nav-btn" id="btnCalPrevMonth" title="Bulan sebelumnya" aria-label="Bulan sebelumnya">‹</button>
+          <button type="button" class="cal-month-btn" id="calMonthTitle" aria-expanded="false" aria-controls="monthBarWrap" title="Klik untuk memilih bulan lain">
+            <span id="calMonthTitleText">Kalender</span>
+            <span class="cal-month-caret" aria-hidden="true">▾</span>
+          </button>
+          <button type="button" class="cal-nav-btn" id="btnCalNextMonth" title="Bulan berikutnya" aria-label="Bulan berikutnya">›</button>
+        </div>
+
+        <div id="monthBarWrap" class="cal-month-picker" style="display:none;">
+          <div class="month-bar cal-month-grid" id="monthBar" role="tablist" aria-label="Pilih bulan"></div>
+        </div>
+
+        <input type="date" id="dateInput" aria-label="Tanggal kegiatan" hidden>
+
+        <div id="calBody">
+          <div class="cal-grid" id="calGrid"></div>
+
+          <div class="cal-legend">
+            <span><i class="cal-swatch sw-picked"></i>Dipilih</span>
+            <span><i class="cal-swatch sw-ev"></i>Ada eviden</span>
+            <span><i class="cal-swatch sw-draft"></i>Draft</span>
+            <span><i class="cal-swatch sw-today"></i>Hari ini</span>
+          </div>
+
+          <div class="cal-selected-bar" id="calSelectedBar" style="display:none;">
+            <span id="calSelectedText"></span>
+            <button type="button" class="preset-btn" id="btnCalFilterDay" style="display:none;">Filter Arsip Tgl Ini</button>
+          </div>
+
+          <div class="cal-missing-bar" id="calMissingBar" style="display:none;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace-main">
+
   <div class="panel" id="panelOverview">
     <div class="panel-head-row">
       <div class="panel-title"><span class="n">1</span>Ringkasan Progres · <span id="ovMonthTitle">Bulan Ini</span></div>
-      <div class="ov-clock-pill" id="liveClockCard" title="Jam &amp; tanggal sistem aktif">
-        <span class="lcc-dot"></span>
-        <span id="lccTime">--:--:-- WIB</span>
-        <span class="cdb-sep">·</span>
-        <span id="lccFullDate">--</span>
+      <div class="ov-head-right">
+        <button type="button" class="ov-folder-pill" id="ovFolderPill" style="display:none;" title="Klik untuk membuka pengaturan lokasi folder"></button>
+        <div class="ov-clock-pill" id="liveClockCard" title="Jam &amp; tanggal sistem aktif">
+          <span class="lcc-dot"></span>
+          <span id="lccTime">--:--:-- WIB</span>
+          <span class="cdb-sep">·</span>
+          <span id="lccFullDate">--</span>
+        </div>
       </div>
     </div>
 
     <div class="ov-empty" id="ovNoFolder">
-      <p><b>Belum ada folder terhubung.</b> Pilih folder induk tahunan agar progres poin, jumlah berkas, dan target bulanan tampil ringkas di sini.</p>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="ov-chip ov-chip-draft" id="ovEmptyDraftsChip" style="display:none;" title="Lihat catatan kegiatan yang menunggu eviden"></button>
+      <p id="ovNoFolderDesc"><b>Belum ada folder terhubung.</b> Pilih folder induk tahunan untuk memantau progres poin dan target bulanan.</p>
+      <div class="ov-empty-actions">
         <button type="button" class="btn btn-primary" id="btnOvConnectFolder">📂 Pilih Folder Induk Tahun</button>
+        <button type="button" class="btn btn-ghost" id="btnOvOpenSettings" style="padding:8px 13px;font-size:13px;">⚙️ Pengaturan</button>
       </div>
     </div>
 
     <div id="ovActive" style="display:none;">
-      <div class="ov-compact">
-        <div class="ov-top-row">
-          <div class="ov-metrics">
-            <span class="ov-main-pts accent" id="ovPointsVal">0 / 100 poin</span>
-            <span class="ov-pct-badge" id="ovPctSub">0%</span>
-            <span class="ov-chip" id="ovRemainVal">Kurang 100 poin</span>
-            <span class="ov-chip" id="ovFilesVal">0 berkas · 0 menit</span>
-            <span class="ov-chip" id="ovDaysVal">0 hari aktif</span>
-            <button type="button" class="ov-chip ov-chip-draft" id="ovDraftsVal" style="display:none;" title="Lihat catatan kegiatan yang menunggu eviden"></button>
+      <div class="ov-hero-card">
+        <div class="ov-hero-top">
+          <div class="ov-score-block">
+            <span class="ov-score-label">Capaian Poin</span>
+            <div class="ov-score-line">
+              <span class="ov-hero-num accent" id="ovPointsVal">0</span>
+              <span class="ov-hero-den" id="ovTargetDen">/ 100 poin</span>
+              <span class="ov-pct-badge" id="ovPctSub">0%</span>
+            </div>
           </div>
-          <div class="target-controls">
-            <label for="monthTargetInput">Target:</label>
+          <div class="ov-target-capsule">
+            <label for="monthTargetInput">Target</label>
             <input type="number" id="monthTargetInput" class="target-input" min="1" max="999" step="1" value="100" aria-label="Target poin bulan ini">
-            <button type="button" class="preset-btn" data-target-preset="100" title="Atur target normal 100 poin">100</button>
-            <button type="button" class="preset-btn" data-target-preset="80" title="Atur target khusus Ramadhan 80 poin">80 Ramadhan</button>
+            <span class="ov-target-unit">poin</span>
           </div>
         </div>
-        <div class="ov-bar-row">
-          <div class="target-track" aria-hidden="true"><div class="target-fill" id="monthTargetFill" style="width:0%;"></div></div>
-          <div class="ov-foot-row">
-            <span id="monthTargetStatus">Belum ada poin tercatat pada bulan ini.</span>
-            <div class="ov-foot-links">
-              <button type="button" class="preset-btn" id="btnJumpArsip">Kalender &amp; Arsip ↓</button>
-              <a class="preset-btn" href="#analitik" style="text-decoration:none;">📊 Analitik 12 Bulan →</a>
-            </div>
-          </div>
+        <div class="ov-progress-track" aria-hidden="true">
+          <div class="ov-progress-fill" id="monthTargetFill" style="width:0%;"></div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel" id="panelLokasi">
-    <div class="panel-head-row">
-      <div class="panel-title"><span class="n">2</span>Lokasi Unduhan</div>
-      <button type="button" class="preset-btn" id="btnCollapseLokasi" aria-expanded="true" title="Ringkas atau tampilkan detail struktur bulan">Ringkas</button>
-    </div>
-    <div class="folder-row">
-      <input type="text" id="cloudFolderName" class="cloud-folder" placeholder="Nama folder di cloud" maxlength="80" aria-label="Nama folder di cloud" style="display:none;">
-      <button class="btn btn-ghost" id="btnChooseFolder">📂 Atur Folder Unduhan</button>
-      <button class="btn btn-ghost" id="btnPickNewFolder" style="display:none;">📂 Pilih Folder Baru</button>
-      <span class="folder-label" id="folderLabel">Belum diatur — unduhan akan memakai folder default browser (biasanya langsung tanpa dialog)</span>
-      <button class="btn btn-danger" id="btnClearFolder" style="display:none;">Lepas Folder</button>
-    </div>
-    <p class="hint" id="storageHint"></p>
-
-    <div id="lokasiDetails">
-      <div class="folder-files" id="folderFilesSection" style="display:none;">
-        <div class="folder-org-bar" id="folderOrgBar">
-          <div class="org-mode-group" id="orgModeGroup">
-            <span class="org-mode-label">Struktur folder:</span>
-            <div class="seg-switch" role="radiogroup" aria-label="Struktur folder penyimpanan">
-              <button type="button" class="seg-btn active" id="btnModeYearly" role="radio" aria-checked="true" title="Pilih 1 folder induk tahun, subfolder otomatis 1. Januari s.d. 12. Desember">Folder Induk (Per Bulan)</button>
-              <button type="button" class="seg-btn" id="btnModeFlat" role="radio" aria-checked="false" title="Simpan berkas langsung di folder yang dipilih">Folder Langsung</button>
-            </div>
-          </div>
-          <a class="btn btn-ghost" href="#analitik" style="padding:6px 12px;font-size:12px;text-decoration:none;" title="Buka halaman khusus Dashboard Analitik Tahunan">📊 Dashboard Analitik</a>
-        </div>
-
-        <div id="monthBarWrap" style="display:none;">
-          <div class="month-bar" id="monthBar" role="tablist" aria-label="Pilih subfolder bulan"></div>
-          <div class="month-sub-hint" id="monthSubHint"></div>
+        <div class="ov-hero-foot">
+          <span id="monthTargetStatus">Belum ada poin tercatat pada bulan ini.</span>
+          <span class="ov-remain-pill" id="ovRemainVal">Kurang 100 poin</span>
         </div>
       </div>
     </div>
@@ -1718,7 +1862,7 @@
 
   <div class="panel" id="panelAmbil">
     <div class="panel-head-row">
-      <div class="panel-title"><span class="n">3</span>Ambil Bukti</div>
+      <div class="panel-title"><span class="n">2</span>Ambil Bukti</div>
       <div class="mode-switch" role="radiogroup" aria-label="Pilih jenis bukti">
         <button type="button" class="mode-opt active" data-mode="single" role="radio" aria-checked="true" title="1 screenshot = 1 bukti (JPEG) atau 1 file PDF langsung">
           <span class="mo-ico">🖼️</span><span>Tunggal <small>(JPEG/PDF)</small></span>
@@ -1729,16 +1873,6 @@
       </div>
     </div>
 
-    <div class="capture-date-bar">
-      <label class="cdb-lbl" for="dateInput">📅 Tanggal:</label>
-      <input type="date" id="dateInput" aria-label="Tanggal kegiatan">
-      <button class="btn btn-ghost cdb-today" id="btnToday" type="button">Hari ini</button>
-      <span class="cdb-sep">·</span>
-      <span class="cdb-lbl">No. berikut:</span>
-      <output class="seq-preview cdb-seq" id="seqPreview">—</output>
-      <button type="button" class="preset-btn btn-auto-sort-toggle active" id="btnAutoSortToggle" role="switch" aria-checked="true" title="Otomatis mengurutkan nomor bukti harian berdasarkan jam mulai kegiatan">↕ Urut Jam: Aktif</button>
-      <span class="date-label cdb-note" id="dateLabel"></span>
-    </div>
     <div class="row">
       <button class="btn btn-primary" id="btnUpload">📁 Upload Gambar / PDF</button>
       <button class="btn btn-ghost" id="btnScreenCapture">🖥️ Ambil dari Layar</button>
@@ -1774,7 +1908,7 @@
 
   <div class="panel" id="panelDaftar">
     <div class="panel-head-row">
-      <div class="panel-title"><span class="n">4</span>Daftar Bukti Dukung (<b id="itemCount">0</b>)</div>
+      <div class="panel-title"><span class="n">3</span>Daftar Bukti Dukung (<b id="itemCount">0</b>)</div>
       <div class="panel-head-actions" id="daftarActions" style="display:none;">
         <button type="button" class="btn btn-primary" id="btnSaveAll">💾 Simpan Semua</button>
         <button type="button" class="btn btn-ghost" id="btnClearSaved" style="display:none;">🧹 Bersihkan yg Tersimpan</button>
@@ -1787,34 +1921,8 @@
   </div>
 
   <div class="panel" id="panelArsip" style="display:none;">
-    <div class="panel-title"><span class="n">5</span>Arsip &amp; Kalender Folder</div>
+    <div class="panel-title"><span class="n">4</span>Arsip Folder</div>
     <div id="viewMonthly">
-      <div class="cal-card" id="monthCalendarCard">
-        <div class="cal-head">
-          <div class="cal-title">
-            <span id="calMonthTitle">Kalender Eviden</span>
-            <button type="button" class="preset-btn" id="btnToggleCalendar" aria-expanded="true">Sembunyikan</button>
-          </div>
-          <div class="cal-legend">
-            <span><i class="cal-swatch sw-ev"></i>Sudah ada eviden</span>
-            <span><i class="cal-swatch sw-draft"></i>Menunggu eviden</span>
-            <span><i class="cal-swatch sw-empty"></i>Kosong</span>
-            <span><i class="cal-swatch sw-sel"></i>Filter aktif</span>
-          </div>
-        </div>
-        <div id="calBody">
-          <div class="cal-missing-bar" id="calMissingBar" style="display:none;"></div>
-          <div class="cal-grid" id="calGrid"></div>
-          <div class="cal-selected-bar" id="calSelectedBar" style="display:none;">
-            <span id="calSelectedText"></span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="preset-btn" id="btnCalUseDate">Pakai untuk Tanggal Kegiatan</button>
-              <button type="button" class="preset-btn" id="btnCalClearFilter">Tampilkan Semua Tanggal</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="folder-files-head">
         <span id="folderFilesCount">Isi folder</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -1852,14 +1960,24 @@
     </div>
   </div>
 
+    </div><!-- /.workspace-main -->
+  </div><!-- /.workspace-layout -->
+
 </div>
 
 <main class="guide-page" id="guidePage" aria-label="Panduan penggunaan ESA">
   <div class="guide-toolbar">
-    <a class="btn btn-ghost" id="guideBack" href="#">← Kembali ke ESA</a>
+    <div class="gtb-left">
+      <a class="btn btn-ghost" id="guideBack" href="#">← Kembali ke ESA</a>
+      <nav class="hdr-nav" aria-label="Menu halaman ESA">
+        <a class="hdr-nav-link" href="#analitik">📊 Analitik</a>
+        <a class="hdr-nav-link" href="#bridge">🧩 Bridge</a>
+        <a class="hdr-nav-link active" href="#panduan" aria-current="page">📖 Panduan</a>
+      </nav>
+    </div>
     <div class="bridge-toolbar-right">
-      <button type="button" class="btn btn-ghost btn-theme-toggle" title="Ganti tema Terang / Gelap">☀️ Terang</button>
-      <button type="button" class="btn btn-ghost" id="guidePrint">🖨️ Cetak / simpan PDF</button>
+      <button type="button" class="btn btn-ghost" id="guidePrint">🖨️ Cetak / PDF</button>
+      <button type="button" class="theme-icon-btn btn-theme-toggle" title="Ganti tema Terang / Gelap" aria-label="Ganti tema Terang atau Gelap" aria-pressed="false"></button>
     </div>
   </div>
 
@@ -1882,8 +2000,6 @@
       <button type="button" data-guide-target="g-analitik">Analitik &amp; kalender</button>
       <button type="button" data-guide-target="g-masalah">Masalah umum</button>
       <button type="button" data-guide-target="g-pintasan">Pintasan keyboard</button>
-      <a href="#analitik">Dashboard Analitik →</a>
-      <a href="#bridge">Ekstensi Pamomong →</a>
     </nav>
   </header>
 
@@ -1895,8 +2011,8 @@
       <div class="num">1</div>
       <div>
         <h3>Tentukan folder penyimpanan</h3>
-        <p>Di panel <b>Lokasi Unduhan</b>, klik <span class="ui">📂 Atur Folder Unduhan</span>, pilih folder tempat bukti akan disimpan, lalu setujui izin yang diminta browser (izin mengubah berkas di folder itu).</p>
-        <p>Berhasil jika label berubah hijau menjadi nama folder dan muncul tabel <b>Isi folder</b>. Setelah itu semua berkas langsung masuk ke folder tersebut tanpa dialog <i>Simpan sebagai</i>.</p>
+        <p>Klik tombol ikon pengaturan <span class="ui">⚙️</span> di kanan atas (atau klik <span class="ui">📂 Pilih Folder Induk Tahun</span> di Panel 1), pilih folder tempat bukti akan disimpan, lalu setujui izin yang diminta browser (izin mengubah berkas di folder itu).</p>
+        <p>Berhasil jika status folder berubah hijau dan muncul Panel <b>Arsip Folder</b> di bawah. Setelah itu semua berkas langsung masuk ke folder tersebut tanpa dialog <i>Simpan sebagai</i>.</p>
         <div class="gtip"><b>Saran:</b> buat satu folder induk per tahun (misalnya <i>Bukti Dukung 2026</i>). Pada mode <b>Folder Induk (Per Bulan)</b>, ESA otomatis menata subfolder <i>1. Januari</i> s.d. <i>12. Desember</i>, menampilkan <b>Kalender Eviden</b>, memantau target poin bulanan (default 100 poin, bisa diubah misal 80 poin saat Ramadhan), serta menyajikan <b>Dashboard Analitik Tahunan</b>. Kalau folder induk tersebut berada di dalam <i>Google Drive for desktop</i> atau <i>OneDrive</i> yang tersinkron di komputer, seluruh berkas otomatis ikut ter-upload ke cloud.</div>
         <div class="gwarn"><b>Catatan:</b> browser bisa menolak folder induk tertentu (misalnya Downloads, Documents, atau Desktop langsung). Kalau muncul penolakan, buat subfolder baru di dalamnya dan pilih subfolder itu.</div>
       </div>
@@ -1920,8 +2036,7 @@
       <div class="num">1</div>
       <div>
         <h3>Pilih tanggal kegiatan</h3>
-        <p>Panel <b>Tanggal Kegiatan</b> otomatis terisi hari ini. Untuk bukti hari lain, pilih tanggalnya di kalender; klik <span class="ui">📅 Hari ini</span> untuk kembali ke tanggal hari ini.</p>
-        <p>Kotak <b>Nomor berikutnya (saran)</b> menunjukkan nomor urut yang akan dipakai bukti baru, misalnya <b>25.3</b>. Nomor ini dihitung dari berkas yang sudah ada di folder dan bukti yang sedang disiapkan, jadi tidak akan bentrok.</p>
+        <p>Gunakan panel <b>Kalender Eviden</b> di sebelah kiri (atau di bagian atas pada layar kecil). Tanggal otomatis terisi hari ini dan setiap kotak tanggal menampilkan jumlah poin eviden hari itu; klik tanggal pada kalender untuk memilih tanggal kegiatan sekaligus memfilter tabel arsip.</p>
       </div>
     </div>
 
@@ -1975,7 +2090,7 @@
           <li><b>Jam Mulai</b> dan <b>Jam Selesai</b>: ketik jam dan menit dalam format 24 jam, misalnya <i>8</i> dan <i>0</i> untuk 08:00, atau <i>13</i> dan <i>30</i> untuk 13:30. Tidak ada AM/PM.</li>
           <li><b>Judul kegiatan</b>: tulis sama dengan judul di e-Kinerja, karena akan menjadi bagian nama berkas. Saat mengetik, ESA otomatis menampilkan <b>saran judul kegiatan</b> dari riwayat judul yang pernah kamu simpan di folder maupun sesi sebelumnya (pilih dengan klik atau tombol panah <kbd>↓</kbd>/<kbd>↑</kbd> lalu <kbd>Enter</kbd>).</li>
         </ul>
-        <p><b>Belum punya screenshot atau PDF saat kegiatan baru selesai?</b> Klik <span class="ui">📝 Catat Tanpa Eviden</span> di Panel 3 untuk mencatat tanggal, jam, dan judul terlebih dulu ke daftar <i>Menunggu Eviden</i> (otomatis tersinkron ke berkas <code>_draft-esa.json</code> di folder induk). Nanti tinggal klik <b>Lampirkan</b> pada catatannya untuk langsung memproses bukti menjadi berkas siap simpan.</p>
+        <p><b>Belum punya screenshot atau PDF saat kegiatan baru selesai?</b> Klik <span class="ui">📝 Catat Tanpa Eviden</span> di Panel 2 untuk mencatat tanggal, jam, dan judul terlebih dulu ke daftar <i>Menunggu Eviden</i> (otomatis tersinkron ke berkas <code>_draft-esa.json</code> di folder induk). Nanti tinggal klik <b>Lampirkan</b> pada catatannya untuk langsung memproses bukti menjadi berkas siap simpan.</p>
         <p><b>Durasi</b> dan <b>Poin</b> terhitung otomatis. Aturannya: 60 menit = 1 poin, jadi 90 menit = 1,5 poin dan 45 menit = 0,75 poin. Kotak jam berwarna oranye berarti jam selesai sama dengan atau lebih awal dari jam mulai (periksa lagi). Jika rentang jam bertumpuk dengan bukti lain di tanggal yang sama, ESA menampilkan peringatan kuning <b>deteksi bentrok jam</b> dan tombol simpan dinonaktifkan sampai jam tidak bentrok.</p>
         <div class="gtip"><b>Catatan:</b> karakter yang tidak boleh ada di nama berkas (<code>\ / : * ? " &lt; &gt; |</code> dan <code>·</code>) otomatis diganti tanda <code>-</code>. Jam yang dikosongkan akan tampil sebagai <code>--.--</code> pada nama berkas.</div>
       </div>
@@ -2000,7 +2115,7 @@
       <div class="num">6</div>
       <div>
         <h3>Simpan berkas</h3>
-        <p>Klik <span class="ui">💾 Simpan ke Folder</span> (atau tekan <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) pada satu kartu, atau klik <span class="ui">💾 Simpan Semua</span> di kanan atas Panel 4 untuk menyimpan seluruh antrean sekaligus. Setelah tersimpan, kartu otomatis diringkas menjadi 1 baris bertanda <b>✓ Tersimpan</b> (klik <span class="ui">✏️ Ubah</span> bila perlu membuka ulang) dan bisa dibersihkan dengan <span class="ui">🧹 Bersihkan yg Tersimpan</span>.</p>
+        <p>Klik <span class="ui">💾 Simpan ke Folder</span> (atau tekan <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) pada satu kartu, atau klik <span class="ui">💾 Simpan Semua</span> di kanan atas Panel 3 untuk menyimpan seluruh antrean sekaligus. Setelah tersimpan, kartu otomatis diringkas menjadi 1 baris bertanda <b>✓ Tersimpan</b> (klik <span class="ui">✏️ Ubah</span> bila perlu membuka ulang) dan bisa dibersihkan dengan <span class="ui">🧹 Bersihkan yg Tersimpan</span>.</p>
         <p>Nama berkas dibuat otomatis dengan pola berikut:</p>
         <code class="fname"><span class="f1">25</span>.<span class="f2">2</span> - <span class="f3">08.00-09.30</span> - <span class="f4">Rapat Koordinasi Renja</span>.jpg</code>
         <div class="flegend">
@@ -2019,7 +2134,7 @@
       <div>
         <h3>Unggah ke e-Kinerja</h3>
         <ol>
-          <li>Buka panel <b>Lokasi Unduhan</b> dan cari bukti di tabel <b>Isi folder</b>.</li>
+          <li>Buka panel <b>Arsip Folder</b> di bagian bawah dan cari bukti di tabel <b>Isi folder</b>.</li>
           <li>Klik tombol <span class="ui">⧉</span> di kolom <b>Mulai</b>, <b>Selesai</b>, dan <b>Judul Kegiatan</b> untuk menyalin masing-masing nilainya, lalu tempel pada formulir e-Kinerja.</li>
           <li>Lampirkan berkas JPG dari folder yang sama sebagai bukti dukung.</li>
         </ol>
@@ -2031,7 +2146,7 @@
 
   <section class="gsec" id="g-kelola">
     <h2><span class="gn">C</span>Mengelola berkas yang sudah tersimpan</h2>
-    <p class="gintro">Semua dilakukan dari tabel <b>Isi folder</b> di panel Lokasi Unduhan. Tabel memuat nomor, jam, durasi, poin, judul, dan jenis berkas.</p>
+    <p class="gintro">Semua dilakukan dari tabel <b>Isi folder</b> di panel Arsip Folder. Tabel memuat nomor, jam, durasi, poin, judul, dan jenis berkas.</p>
     <div class="gacts">
       <div><b>🔍 Pratinjau &amp; perbesar</b><br>Klik thumbnail atau tombol 🔍. Geser dengan ‹ › atau tombol panah, tutup dengan <kbd>Esc</kbd>. Pratinjau mengikuti filter tanggal yang aktif.</div>
       <div><b>Filter tanggal</b><br>Pilih tanggal pada menu <span class="ui">Semua Tanggal</span> untuk menampilkan satu hari saja. Total durasi dan poin di bawah tabel mengikuti filter.</div>
@@ -2053,16 +2168,16 @@
       <div class="num">1</div>
       <div>
         <h3>Struktur folder induk tahunan</h3>
-        <p>Cukup pilih <b>1 folder induk per tahun</b> (misalnya <i>Bukti Dukung 2026</i>). ESA menyediakan 12 tombol bulan di Panel 2 dan otomatis membuat subfolder berurutan saat kamu menyimpan bukti pertama di bulan tersebut: <code>1. Januari</code>, <code>2. Februari</code>, sampai <code>12. Desember</code>.</p>
-        <p>Jika masih ingin memakai satu folder bulanan datar seperti versi sebelumnya, klik <span class="ui">Folder Langsung</span> pada bilah struktur folder.</p>
+        <p>Cukup pilih <b>1 folder induk per tahun</b> (misalnya <i>Bukti Dukung 2026</i>). Klik judul bulan pada <b>Kalender Eviden</b> untuk membuka pemilih cepat 12 bulan, dan ESA otomatis membuat subfolder berurutan saat kamu menyimpan bukti pertama di bulan tersebut: <code>1. Januari</code>, <code>2. Februari</code>, sampai <code>12. Desember</code>.</p>
+        <p>Jika masih ingin memakai satu folder bulanan datar seperti versi sebelumnya, buka pengaturan folder (<span class="ui">⚙️</span>) lalu klik <span class="ui">Folder Langsung</span>.</p>
       </div>
     </div>
 
     <div class="gstep">
       <div class="num">2</div>
       <div>
-        <h3>Target poin bulanan (default 100, Ramadhan 80)</h3>
-        <p>Di atas kalender terdapat bar progres capaian poin bulan aktif. Nilai bawaannya <b>100 poin</b> per bulan, dan bisa diubah per bulan langsung pada kolom target atau tombol cepat <span class="ui">100 (Normal)</span> dan <span class="ui">80 (Ramadhan)</span>. Pengaturan target tersimpan otomatis di perangkatmu.</p>
+        <h3>Target poin bulanan (default 100)</h3>
+        <p>Di Panel 1 terdapat ringkasan progres capaian poin bulan aktif beserta kolom input target. Nilai bawaannya <b>100 poin</b> per bulan dan dapat diubah langsung lewat kolom input target per bulan (misalnya menjadi 80 saat Ramadhan). Pengaturan target tersimpan otomatis di perangkatmu.</p>
       </div>
     </div>
 
@@ -2082,7 +2197,7 @@
         <p>Panel 1 langsung menampilkan ringkasan progres capaian poin, jumlah berkas, sisa target, dan hari aktif bulan berjalan, sedangkan menu <span class="ui">📊 Analitik</span> di panel samping menampilkan perbandingan 12 bulan lengkap:</p>
         <ul>
           <li><b>Ringkasan tahunan &amp; grafik 12 bulan:</b> membandingkan total poin, jumlah berkas, dan hari aktif terhadap target masing-masing bulan (misalnya 80 poin di bulan Ramadhan dan 100 poin di bulan biasa). Klik batang bulan untuk kembali ke kalender bulan tersebut, atau simpan Excel lewat <span class="ui">📊 Export Excel Tahunan</span>.</li>
-          <li><b>Tema Terang / Gelap &amp; Bar Konteks:</b> gunakan tombol <span class="ui">☀️ Terang</span> / <span class="ui">🌙 Gelap</span> di panel samping (atau bilah atas halaman Panduan/Analitik), dan tombol <span class="ui">Ringkas</span> di Panel 2 agar layar fokus pada area ambil bukti.</li>
+          <li><b>Tema Terang / Gelap &amp; Pengaturan Folder:</b> gunakan tombol ikon Bulan/Matahari untuk ganti tema dan ikon gerigi <span class="ui">⚙️</span> (atau pill folder di Panel 1) untuk mengatur lokasi folder penyimpanan.</li>
         </ul>
       </div>
     </div>
@@ -2164,12 +2279,18 @@
 
 <main class="analytics-page" id="analyticsPage" aria-label="Dashboard Analitik Tahunan ESA">
   <div class="guide-toolbar">
-    <a class="btn btn-ghost" href="#">← Kembali ke ESA</a>
+    <div class="gtb-left">
+      <a class="btn btn-ghost" href="#">← Kembali ke ESA</a>
+      <nav class="hdr-nav" aria-label="Menu halaman ESA">
+        <a class="hdr-nav-link active" href="#analitik" aria-current="page">📊 Analitik</a>
+        <a class="hdr-nav-link" href="#bridge">🧩 Bridge</a>
+        <a class="hdr-nav-link" href="#panduan">📖 Panduan</a>
+      </nav>
+    </div>
     <div class="bridge-toolbar-right">
-      <button type="button" class="btn btn-ghost" id="btnRefreshAnalytics">🔄 Pindai Ulang 12 Bulan</button>
-      <button type="button" class="btn btn-primary" id="btnExportYearExcel">📊 Export Excel Tahunan</button>
-      <button type="button" class="btn btn-ghost btn-theme-toggle" title="Ganti tema Terang / Gelap">☀️ Terang</button>
-      <a class="btn btn-ghost" href="#panduan">📖 Panduan</a>
+      <button type="button" class="btn btn-ghost" id="btnRefreshAnalytics">🔄 Pindai Ulang</button>
+      <button type="button" class="btn btn-primary" id="btnExportYearExcel">📊 Export Excel</button>
+      <button type="button" class="theme-icon-btn btn-theme-toggle" title="Ganti tema Terang / Gelap" aria-label="Ganti tema Terang atau Gelap" aria-pressed="false"></button>
     </div>
   </div>
 
@@ -2179,7 +2300,7 @@
     <p class="guide-lead">Ringkasan capaian poin, jumlah bukti dukung, dan hari aktif dari 12 subfolder bulan (1. Januari s.d. 12. Desember) yang dihitung langsung di browser dari folder induk tahunanmu.</p>
     <div class="ana-page-meta">
       <span class="ana-folder-chip" id="anaFolderChip">Folder induk belum dipilih</span>
-      <button type="button" class="btn btn-ghost" id="btnAnaConnectFolder" style="padding:6px 12px;font-size:12px;">📂 Pilih / Aktifkan Folder</button>
+      <button type="button" class="btn btn-ghost" id="btnAnaConnectFolder">📂 Pilih / Aktifkan Folder</button>
     </div>
   </header>
 
@@ -2190,11 +2311,17 @@
 
 <main class="bridge-page" id="bridgePage" aria-label="Ekstensi ESA Pamomong Bridge">
   <div class="guide-toolbar">
-    <a class="btn btn-ghost" href="#">← Kembali ke ESA</a>
+    <div class="gtb-left">
+      <a class="btn btn-ghost" href="#">← Kembali ke ESA</a>
+      <nav class="hdr-nav" aria-label="Menu halaman ESA">
+        <a class="hdr-nav-link" href="#analitik">📊 Analitik</a>
+        <a class="hdr-nav-link active" href="#bridge" aria-current="page">🧩 Bridge</a>
+        <a class="hdr-nav-link" href="#panduan">📖 Panduan</a>
+      </nav>
+    </div>
     <div class="bridge-toolbar-right">
-      <button type="button" class="btn btn-ghost btn-theme-toggle" title="Ganti tema Terang / Gelap">☀️ Terang</button>
-      <a class="btn btn-ghost" href="#panduan">📖 Panduan ESA</a>
-      <button type="button" class="btn btn-ghost" id="bridgePrint">🖨️ Cetak / simpan PDF</button>
+      <button type="button" class="btn btn-ghost" id="bridgePrint">🖨️ Cetak / PDF</button>
+      <button type="button" class="theme-icon-btn btn-theme-toggle" title="Ganti tema Terang / Gelap" aria-label="Ganti tema Terang atau Gelap" aria-pressed="false"></button>
     </div>
   </div>
 
@@ -2355,6 +2482,47 @@
 
 <!-- floating footer removed -->
 
+<div class="modal-backdrop" id="folderSettingsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="folderSettingsTitle">
+  <div class="modal-card settings-modal-card">
+    <div class="modal-header">
+      <div class="modal-icon-box"><span>📂</span></div>
+      <div class="modal-titles">
+        <h3 class="modal-title" id="folderSettingsTitle">Pengaturan Lokasi Folder</h3>
+        <p class="modal-desc">Atur folder penyimpanan bukti dukung dan struktur folder tahunan di komputer.</p>
+      </div>
+      <button type="button" class="settings-close-btn" id="btnCloseFolderSettings" aria-label="Tutup pengaturan folder">✕</button>
+    </div>
+
+    <div class="settings-section">
+      <span class="folder-label" id="folderLabel">Belum diatur — unduhan akan memakai folder default browser (biasanya langsung tanpa dialog)</span>
+      <div class="folder-row">
+        <input type="text" id="cloudFolderName" class="cloud-folder" placeholder="Nama folder di cloud" maxlength="80" aria-label="Nama folder di cloud" style="display:none;">
+        <button class="btn btn-primary" id="btnChooseFolder">📂 Atur Folder Unduhan</button>
+        <button class="btn btn-ghost" id="btnPickNewFolder" style="display:none;">📂 Pilih Folder Baru</button>
+        <button class="btn btn-danger" id="btnClearFolder" style="display:none;">Lepas Folder</button>
+      </div>
+      <p class="hint" id="storageHint"></p>
+    </div>
+
+    <div class="settings-section" id="folderFilesSection" style="display:none;">
+      <div class="folder-org-bar" id="folderOrgBar">
+        <div class="org-mode-group" id="orgModeGroup">
+          <span class="org-mode-label">Struktur folder:</span>
+          <div class="seg-switch" role="radiogroup" aria-label="Struktur folder penyimpanan">
+            <button type="button" class="seg-btn active" id="btnModeYearly" role="radio" aria-checked="true" title="Pilih 1 folder induk tahun, subfolder otomatis 1. Januari s.d. 12. Desember">Folder Induk (Per Bulan)</button>
+            <button type="button" class="seg-btn" id="btnModeFlat" role="radio" aria-checked="false" title="Simpan berkas langsung di folder yang dipilih">Folder Langsung</button>
+          </div>
+        </div>
+      </div>
+      <div class="month-sub-hint" id="monthSubHint"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="btnDoneFolderSettings">Selesai</button>
+    </div>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Pratinjau bukti dukung">
   <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup pratinjau">✕</button>
   <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Sebelumnya">‹</button>
@@ -2445,8 +2613,15 @@ const scbProgress = document.getElementById('scbProgress');
 const scbCount = document.getElementById('scbCount');
 const scbArsipBtn = document.getElementById('scbArsipBtn');
 const globalDropOverlay = document.getElementById('globalDropOverlay');
-const btnCollapseLokasi = document.getElementById('btnCollapseLokasi');
-const lokasiDetails = document.getElementById('lokasiDetails');
+const btnFolderSettings = document.getElementById('btnFolderSettings');
+const hdrFolderDot = document.getElementById('hdrFolderDot');
+const folderSettingsModal = document.getElementById('folderSettingsModal');
+const btnCloseFolderSettings = document.getElementById('btnCloseFolderSettings');
+const btnDoneFolderSettings = document.getElementById('btnDoneFolderSettings');
+const ovFolderPill = document.getElementById('ovFolderPill');
+const ovNoFolderDesc = document.getElementById('ovNoFolderDesc');
+const btnOvOpenSettings = document.getElementById('btnOvOpenSettings');
+const calMonthTitleText = document.getElementById('calMonthTitleText');
 const folderSearchInput = document.getElementById('folderSearchInput');
 const btnClearSearch = document.getElementById('btnClearSearch');
 const btnClearFolderFilters = document.getElementById('btnClearFolderFilters');
@@ -2455,14 +2630,11 @@ const calMissingBar = document.getElementById('calMissingBar');
 const ovNoFolder = document.getElementById('ovNoFolder');
 const ovActive = document.getElementById('ovActive');
 const btnOvConnectFolder = document.getElementById('btnOvConnectFolder');
-const ovEmptyDraftsChip = document.getElementById('ovEmptyDraftsChip');
 const ovMonthTitle = document.getElementById('ovMonthTitle');
 const ovPointsVal = document.getElementById('ovPointsVal');
+const ovTargetDen = document.getElementById('ovTargetDen');
 const ovPctSub = document.getElementById('ovPctSub');
 const ovRemainVal = document.getElementById('ovRemainVal');
-const ovFilesVal = document.getElementById('ovFilesVal');
-const ovDaysVal = document.getElementById('ovDaysVal');
-const ovDraftsVal = document.getElementById('ovDraftsVal');
 const btnAutoSortToggle = document.getElementById('btnAutoSortToggle');
 const btnResequenceFolder = document.getElementById('btnResequenceFolder');
 const btnAddDraft = document.getElementById('btnAddDraft');
@@ -2471,6 +2643,8 @@ const draftsSection = document.getElementById('draftsSection');
 
 // --- Tampilan 1: Sakelar Tema Terang / Gelap ---
 const THEME_KEY = 'esa-theme';
+const THEME_ICON_SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+const THEME_ICON_MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 function getCurrentTheme(){
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 }
@@ -2481,11 +2655,8 @@ function applyTheme(theme, persist = true){
     try{ localStorage.setItem(THEME_KEY, next); } catch(e){ /* abaikan */ }
   }
   document.querySelectorAll('.btn-theme-toggle').forEach(btn => {
-    const iconEl = btn.querySelector('.fnav-icon');
-    const lblEl = btn.querySelector('.fnav-label');
-    if(iconEl && lblEl){
-      iconEl.textContent = next === 'light' ? '🌙' : '☀️';
-      lblEl.textContent = next === 'light' ? 'Gelap' : 'Terang';
+    if(btn.classList.contains('theme-icon-btn')){
+      btn.innerHTML = next === 'light' ? THEME_ICON_MOON : THEME_ICON_SUN;
     } else {
       btn.textContent = next === 'light' ? '🌙 Gelap' : '☀️ Terang';
     }
@@ -2500,24 +2671,48 @@ document.querySelectorAll('.btn-theme-toggle').forEach(btn => {
   });
 });
 
-// --- Tampilan 4: Panel Lokasi Ringkas & Sticky Context Bar ---
-const LOKASI_COLLAPSE_KEY = 'esa-lokasi-collapsed';
-let lokasiCollapsed = false;
-function applyLokasiCollapsed(collapsed, persist = true){
-  lokasiCollapsed = !!collapsed;
-  if(lokasiDetails) lokasiDetails.style.display = lokasiCollapsed ? 'none' : '';
-  if(btnCollapseLokasi){
-    btnCollapseLokasi.textContent = lokasiCollapsed ? 'Tampilkan' : 'Ringkas';
-    btnCollapseLokasi.setAttribute('aria-expanded', lokasiCollapsed ? 'false' : 'true');
-  }
-  if(persist){
-    try{ localStorage.setItem(LOKASI_COLLAPSE_KEY, lokasiCollapsed ? '1' : '0'); } catch(e){ /* abaikan */ }
-  }
+// --- Pengaturan Lokasi Folder Modal & Sticky Context Bar ---
+function openFolderSettings(){
+  if(!folderSettingsModal) return;
+  renderStorageUI();
+  folderSettingsModal.classList.add('open');
+  folderSettingsModal.setAttribute('aria-hidden', 'false');
 }
-try{ applyLokasiCollapsed(localStorage.getItem(LOKASI_COLLAPSE_KEY) === '1', false); } catch(e){}
-if(btnCollapseLokasi){
-  btnCollapseLokasi.addEventListener('click', () => applyLokasiCollapsed(!lokasiCollapsed));
+function closeFolderSettings(){
+  if(!folderSettingsModal) return;
+  folderSettingsModal.classList.remove('open');
+  folderSettingsModal.setAttribute('aria-hidden', 'true');
 }
+if(btnFolderSettings) btnFolderSettings.addEventListener('click', openFolderSettings);
+if(btnOvOpenSettings) btnOvOpenSettings.addEventListener('click', openFolderSettings);
+if(btnCloseFolderSettings) btnCloseFolderSettings.addEventListener('click', closeFolderSettings);
+if(btnDoneFolderSettings) btnDoneFolderSettings.addEventListener('click', closeFolderSettings);
+if(folderSettingsModal){
+  folderSettingsModal.addEventListener('click', e => {
+    if(e.target === folderSettingsModal) closeFolderSettings();
+  });
+}
+if(ovFolderPill){
+  ovFolderPill.addEventListener('click', () => {
+    if(!storage && pendingStorage) chooseLocalFolder();
+    else openFolderSettings();
+  });
+}
+if(scbFolder){
+  scbFolder.addEventListener('click', openFolderSettings);
+  scbFolder.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openFolderSettings(); }
+  });
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    const msgDlg = document.getElementById('modalDialog');
+    if(folderSettingsModal && folderSettingsModal.classList.contains('open') && !(msgDlg && msgDlg.classList.contains('open'))){
+      e.preventDefault();
+      closeFolderSettings();
+    }
+  }
+});
 
 let esaReady = false;
 function updateStickyContextBar(){
@@ -2563,11 +2758,12 @@ function syncStickyBarVisibility(){
   const isStandalone = document.body.classList.contains('view-guide') ||
     document.body.classList.contains('view-bridge') ||
     document.body.classList.contains('view-analytics');
-  const pLokasi = document.getElementById('panelLokasi');
-  const threshold = pLokasi ? (pLokasi.offsetTop + pLokasi.offsetHeight - 40) : 380;
+  const pOv = document.getElementById('panelOverview');
+  const threshold = pOv ? (pOv.offsetTop + pOv.offsetHeight - 40) : 300;
   const show = !isStandalone && window.scrollY > threshold;
   stickyContextBar.classList.toggle('visible', show);
   stickyContextBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+  document.body.classList.toggle('sticky-bar-on', show);
 }
 document.querySelectorAll('[data-scb-target]').forEach(btn => {
   btn.addEventListener('click', () => focusPanel(btn.dataset.scbTarget));
@@ -2786,11 +2982,15 @@ function getMaxSeqForDay(day){
 
 function updateSeqPreview(){
   const day = selectedDay();
-  if(day === null){ seqPreview.textContent = '—'; updateStickyContextBar(); return; }
-  const nextSeq = autoSortSeq
-    ? `${folderFilesCache.filter(f => f.day === day).length + entries.filter(e => !e.savedToFolder && e.day === day).length + 1}`
-    : `${getMaxSeqForDay(day) + 1}`;
-  seqPreview.textContent = autoSortSeq ? `${day}.${nextSeq} (auto)` : `${day}.${nextSeq}`;
+  if(seqPreview){
+    if(day === null){ seqPreview.textContent = '—'; }
+    else {
+      const nextSeq = autoSortSeq
+        ? `${folderFilesCache.filter(f => f.day === day).length + entries.filter(e => !e.savedToFolder && e.day === day).length + 1}`
+        : `${getMaxSeqForDay(day) + 1}`;
+      seqPreview.textContent = autoSortSeq ? `${day}.${nextSeq} (auto)` : `${day}.${nextSeq}`;
+    }
+  }
   updateStickyContextBar();
 }
 const dateLabel = document.getElementById('dateLabel');
@@ -2799,17 +2999,26 @@ let dateManual = false; // true bila pengguna memilih tanggal selain hari ini se
 
 function updateDateLabel(){
   const v = dateInput.value;
-  if(!v){ dateLabel.textContent = 'Pilih tanggal kegiatan'; updateStickyContextBar(); return; }
-  const [y, m, d] = v.split('-').map(Number);
-  const label = new Date(y, m - 1, d).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  dateLabel.textContent = (v === todayStr() ? 'Hari ini · ' : '') + label;
+  if(dateLabel){
+    if(!v){ dateLabel.textContent = 'Pilih tanggal kegiatan'; }
+    else {
+      const [y, m, d] = v.split('-').map(Number);
+      const label = new Date(y, m - 1, d).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      dateLabel.textContent = (v === todayStr() ? 'Hari ini · ' : '') + label;
+    }
+  }
   updateStickyContextBar();
 }
 function setToday(){
   dateInput.value = todayStr();
   dateManual = false;
+  dateFilter = '';
+  if(typeof folderDateFilter !== 'undefined' && folderDateFilter) folderDateFilter.value = '';
   updateDateLabel();
   if(typeof syncPeriodFromDateInput === 'function') syncPeriodFromDateInput();
+  if(typeof renderFolderTable === 'function' && storage) renderFolderTable();
+  if(typeof updateFolderFilesSummaryUI === 'function' && storage) updateFolderFilesSummaryUI();
+  if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
   updateSeqPreview();
 }
 // Kalau halaman dibiarkan terbuka lintas hari dan tanggal belum diubah manual, ikut berganti ke hari ini
@@ -2820,6 +3029,7 @@ dateInput.addEventListener('change', () => {
   dateManual = dateInput.value !== todayStr();
   updateDateLabel();
   if(typeof syncPeriodFromDateInput === 'function') syncPeriodFromDateInput();
+  if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
   updateSeqPreview();
 });
 btnToday.addEventListener('click', setToday);
@@ -4327,6 +4537,7 @@ btnClearFolder.addEventListener('click', async () => {
   if(typeof syncQuickFilterButtons === 'function') syncQuickFilterButtons();
   if(btnClearFolderFilters) btnClearFolderFilters.style.display = 'none';
   updateFolderLabel();
+  if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
   updateSeqPreview();
   try{ await idbDel(FOLDER_KEY); await idbDel(CFG_KEY); } catch(e){ /* abaikan */ }
 });
@@ -4422,7 +4633,37 @@ function renderStorageUI(){
   }
   if(entries.length) renderItems();
   else updateDaftarBatchUI();
+  syncFolderStatusPills();
   updateStickyContextBar();
+}
+function syncFolderStatusPills(){
+  if(hdrFolderDot){
+    hdrFolderDot.className = 'hdr-status-dot' + (storage ? ' is-set' : (pendingStorage ? ' is-pending' : ''));
+  }
+  if(ovFolderPill){
+    if(storage){
+      const subLabel = (storage.id === 'local' && storage.structureMode === 'yearly')
+        ? ` › ${storage.activeSubdirName || canonicalMonthFolderName(activeMonth)}`
+        : '';
+      ovFolderPill.textContent = `📁 ${storage.folderName || storage.title}${subLabel}`;
+      ovFolderPill.className = 'ov-folder-pill is-set';
+      ovFolderPill.title = 'Klik untuk mengatur lokasi folder penyimpanan';
+      ovFolderPill.style.display = 'inline-flex';
+    } else if(pendingStorage){
+      ovFolderPill.textContent = `🔓 Aktifkan: ${pendingStorage.folderName || pendingStorage.title}`;
+      ovFolderPill.className = 'ov-folder-pill is-pending';
+      ovFolderPill.title = 'Klik untuk mengaktifkan kembali folder tersimpan';
+      ovFolderPill.style.display = 'inline-flex';
+    } else {
+      ovFolderPill.style.display = 'none';
+      ovFolderPill.textContent = '';
+    }
+  }
+  if(ovNoFolderDesc){
+    ovNoFolderDesc.innerHTML = pendingStorage
+      ? `Folder tersimpan <b>${escHtml(pendingStorage.folderName || pendingStorage.title)}</b> perlu izin konfirmasi ulang untuk sesi ini.`
+      : '<b>Belum ada folder terhubung.</b> Pilih folder induk tahunan untuk memantau progres poin dan target bulanan.';
+  }
 }
 if(btnOvConnectFolder){
   btnOvConnectFolder.addEventListener('click', () => chooseLocalFolder());
@@ -4617,6 +4858,7 @@ async function refreshFolderFiles(){
     updateFolderFilesSummaryUI();
     if(storage) folderLabel.textContent = storageDescribe(storage);
     if(typeof renderFolderOrgUI === 'function') renderFolderOrgUI();
+    if(typeof syncFolderStatusPills === 'function') syncFolderStatusPills();
     if(typeof renderMonthProgress === 'function') renderMonthProgress();
     if(typeof renderMonthCalendar === 'function') renderMonthCalendar();
     if(typeof recordTitleHistory === 'function'){
@@ -4770,8 +5012,9 @@ const calBody = document.getElementById('calBody');
 const calGrid = document.getElementById('calGrid');
 const calSelectedBar = document.getElementById('calSelectedBar');
 const calSelectedText = document.getElementById('calSelectedText');
-const btnCalUseDate = document.getElementById('btnCalUseDate');
-const btnCalClearFilter = document.getElementById('btnCalClearFilter');
+const btnCalFilterDay = document.getElementById('btnCalFilterDay');
+const btnCalPrevMonth = document.getElementById('btnCalPrevMonth');
+const btnCalNextMonth = document.getElementById('btnCalNextMonth');
 const anaTitle = document.getElementById('anaTitle');
 const anaFolderChip = document.getElementById('anaFolderChip');
 const btnAnaConnectFolder = document.getElementById('btnAnaConnectFolder');
@@ -4783,6 +5026,28 @@ function isLocalYearlyMode(){
   return !!(storage && storage.id === 'local' && storage.structureMode === 'yearly');
 }
 
+let calMonthPickerOpen = false;
+function setCalMonthPickerOpen(open){
+  calMonthPickerOpen = !!open;
+  if(monthBarWrap) monthBarWrap.style.display = calMonthPickerOpen ? 'block' : 'none';
+  if(calMonthTitle){
+    calMonthTitle.classList.toggle('open', calMonthPickerOpen);
+    calMonthTitle.setAttribute('aria-expanded', calMonthPickerOpen ? 'true' : 'false');
+  }
+  if(calMonthPickerOpen) renderMonthBar();
+}
+if(calMonthTitle){
+  calMonthTitle.addEventListener('click', () => setCalMonthPickerOpen(!calMonthPickerOpen));
+}
+document.addEventListener('click', e => {
+  if(!calMonthPickerOpen) return;
+  if(e.target.closest('#monthBarWrap') || e.target.closest('#calMonthTitle')) return;
+  setCalMonthPickerOpen(false);
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && calMonthPickerOpen) setCalMonthPickerOpen(false);
+});
+
 function renderFolderOrgUI(){
   const isLocal = !!(storage && storage.id === 'local');
   orgModeGroup.style.display = isLocal ? 'flex' : 'none';
@@ -4792,13 +5057,14 @@ function renderFolderOrgUI(){
   btnModeFlat.classList.toggle('active', !yearly);
   btnModeFlat.setAttribute('aria-checked', !yearly ? 'true' : 'false');
 
-  monthBarWrap.style.display = yearly ? 'block' : 'none';
-  if(yearly) renderMonthBar();
+  if(monthSubHint) monthSubHint.style.display = yearly ? 'flex' : 'none';
+  renderMonthBar();
+  if(typeof syncFolderStatusPills === 'function') syncFolderStatusPills();
 }
 
 function renderMonthBar(){
-  if(!isLocalYearlyMode()) return;
-  const subMap = storage.subdirMap || new Map();
+  if(!monthBar) return;
+  const subMap = (isLocalYearlyMode() && storage.subdirMap) ? storage.subdirMap : new Map();
   monthBar.innerHTML = MONTH_SHORT_ID.map((shortName, i) => {
     const m = i + 1;
     const isAct = m === activeMonth;
@@ -4807,21 +5073,38 @@ function renderMonthBar(){
     const tgt = getMonthTarget(activeYear, m);
     const hitTarget = cached && cached.points >= tgt;
     const cls = ['month-pill', isAct ? 'active' : '', hasDir ? 'has-dir' : '', hitTarget ? 'hit-target' : ''].filter(Boolean).join(' ');
-    const title = `${canonicalMonthFolderName(m)}${hasDir ? ' (folder tersedia)' : ' (dibuat otomatis saat simpan)'} · Target ${tgt} poin`;
+    const title = `${canonicalMonthFolderName(m)}${isLocalYearlyMode() ? (hasDir ? ' (folder tersedia)' : ' (dibuat otomatis saat simpan)') : ''} · Target ${tgt} poin`;
     return `<button type="button" class="${cls}" data-month="${m}" role="tab" aria-selected="${isAct ? 'true' : 'false'}" title="${escHtml(title)}"><span><span class="mp-num">${m}.</span> ${shortName}</span><span class="mp-dot" aria-hidden="true"></span></button>`;
   }).join('');
 
-  const subName = storage.activeSubdirName || canonicalMonthFolderName(activeMonth);
-  const exists = storage.activeSubdirExists;
-  monthSubHint.innerHTML = exists
-    ? `Subfolder aktif: <code>${escHtml(storage.folderName)} / ${escHtml(subName)}</code>`
-    : `Subfolder <code>${escHtml(subName)}</code> belum ada di komputer. ESA akan membuatnya otomatis saat bukti pertama disimpan.`;
+  if(monthSubHint && isLocalYearlyMode()){
+    const subName = storage.activeSubdirName || canonicalMonthFolderName(activeMonth);
+    const exists = storage.activeSubdirExists;
+    monthSubHint.innerHTML = exists
+      ? `Subfolder aktif: <code>${escHtml(storage.folderName)} / ${escHtml(subName)}</code>`
+      : `Subfolder <code>${escHtml(subName)}</code> belum ada di komputer. ESA akan membuatnya otomatis saat bukti pertama disimpan.`;
+  }
 }
 
-monthBar.addEventListener('click', e => {
+monthBar.addEventListener('click', async e => {
   const btn = e.target.closest('.month-pill[data-month]');
   if(!btn) return;
-  setActiveMonth(Number(btn.dataset.month));
+  const m = Number(btn.dataset.month);
+  setCalMonthPickerOpen(false);
+  if(isLocalYearlyMode()){
+    await setActiveMonth(m);
+  } else {
+    const maxDay = new Date(activeYear, m, 0).getDate();
+    const curDay = Math.min(selectedDay() || 1, maxDay);
+    activeMonth = m;
+    dateInput.value = `${activeYear}-${pad2(m)}-${pad2(curDay)}`;
+    dateManual = dateInput.value !== todayStr();
+    updateDateLabel();
+    renderMonthProgress();
+    renderDrafts();
+    renderMonthCalendar();
+    updateSeqPreview();
+  }
 });
 
 async function setActiveMonth(monthNum, opts = {}){
@@ -4849,7 +5132,7 @@ async function setActiveMonth(monthNum, opts = {}){
   if(comingFromAna){
     location.hash = '';
     setTimeout(() => {
-      const target = document.getElementById('panelArsip') || document.getElementById('panelLokasi');
+      const target = document.getElementById('panelArsip') || document.getElementById('panelOverview');
       if(target && target.style.display !== 'none') target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
   }
@@ -4900,17 +5183,7 @@ function syncPeriodFromDateInput(){
 }
 
 function updateOverviewDraftChips(){
-  const waitingCount = getVisibleDrafts({ year: activeYear, month: activeMonth }).length;
-  const label = `📌 ${waitingCount} menunggu eviden`;
-  if(ovDraftsVal){
-    ovDraftsVal.style.display = waitingCount > 0 ? '' : 'none';
-    ovDraftsVal.textContent = label;
-  }
-  if(ovEmptyDraftsChip){
-    const allWaiting = getVisibleDrafts({ all: true }).length;
-    ovEmptyDraftsChip.style.display = allWaiting > 0 ? '' : 'none';
-    ovEmptyDraftsChip.textContent = `📌 ${allWaiting} menunggu eviden`;
-  }
+  // Ringkasan progres kini berfokus pada poin, progres, dan target bulanan.
 }
 
 function renderMonthProgress(){
@@ -4921,15 +5194,14 @@ function renderMonthProgress(){
   const pctStr = pct.toLocaleString('id-ID', { maximumFractionDigits: 1 });
   const pctClamped = Math.min(100, pct);
   const hit = points >= target;
-  const activeDaySet = new Set(folderFilesCache.map(f => f.day).filter(d => d !== null));
-  const activeDays = activeDaySet.size;
   const monthLabel = `${MONTH_NAMES_ID[activeMonth - 1]} ${activeYear}`;
 
   if(ovMonthTitle) ovMonthTitle.textContent = monthLabel;
   if(ovPointsVal){
-    ovPointsVal.textContent = `${fmtPoint(totalMinutes)} / ${target} poin`;
-    ovPointsVal.className = 'ov-main-pts ' + (hit ? 'good' : 'accent');
+    ovPointsVal.textContent = fmtPoint(totalMinutes);
+    ovPointsVal.className = 'ov-hero-num ' + (hit ? 'good' : 'accent');
   }
+  if(ovTargetDen) ovTargetDen.textContent = `/ ${target} poin`;
   if(ovPctSub){
     ovPctSub.textContent = `${pctStr}%`;
     ovPctSub.className = 'ov-pct-badge' + (hit ? ' good' : '');
@@ -4938,73 +5210,46 @@ function renderMonthProgress(){
     if(hit){
       const extra = (points - target).toLocaleString('id-ID', { maximumFractionDigits: 2 });
       ovRemainVal.textContent = extra === '0' ? 'Target tercapai' : `+${extra} poin`;
-      ovRemainVal.className = 'ov-chip good';
+      ovRemainVal.className = 'ov-remain-pill good';
     } else {
       const sisa = (target - points).toLocaleString('id-ID', { maximumFractionDigits: 2 });
       ovRemainVal.textContent = `Kurang ${sisa} poin`;
-      ovRemainVal.className = 'ov-chip';
+      ovRemainVal.className = 'ov-remain-pill';
     }
   }
-  if(ovFilesVal){
-    const durText = totalMinutes > 0 ? fmtDuration(totalMinutes) : '0 menit';
-    ovFilesVal.textContent = `${folderFilesCache.length} berkas · ${durText}`;
-  }
-  if(ovDaysVal) ovDaysVal.textContent = `${activeDays} hari aktif`;
-  updateOverviewDraftChips();
 
   if(monthTargetInput && document.activeElement !== monthTargetInput){
     monthTargetInput.value = String(target);
   }
-  document.querySelectorAll('.preset-btn[data-target-preset]').forEach(btn => {
-    btn.classList.toggle('active', Number(btn.dataset.targetPreset) === target);
-  });
   if(monthTargetFill){
     monthTargetFill.style.width = `${pctClamped.toFixed(1)}%`;
     monthTargetFill.classList.toggle('done', hit);
   }
 
   if(monthTargetStatus){
-    const now = new Date();
-    const curYm = now.getFullYear() * 12 + (now.getMonth() + 1);
-    const viewYm = activeYear * 12 + activeMonth;
-    const daysInM = new Date(activeYear, activeMonth, 0).getDate();
-    const maxD = viewYm > curYm ? 0 : (viewYm === curYm ? now.getDate() : daysInM);
-    let miss = 0;
-    for(let d = 1; d <= maxD; d++){
-      const dw = new Date(activeYear, activeMonth - 1, d).getDay();
-      if(dw >= 1 && dw <= 5 && !activeDaySet.has(d)) miss++;
-    }
-    const missNote = maxD === 0 ? '' : (miss === 0 ? ' · Semua hari kerja terisi' : ` · ${miss} hari kerja kosong`);
     if(points === 0){
-      monthTargetStatus.textContent = `Belum ada poin tercatat. Target: ${target} poin${missNote}`;
+      monthTargetStatus.textContent = `Belum ada poin tercatat pada bulan ${monthLabel}.`;
     } else if(hit){
       const extra = (points - target).toLocaleString('id-ID', { maximumFractionDigits: 2 });
-      monthTargetStatus.textContent = (extra === '0' ? 'Target bulanan tercapai tepat' : `Target bulanan tercapai (+${extra} poin)`) + missNote;
+      monthTargetStatus.textContent = extra === '0'
+        ? `Target bulanan ${target} poin tercapai tepat.`
+        : `Target bulanan ${target} poin tercapai (+${extra} poin).`;
     } else {
-      const sisa = (target - points).toLocaleString('id-ID', { maximumFractionDigits: 2 });
-      monthTargetStatus.textContent = `Kurang ${sisa} poin lagi untuk mencapai target ${target} poin${missNote}`;
+      monthTargetStatus.textContent = `Progres ${pctStr}% dari target ${target} poin bulan ini.`;
     }
   }
   updateStickyContextBar();
 }
-if(ovDraftsVal) ovDraftsVal.addEventListener('click', () => focusPanel('panelDaftar'));
-if(ovEmptyDraftsChip) ovEmptyDraftsChip.addEventListener('click', () => focusPanel('panelDaftar'));
 
 monthTargetInput.addEventListener('change', () => {
   setMonthTarget(activeYear, activeMonth, monthTargetInput.value);
-});
-document.querySelectorAll('.preset-btn[data-target-preset]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const val = Number(btn.dataset.targetPreset);
-    monthTargetInput.value = String(val);
-    setMonthTarget(activeYear, activeMonth, val);
-  });
 });
 
 function renderMonthCalendar(){
   const year = activeYear;
   const month = activeMonth;
-  calMonthTitle.textContent = `Kalender Eviden · ${MONTH_NAMES_ID[month - 1]} ${year}`;
+  if(calMonthTitleText) calMonthTitleText.textContent = `${MONTH_NAMES_ID[month - 1]} ${year}`;
+  else if(calMonthTitle) calMonthTitle.textContent = `${MONTH_NAMES_ID[month - 1]} ${year}`;
   calBody.style.display = calendarCollapsed ? 'none' : 'block';
   btnToggleCalendar.textContent = calendarCollapsed ? 'Tampilkan' : 'Sembunyikan';
   btnToggleCalendar.setAttribute('aria-expanded', calendarCollapsed ? 'false' : 'true');
@@ -5026,6 +5271,10 @@ function renderMonthCalendar(){
     draftDayMap.set(dr.day, (draftDayMap.get(dr.day) || 0) + 1);
   });
 
+  const pickedYm = getDateInputYearMonth();
+  const pickedDay = selectedDay();
+  const isPickedMonth = pickedYm.year === year && pickedYm.month === month;
+
   const firstDow = new Date(year, month - 1, 1).getDay(); // Minggu = 0 .. Sabtu = 6
   const daysInMonth = new Date(year, month, 0).getDate();
   const now = new Date();
@@ -5043,6 +5292,7 @@ function renderMonthCalendar(){
     const stat = dayMap.get(day);
     const draftCount = draftDayMap.get(day) || 0;
     const isSel = dateFilter === String(day);
+    const isPicked = isPickedMonth && pickedDay === day;
     const isToday = isThisMonth && day === todayDay;
     const cls = [
       'cal-cell',
@@ -5050,27 +5300,29 @@ function renderMonthCalendar(){
       stat ? 'has-ev' : '',
       draftCount > 0 ? 'has-draft' : '',
       isToday ? 'is-today' : '',
+      isPicked ? 'is-picked' : '',
       isSel ? 'selected' : ''
     ].filter(Boolean).join(' ');
     const ptsText = stat
-      ? (stat.minutes > 0 ? `${fmtPoint(stat.minutes)} poin` : `${stat.count} berkas`)
-      : (draftCount > 0 ? `${draftCount} menunggu` : (isWknd ? 'Libur' : 'Kosong'));
+      ? (stat.minutes > 0 ? fmtPoint(stat.minutes) : '0')
+      : (draftCount > 0 ? `📌${draftCount}` : (isWknd ? '·' : ''));
     const badgesHtml = (stat || draftCount > 0)
-      ? `<span class="cal-day-badges">${draftCount > 0 ? `<span class="cal-draft-badge" title="${draftCount} kegiatan menunggu eviden">📌 ${draftCount}</span>` : ''}${stat ? `<span class="cal-day-badge">${stat.count}</span>` : ''}</span>`
+      ? `<span class="cal-day-badges">${draftCount > 0 ? `<span class="cal-draft-badge" title="${draftCount} kegiatan menunggu eviden">${draftCount}</span>` : ''}${stat ? `<span class="cal-day-badge">${stat.count}</span>` : ''}</span>`
       : '';
-    const aria = `Tanggal ${day} ${MONTH_NAMES_ID[month - 1]} ${year}: ${stat ? `${stat.count} eviden, ${fmtPoint(stat.minutes)} poin` : 'belum ada eviden'}${draftCount > 0 ? `, ${draftCount} menunggu eviden` : ''}`;
-    html += `<button type="button" class="${cls}" data-cal-day="${day}" aria-label="${escHtml(aria)}" aria-pressed="${isSel ? 'true' : 'false'}">
+    const detailText = `${stat ? `${stat.count} eviden, ${fmtPoint(stat.minutes)} poin` : 'belum ada eviden'}${draftCount > 0 ? `, ${draftCount} menunggu eviden` : ''}`;
+    const aria = `Tanggal ${day} ${MONTH_NAMES_ID[month - 1]} ${year}: ${detailText}`;
+    html += `<button type="button" class="${cls}" data-cal-day="${day}" title="${escHtml(aria)}" aria-label="${escHtml(aria)}" aria-pressed="${isPicked ? 'true' : 'false'}">
       <span class="cal-day-top"><span>${day}</span>${badgesHtml}</span>
       <span class="cal-day-pts">${escHtml(ptsText)}</span>
     </button>`;
   }
   calGrid.innerHTML = html;
 
-  // Fitur 5: Chip Hari Kerja Kosong (Senin - Jumat yang belum memiliki eviden sampai hari ini / akhir bulan)
+  // Chip Hari Kerja Kosong (hanya relevan bila ada folder tersambung)
   if(calMissingBar){
     const curYm = now.getFullYear() * 12 + (now.getMonth() + 1);
     const viewYm = year * 12 + month;
-    const maxCheckDay = viewYm > curYm ? 0 : (viewYm === curYm ? todayDay : daysInMonth);
+    const maxCheckDay = (!storage || viewYm > curYm) ? 0 : (viewYm === curYm ? todayDay : daysInMonth);
     const missingWorkdays = [];
     for(let d = 1; d <= maxCheckDay; d++){
       const jsDow = new Date(year, month - 1, d).getDay(); // 0=Min .. 6=Sab
@@ -5086,7 +5338,7 @@ function renderMonthCalendar(){
     } else {
       calMissingBar.className = 'cal-missing-bar';
       calMissingBar.style.display = 'flex';
-      const limitChips = missingWorkdays.slice(0, 12);
+      const limitChips = missingWorkdays.slice(0, 8);
       const extraCount = missingWorkdays.length - limitChips.length;
       calMissingBar.innerHTML =
         `<span class="cal-missing-label">⚠️ ${missingWorkdays.length} hari kerja kosong:</span>` +
@@ -5095,15 +5347,20 @@ function renderMonthCalendar(){
     }
   }
 
-  if(dateFilter){
-    const dNum = Number(dateFilter);
-    const stat = dayMap.get(dNum);
-    const dDrafts = draftDayMap.get(dNum) || 0;
+  const infoDay = pickedDay || (dateFilter ? Number(dateFilter) : null);
+  if(infoDay && (isPickedMonth || dateFilter)){
+    const stat = dayMap.get(infoDay);
+    const dDrafts = draftDayMap.get(infoDay) || 0;
     const draftNote = dDrafts > 0 ? ` · 📌 ${dDrafts} menunggu eviden` : '';
+    const isFilteringThis = dateFilter === String(infoDay);
     calSelectedBar.style.display = 'flex';
     calSelectedText.innerHTML = stat
-      ? `Menampilkan <b>Tanggal ${dNum} ${MONTH_NAMES_ID[month - 1]} ${year}</b>: ${stat.count} bukti · ${fmtDuration(stat.minutes)} (${fmtPoint(stat.minutes)} poin)${draftNote}`
-      : `<b>Tanggal ${dNum} ${MONTH_NAMES_ID[month - 1]} ${year}</b> belum memiliki bukti dukung di folder ini${draftNote}.`;
+      ? `<b>Tgl ${infoDay} ${MONTH_SHORT_ID[month - 1]} ${year}</b>: ${stat.count} bukti · ${fmtDuration(stat.minutes)} · <b>${fmtPoint(stat.minutes)}</b>${draftNote}${isFilteringThis ? ' · Filter arsip aktif' : ''}`
+      : `<b>Tgl ${infoDay} ${MONTH_SHORT_ID[month - 1]} ${year}</b>: belum ada bukti di folder${draftNote}${isFilteringThis ? ' · Filter arsip aktif' : ''}`;
+    if(btnCalFilterDay){
+      btnCalFilterDay.style.display = storage ? 'inline-flex' : 'none';
+      btnCalFilterDay.textContent = isFilteringThis ? 'Tampilkan Semua Arsip' : 'Filter Arsip Tgl Ini';
+    }
   } else {
     calSelectedBar.style.display = 'none';
   }
@@ -5114,6 +5371,32 @@ btnToggleCalendar.addEventListener('click', () => {
   renderMonthCalendar();
 });
 
+async function shiftCalendarMonth(delta){
+  let nextMonth = activeMonth + delta;
+  let nextYear = activeYear;
+  if(nextMonth < 1){ nextMonth = 12; nextYear -= 1; }
+  else if(nextMonth > 12){ nextMonth = 1; nextYear += 1; }
+
+  const maxDay = new Date(nextYear, nextMonth, 0).getDate();
+  const nextDay = Math.min(selectedDay() || 1, maxDay);
+  activeYear = nextYear;
+  dateInput.value = `${nextYear}-${pad2(nextMonth)}-${pad2(nextDay)}`;
+  dateManual = dateInput.value !== todayStr();
+  updateDateLabel();
+
+  if(storage && isLocalYearlyMode()){
+    await setActiveMonth(nextMonth, { fromDateInput: true, onlyIfChanged: false });
+  } else {
+    activeMonth = nextMonth;
+    renderMonthProgress();
+    renderDrafts();
+    renderMonthCalendar();
+  }
+  updateSeqPreview();
+}
+if(btnCalPrevMonth) btnCalPrevMonth.addEventListener('click', () => shiftCalendarMonth(-1));
+if(btnCalNextMonth) btnCalNextMonth.addEventListener('click', () => shiftCalendarMonth(1));
+
 if(calMissingBar){
   calMissingBar.addEventListener('click', e => {
     const chip = e.target.closest('.cal-missing-chip[data-missing-day]');
@@ -5122,45 +5405,50 @@ if(calMissingBar){
     if(!day) return;
     dateInput.value = `${activeYear}-${pad2(activeMonth)}-${pad2(day)}`;
     dateManual = dateInput.value !== todayStr();
+    dateFilter = String(day);
+    folderDateFilter.value = Array.from(folderDateFilter.options).some(o => o.value === dateFilter) ? dateFilter : '';
     updateDateLabel();
     updateSeqPreview();
-    showToast(`Tanggal kegiatan diatur ke ${day} ${MONTH_NAMES_ID[activeMonth - 1]} ${activeYear}.`, 'info');
-    focusPanel('panelAmbil');
+    renderFolderTable();
+    updateFolderFilesSummaryUI();
+    renderMonthCalendar();
+    showToast(`Tanggal kegiatan & filter arsip diatur ke ${day} ${MONTH_NAMES_ID[activeMonth - 1]} ${activeYear}.`, 'info');
   });
 }
 
 calGrid.addEventListener('click', e => {
   const btn = e.target.closest('.cal-cell[data-cal-day]');
   if(!btn) return;
-  const day = btn.dataset.calDay;
-  dateFilter = (dateFilter === day) ? '' : day;
-  if(Array.from(folderDateFilter.options).some(o => o.value === dateFilter)){
-    folderDateFilter.value = dateFilter;
-  } else {
-    folderDateFilter.value = '';
-  }
-  renderFolderTable();
-  updateFolderFilesSummaryUI();
-  renderMonthCalendar();
-});
+  const day = Number(btn.dataset.calDay);
+  if(!day) return;
+  const dayStr = String(day);
+  const pickedYm = getDateInputYearMonth();
+  const alreadyPickedAndFiltered = (pickedYm.year === activeYear && pickedYm.month === activeMonth && selectedDay() === day && dateFilter === dayStr);
 
-btnCalClearFilter.addEventListener('click', () => {
-  dateFilter = '';
-  folderDateFilter.value = '';
-  renderFolderTable();
-  updateFolderFilesSummaryUI();
-  renderMonthCalendar();
-});
-
-btnCalUseDate.addEventListener('click', () => {
-  if(!dateFilter) return;
-  const day = Number(dateFilter);
   dateInput.value = `${activeYear}-${pad2(activeMonth)}-${pad2(day)}`;
   dateManual = dateInput.value !== todayStr();
   updateDateLabel();
   updateSeqPreview();
-  document.getElementById('panelAmbil').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  dateFilter = alreadyPickedAndFiltered ? '' : dayStr;
+  folderDateFilter.value = Array.from(folderDateFilter.options).some(o => o.value === dateFilter) ? dateFilter : '';
+  renderFolderTable();
+  updateFolderFilesSummaryUI();
+  renderMonthCalendar();
 });
+
+if(btnCalFilterDay){
+  btnCalFilterDay.addEventListener('click', () => {
+    const d = selectedDay();
+    if(!d) return;
+    const dayStr = String(d);
+    dateFilter = (dateFilter === dayStr) ? '' : dayStr;
+    folderDateFilter.value = Array.from(folderDateFilter.options).some(o => o.value === dateFilter) ? dateFilter : '';
+    renderFolderTable();
+    updateFolderFilesSummaryUI();
+    renderMonthCalendar();
+  });
+}
 
 async function renderYearAnalytics(forceScan = false){
   anaTitle.textContent = `Dashboard Analitik Tahunan · ${activeYear}`;
@@ -5252,19 +5540,41 @@ function renderYearAnalyticsUI(rows){
     return { ...r, target, pct, hit };
   });
 
+  const populatedRows = enriched.filter(r => r.filesCount > 0);
+  const activeMonths = populatedRows.length;
+  const avgPointsMonth = activeMonths > 0 ? (totalPoints / activeMonths) : 0;
+  const avgPointsDay = totalDays > 0 ? (totalPoints / totalDays) : 0;
+  const avgFilesMonth = activeMonths > 0 ? (totalFiles / activeMonths) : 0;
+  const avgDaysMonth = activeMonths > 0 ? (totalDays / activeMonths) : 0;
+  const avgMinutesMonth = activeMonths > 0 ? Math.round(totalMinutes / activeMonths) : 0;
+  const avgTargetMonth = activeMonths > 0
+    ? (populatedRows.reduce((s, r) => s + r.target, 0) / activeMonths)
+    : DEFAULT_MONTH_TARGET;
+  const avgPctMonth = avgTargetMonth > 0 ? (avgPointsMonth / avgTargetMonth) * 100 : 0;
+
+  const fmtAvg = (val, maxDec = 2) => val.toLocaleString('id-ID', { maximumFractionDigits: maxDec });
+  const avgPtsStr = fmtAvg(avgPointsMonth, 2);
+  const avgDayStr = fmtAvg(avgPointsDay, 2);
+
   const maxScale = Math.max(120, ...enriched.map(r => Math.max(r.points, r.target))) * 1.08;
   const yearPct = totalTarget > 0 ? (totalPoints / totalTarget) * 100 : 0;
+  const avgBottom = Math.min(98, (avgPointsMonth / maxScale) * 100);
+  const showAvgLine = activeMonths > 0 && avgPointsMonth > 0;
 
   const barsHtml = enriched.map(r => {
     const fillH = Math.min(100, (r.points / maxScale) * 100);
     const tgtBottom = Math.min(98, (r.target / maxScale) * 100);
     const ptsStr = r.points > 0 ? r.points.toLocaleString('id-ID', { maximumFractionDigits: 1 }) : '0';
     const isAct = r.month === activeMonth;
+    const avgLineHtml = showAvgLine
+      ? `<span class="ana-avg-line" style="bottom:${avgBottom.toFixed(1)}%;" title="Rata-rata ${avgPtsStr} poin/bln"></span>`
+      : '';
     return `<button type="button" class="ana-col${isAct ? ' active' : ''}" data-ana-month="${r.month}" title="${escHtml(r.folderName)}: ${ptsStr} / ${r.target} poin (${r.filesCount} berkas). Klik untuk membuka bulan ini.">
       <span class="ana-col-pts">${ptsStr}</span>
       <span class="ana-bar-stage">
         <span class="ana-bar-fill${r.hit ? ' hit' : ''}" style="height:${fillH.toFixed(1)}%;"></span>
         <span class="ana-target-line" style="bottom:${tgtBottom.toFixed(1)}%;" title="Target ${r.target} poin"></span>
+        ${avgLineHtml}
       </span>
       <span class="ana-col-lbl">${r.shortName}</span>
       <span class="ana-col-tgt">T:${r.target}</span>
@@ -5290,12 +5600,52 @@ function renderYearAnalyticsUI(rows){
     </tr>`;
   }).join('');
 
+  const avgBadgeHtml = activeMonths === 0
+    ? '<span class="ana-badge st-empty">Kosong</span>'
+    : (avgPointsMonth >= avgTargetMonth
+        ? `<span class="ana-badge hit">Tercapai (${fmtAvg(avgPctMonth, 0)}%)</span>`
+        : `<span class="ana-badge prog">${fmtAvg(avgPctMonth, 1)}%</span>`);
+  const totBadgeHtml = totalPoints >= totalTarget
+    ? `<span class="ana-badge hit">Tercapai (${fmtAvg(yearPct, 0)}%)</span>`
+    : (totalFiles > 0
+        ? `<span class="ana-badge prog">${fmtAvg(yearPct, 1)}%</span>`
+        : '<span class="ana-badge st-empty">Kosong</span>');
+
+  const avgRowHtml = `<tr class="ana-row-avg">
+    <td>Rata-rata ${activeMonths > 0 ? `(${activeMonths} bln aktif)` : ''}</td>
+    <td style="color:var(--text-dim);">${totalDays > 0 ? `${avgDayStr} poin / hari aktif` : 'Belum ada bulan terisi'}</td>
+    <td>${fmtAvg(avgFilesMonth, 1)}</td>
+    <td>${fmtAvg(avgDaysMonth, 1)} hari</td>
+    <td>${avgMinutesMonth > 0 ? fmtDuration(avgMinutesMonth) : '0 menit'}</td>
+    <td>${avgPtsStr}</td>
+    <td style="text-align:center;">${fmtAvg(avgTargetMonth, 1)}</td>
+    <td>${avgBadgeHtml}</td>
+    <td style="color:var(--text-faint);">-</td>
+  </tr>`;
+
+  const totalRowHtml = `<tr class="ana-row-total">
+    <td>Total ${activeYear}</td>
+    <td style="color:var(--text-dim);">${escHtml(storage.folderName)}</td>
+    <td>${totalFiles.toLocaleString('id-ID')}</td>
+    <td>${totalDays.toLocaleString('id-ID')} hari</td>
+    <td>${totalMinutes > 0 ? fmtDuration(totalMinutes) : '0 menit'}</td>
+    <td>${fmtAvg(totalPoints, 2)}</td>
+    <td style="text-align:center;">${totalTarget.toLocaleString('id-ID')}</td>
+    <td>${totBadgeHtml}</td>
+    <td style="color:var(--text-faint);">-</td>
+  </tr>`;
+
   anaContent.innerHTML = `
     <div class="ana-kpis">
       <div class="ana-kpi">
         <div class="ana-kpi-lbl">Total Poin Tahun ${activeYear}</div>
         <div class="ana-kpi-val${totalPoints >= totalTarget ? ' good' : ''}">${totalPoints.toLocaleString('id-ID', { maximumFractionDigits: 2 })}</div>
         <div class="ana-kpi-sub">dari target ${totalTarget.toLocaleString('id-ID')} poin (${yearPct.toLocaleString('id-ID', { maximumFractionDigits: 1 })}%)</div>
+      </div>
+      <div class="ana-kpi">
+        <div class="ana-kpi-lbl">Rata-rata Poin / Bulan</div>
+        <div class="ana-kpi-val accent">${avgPtsStr}</div>
+        <div class="ana-kpi-sub">${activeMonths > 0 ? `${activeMonths} bln aktif · ${avgDayStr} poin/hari` : 'belum ada bulan terisi'}</div>
       </div>
       <div class="ana-kpi">
         <div class="ana-kpi-lbl">Bulan Mencapai Target</div>
@@ -5305,18 +5655,24 @@ function renderYearAnalyticsUI(rows){
       <div class="ana-kpi">
         <div class="ana-kpi-lbl">Total Bukti Dukung</div>
         <div class="ana-kpi-val">${totalFiles.toLocaleString('id-ID')}</div>
-        <div class="ana-kpi-sub">${fmtDuration(totalMinutes)} tercatat</div>
+        <div class="ana-kpi-sub">${fmtDuration(totalMinutes)}${activeMonths > 0 ? ` · rata-rata ${fmtAvg(avgFilesMonth, 1)}/bln` : ''}</div>
       </div>
       <div class="ana-kpi">
         <div class="ana-kpi-lbl">Hari Aktif Terisi Eviden</div>
         <div class="ana-kpi-val">${totalDays.toLocaleString('id-ID')} hari</div>
-        <div class="ana-kpi-sub">gabungan 12 subfolder bulan</div>
+        <div class="ana-kpi-sub">${activeMonths > 0 ? `rata-rata ${fmtAvg(avgDaysMonth, 1)} hari/bln aktif` : 'gabungan 12 subfolder bulan'}</div>
       </div>
     </div>
 
     <div class="ana-chart-card">
       <div class="ana-chart-title">Capaian poin bulanan dibanding target (${activeYear})</div>
-      <div class="ana-chart-sub">Garis putus-putus kuning menandai target masing-masing bulan (default 100 poin, bisa diubah misal 80 poin saat Ramadhan). Klik batang bulan untuk membuka folder dan kalendernya.</div>
+      <div class="ana-chart-sub">Klik batang bulan untuk membuka folder dan kalendernya.</div>
+      <div class="ana-chart-legend">
+        <span class="ana-leg-item"><i class="ana-leg-swatch sw-tgt"></i>Target bulan</span>
+        ${showAvgLine ? `<span class="ana-leg-item"><i class="ana-leg-swatch sw-avg"></i>Rata-rata (${avgPtsStr} poin/bln)</span>` : ''}
+        <span class="ana-leg-item"><i class="ana-leg-swatch sw-hit"></i>Target tercapai</span>
+        <span class="ana-leg-item"><i class="ana-leg-swatch sw-prog"></i>Dalam progres</span>
+      </div>
       <div class="ana-chart-scroll"><div class="ana-bars">${barsHtml}</div></div>
     </div>
 
@@ -5328,6 +5684,7 @@ function renderYearAnalyticsUI(rows){
           </tr>
         </thead>
         <tbody>${tableRowsHtml}</tbody>
+        <tfoot>${avgRowHtml}${totalRowHtml}</tfoot>
       </table>
     </div>
   `;
@@ -5361,6 +5718,7 @@ async function exportYearAnalyticsExcel(){
     if(!yearAnalyticsCache) return;
   }
   let sumFiles = 0, sumDays = 0, sumMins = 0, sumPts = 0, sumTgt = 0;
+  let actMonths = 0, actTgtSum = 0;
   const rows = yearAnalyticsCache.map(r => {
     const tgt = getMonthTarget(activeYear, r.month);
     const pct = tgt > 0 ? Number(((r.points / tgt) * 100).toFixed(1)) : 0;
@@ -5370,6 +5728,10 @@ async function exportYearAnalyticsExcel(){
     sumMins += r.totalMinutes;
     sumPts += pts;
     sumTgt += tgt;
+    if(r.filesCount > 0){
+      actMonths += 1;
+      actTgtSum += tgt;
+    }
     return {
       'No.': r.month,
       'Bulan': r.monthName,
@@ -5382,6 +5744,24 @@ async function exportYearAnalyticsExcel(){
       'Capaian (%)': pct,
       'Status': pts >= tgt ? 'Tercapai' : (r.filesCount > 0 ? 'Belum Tercapai' : 'Kosong')
     };
+  });
+  const avgFiles = actMonths > 0 ? Number((sumFiles / actMonths).toFixed(1)) : 0;
+  const avgDays = actMonths > 0 ? Number((sumDays / actMonths).toFixed(1)) : 0;
+  const avgMins = actMonths > 0 ? Math.round(sumMins / actMonths) : 0;
+  const avgPts = actMonths > 0 ? Number((sumPts / actMonths).toFixed(2)) : 0;
+  const avgTgt = actMonths > 0 ? Number((actTgtSum / actMonths).toFixed(1)) : DEFAULT_MONTH_TARGET;
+  const avgPct = avgTgt > 0 ? Number(((avgPts / avgTgt) * 100).toFixed(1)) : 0;
+  rows.push({
+    'No.': '',
+    'Bulan': `Rata-rata (${actMonths} bln aktif)`,
+    'Nama Subfolder': sumDays > 0 ? `${Number((sumPts / sumDays).toFixed(2))} poin / hari aktif` : '-',
+    'Jumlah Bukti': avgFiles,
+    'Hari Aktif': avgDays,
+    'Total Durasi': avgMins > 0 ? fmtDuration(avgMins) : '0 menit',
+    'Total Poin': avgPts,
+    'Target Poin': avgTgt,
+    'Capaian (%)': avgPct,
+    'Status': actMonths === 0 ? 'Kosong' : (avgPts >= avgTgt ? 'Tercapai' : 'Belum Tercapai')
   });
   rows.push({
     'No.': '',
@@ -5474,7 +5854,7 @@ function renderFolderTable(){
         <span class="col-size">${f.size !== null && f.size !== undefined ? fmtSize(f.size) : '—'}</span>
         <span class="col-ext">${f.ext}${f.mismatch ? `<span class="mismatch-badge" title="Nama file .${f.ext} tapi isinya sebenarnya ${f.actualFormat.toUpperCase()}">⚠ ${f.actualFormat.toUpperCase()}</span>` : ''}</span>
         <span class="col-actions">
-          ${f.ext.toLowerCase() === 'pdf' ? '' : `<button class="btn-copy btnCensorFile" data-idx="${idx}" title="Potong, putar 90°, atau sensor gambar" aria-label="Edit atau sensor gambar">✏️</button>`}
+          ${f.ext.toLowerCase() === 'pdf' ? '' : `<button class="btn-copy btnCensorFile" data-idx="${idx}" title="Potong, putar 90°, atau sensor gambar" aria-label="Potong atau sensor gambar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></button>`}
           <button class="btn-copy btnEditFile" data-idx="${idx}" title="Edit detail nama/jam" aria-label="Edit detail file">📝</button>
           <button class="btn-copy btnDeleteFile" data-idx="${idx}" title="Hapus" aria-label="Hapus file">🗑️</button>
         </span>
@@ -6746,28 +7126,61 @@ window.addEventListener('blur', hideGlobalDropOverlay);
 
 btnScreenCapture.addEventListener('click', async () => {
   try{
-    mediaStream = await navigator.mediaDevices.getDisplayMedia({ video: { cursor: 'always' } });
+    const opts = { video: { cursor: 'always' }, audio: false };
+    let controller = null;
+    if(typeof window.CaptureController === 'function'){
+      controller = new window.CaptureController();
+      try{ controller.setFocusBehavior('no-focus-change'); } catch(e){ /* browser menolak pre-focus lock */ }
+      opts.controller = controller;
+    }
+    mediaStream = await navigator.mediaDevices.getDisplayMedia(opts);
+    const [track] = mediaStream.getVideoTracks();
+    if(controller && track){
+      const surface = track.getSettings ? track.getSettings().displaySurface : '';
+      if(surface !== 'monitor'){
+        try{ controller.setFocusBehavior('no-focus-change'); } catch(e){ /* abaikan bila jendela waktu sudah lewat */ }
+      }
+    }
+    if(track){
+      track.addEventListener('ended', stopCapture, { once: true });
+    }
     liveVideo.srcObject = mediaStream;
     await liveVideo.play();
     captureLive.style.display = 'block';
+    try{ window.focus(); } catch(e){ /* abaikan */ }
   } catch(err){
+    if(err && (err.name === 'AbortError' || err.name === 'NotAllowedError')){
+      showToast('Berbagi layar dibatalkan.', 'info');
+      return;
+    }
     alert('Ambil dari Layar tidak tersedia atau ditolak di sini. Gunakan Tempel (Ctrl+V) atau Upload File sebagai gantinya.');
   }
 });
 
 btnGrab.addEventListener('click', () => {
   if(!mediaStream) return;
+  const w = liveVideo.videoWidth;
+  const h = liveVideo.videoHeight;
+  if(!w || !h){
+    showToast('Video layar belum siap diambil. Tunggu sebentar lalu coba lagi.', 'warn');
+    return;
+  }
   const canvas = document.createElement('canvas');
-  canvas.width = liveVideo.videoWidth;
-  canvas.height = liveVideo.videoHeight;
+  canvas.width = w;
+  canvas.height = h;
   canvas.getContext('2d').drawImage(liveVideo, 0, 0);
+  stopCapture();
   canvas.toBlob(blob => { if(blob) addEntry(blob); }, 'image/png');
 });
 
 btnStopCapture.addEventListener('click', stopCapture);
 function stopCapture(){
-  if(mediaStream){ mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-  captureLive.style.display = 'none';
+  if(mediaStream){
+    mediaStream.getTracks().forEach(t => { try{ t.stop(); } catch(e){} });
+    mediaStream = null;
+  }
+  if(liveVideo) liveVideo.srcObject = null;
+  if(captureLive) captureLive.style.display = 'none';
 }
 
 /* batch buttons removed as requested */
@@ -7402,7 +7815,7 @@ document.querySelectorAll('[data-copy-url]').forEach(btn => {
 
 window.addEventListener('scroll', () => {
   syncStickyBarVisibility();
-  const panelIds = ['panelOverview', 'panelLokasi', 'panelAmbil', 'panelDaftar', 'panelArsip'];
+  const panelIds = ['panelOverview', 'panelAmbil', 'panelDaftar', 'panelArsip'];
   let current = '';
   const scrollPos = window.scrollY + 180;
   for(const id of panelIds){
@@ -8276,6 +8689,7 @@ function syncPageView(){
 window.addEventListener('hashchange', syncPageView);
 esaReady = true;
 updateStickyContextBar();
+renderMonthCalendar();
 syncPageView();
 document.querySelectorAll('[data-guide-target]').forEach(btn => {
   btn.addEventListener('click', () => {
