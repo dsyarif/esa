@@ -9,81 +9,78 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <img src="icons/icon48.png" width="28" height="28" alt="" class="brand-icon">
-      <h1>ESA Bridge</h1>
+      <img src="icons/icon48.png" width="26" height="26" alt="" class="brand-icon">
+      <div class="brand-title-group">
+        <h1>ESA Bridge</h1>
+        <span class="brand-ver">v1.1</span>
+      </div>
     </div>
-    <button type="button" id="btnRefreshTab" class="btn btn-ghost btn-sm">
-      Periksa Modal
-    </button>
+    <div class="topbar-actions">
+      <button type="button" id="btnRefreshTab" class="icon-btn" title="Periksa ulang tab dan modal Pamomong" aria-label="Periksa ulang tab dan modal Pamomong">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      </button>
+      <button type="button" id="btnFolderSettings" class="icon-btn settings-btn" title="Pengaturan Lokasi Folder" aria-label="Pengaturan Lokasi Folder" aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span id="hdrFolderDot" class="status-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" id="btnThemeToggle" class="icon-btn" title="Ganti tema Terang / Gelap" aria-label="Ganti tema Terang atau Gelap" aria-pressed="false"></button>
+    </div>
   </header>
 
   <main class="container">
-    <section class="status-wrap" aria-label="Status koneksi Pamomong">
-      <div class="status-bar">
+    <section class="panel ctx-card" aria-label="Status koneksi dan folder aktif">
+      <div class="status-row">
         <span id="connBadge" class="badge badge-neutral">Memeriksa</span>
         <span id="connMessage" class="status-text">Memeriksa tab aktif...</span>
       </div>
+
       <div id="modalAlert" class="alert hidden" role="alert"></div>
-    </section>
 
-    <section class="panel" aria-labelledby="folderHeading">
-      <div class="section-head">
-        <h2 id="folderHeading">Folder Bukti</h2>
-        <span id="fileCountBadge" class="badge badge-neutral">0 berkas</span>
+      <div id="folderBanner" class="folder-banner">
+        <button type="button" id="btnQuickConnect" class="btn btn-primary btn-sm">Pilih Folder Bukti</button>
+        <button type="button" id="btnBannerSettings" class="btn btn-ghost btn-sm">Pengaturan</button>
       </div>
 
-      <div id="folderStatusBox" class="folder-label hidden"></div>
-
-      <div class="folder-actions">
-        <button type="button" id="btnChooseFolder" class="btn btn-primary btn-sm">
-          Atur Folder Bukti
+      <div id="folderActiveBar" class="folder-active-bar hidden">
+        <button type="button" id="btnOpenFolderBar" class="folder-pill" title="Klik untuk membuka pengaturan folder">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          <span id="activeFolderLabel">Folder</span>
         </button>
-        <button type="button" id="btnPickNewFolder" class="btn btn-ghost btn-sm hidden">
-          Folder Baru
+        <button type="button" id="btnQuickMonth" class="month-chip-btn hidden" aria-expanded="false" aria-controls="quickMonthPicker" title="Pilih subfolder bulan">
+          <span id="quickMonthLabel">Des</span>
+          <span class="caret" aria-hidden="true">▾</span>
         </button>
-        <button type="button" id="btnRefreshFolder" class="btn btn-ghost btn-sm hidden">
-          Muat Ulang
-        </button>
-        <button type="button" id="btnClearFolder" class="btn btn-danger btn-sm hidden">
-          Lepas
+        <button type="button" id="btnQuickRefresh" class="btn btn-ghost btn-xs hidden" title="Muat ulang daftar berkas di folder" aria-label="Muat ulang folder">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
         </button>
       </div>
 
-      <input
-        id="folderInput"
-        type="file"
-        webkitdirectory
-        directory
-        multiple
-        class="sr-only"
-      >
+      <div id="quickMonthPicker" class="quick-month-picker hidden">
+        <div id="quickMonthGrid" class="month-grid" role="tablist" aria-label="Pilih bulan"></div>
+      </div>
 
-      <div class="grid-two filter-row">
-        <div class="field">
-          <label for="monthYearInput">Bulan-Tahun</label>
-          <input
-            id="monthYearInput"
-            type="text"
-            inputmode="numeric"
-            pattern="\d{2}-\d{4}"
-            placeholder="MM-YYYY"
-          >
+      <div id="progressStrip" class="progress-strip hidden">
+        <div class="progress-meta">
+          <div class="progress-nums">
+            <strong id="totalPointsText">0 poin</strong>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="fileCountBadge">0 berkas</span>
+          </div>
+          <span id="doneCountText" class="done-ratio">0/0 di Pamomong</span>
         </div>
-        <div class="field">
-          <label for="dayFilterSelect">Tanggal</label>
-          <select id="dayFilterSelect">
-            <option value="all">Semua tanggal</option>
-          </select>
+        <div class="progress-track" aria-hidden="true">
+          <div id="syncProgressFill" class="progress-fill" style="width:0%;"></div>
         </div>
       </div>
     </section>
 
     <section class="panel panel-compact" aria-labelledby="defaultsHeading">
       <div class="section-head">
-        <h2 id="defaultsHeading">Nilai Bawaan Form</h2>
-        <button type="button" id="btnToggleDefaults" class="btn-link" aria-expanded="false">
-          Atur
-        </button>
+        <div class="defaults-head-left">
+          <h2 id="defaultsHeading">Nilai Bawaan Form</h2>
+          <span id="defaultsSummary" class="defaults-summary">Belum diatur</span>
+        </div>
+        <button type="button" id="btnToggleDefaults" class="btn-link" aria-expanded="false">Atur</button>
       </div>
 
       <div id="defaultsBody" class="defaults-body hidden">
@@ -115,13 +112,30 @@
     </section>
 
     <section class="list-section" aria-labelledby="listHeading">
-      <div class="section-head">
+      <div class="list-head">
         <h2 id="listHeading">Daftar Bukti</h2>
-        <span id="doneCountText" class="helper-text"></span>
+        <div class="filter-controls">
+          <div class="qf-group" role="radiogroup" aria-label="Filter status dan jenis bukti">
+            <button type="button" class="qf-btn active" data-qf="all" role="radio" aria-checked="true">Semua</button>
+            <button type="button" class="qf-btn" data-qf="todo" role="radio" aria-checked="false">Belum Diisi</button>
+            <button type="button" class="qf-btn" data-qf="pdf" role="radio" aria-checked="false">PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-filter-row">
+        <div class="search-box">
+          <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari judul, jam, atau nomor..." aria-label="Cari bukti kegiatan">
+          <button type="button" id="btnClearSearch" class="search-clear hidden" title="Hapus pencarian" aria-label="Hapus pencarian">✕</button>
+        </div>
+        <select id="dayFilterSelect" class="day-select" aria-label="Filter tanggal kegiatan">
+          <option value="all">Semua tgl</option>
+        </select>
       </div>
 
       <div id="emptyState" class="empty-state">
-        <p class="helper-text">Pilih folder bukti ESA untuk memuat kegiatan.</p>
+        <p class="helper-text">Pilih folder bukti ESA (induk tahunan atau folder bulanan) untuk memuat daftar kegiatan.</p>
       </div>
 
       <div id="loadingState" class="empty-state hidden" aria-live="polite">
@@ -131,6 +145,69 @@
       <ul id="entryList" class="entry-list" aria-live="polite"></ul>
     </section>
   </main>
+
+  <div id="folderModal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="folderModalTitle">Pengaturan Lokasi Folder</h2>
+        <button type="button" id="btnCloseFolderModal" class="modal-close" aria-label="Tutup pengaturan folder">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <div id="folderStatusBox" class="folder-label">Belum ada folder dipilih</div>
+        <div class="folder-actions">
+          <button type="button" id="btnChooseFolder" class="btn btn-primary btn-sm">Pilih Folder Bukti</button>
+          <button type="button" id="btnPickNewFolder" class="btn btn-ghost btn-sm hidden">Folder Baru</button>
+          <button type="button" id="btnRefreshFolder" class="btn btn-ghost btn-sm hidden">Muat Ulang</button>
+          <button type="button" id="btnClearFolder" class="btn btn-danger btn-sm hidden">Lepas</button>
+        </div>
+        <p class="helper-text">Mendukung 1 folder induk tahunan (subfolder <code>1. Januari</code> s.d. <code>12. Desember</code>) maupun folder bulanan langsung.</p>
+      </div>
+
+      <input id="folderInput" type="file" webkitdirectory directory multiple class="sr-only">
+
+      <div id="folderModeSection" class="modal-section hidden">
+        <div class="section-mini-row">
+          <span class="mini-label">Struktur terdeteksi</span>
+          <span id="folderModeBadge" class="badge badge-neutral">Folder Langsung</span>
+        </div>
+        <div id="modalMonthWrap" class="hidden">
+          <div class="mini-label" style="margin-bottom:6px;">Subfolder Bulan</div>
+          <div id="modalMonthGrid" class="month-grid"></div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="field">
+          <label for="monthYearInput">Bulan-Tahun Target Pengisian (MM-YYYY)</label>
+          <input id="monthYearInput" type="text" inputmode="numeric" pattern="\d{2}-\d{4}" placeholder="MM-YYYY">
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" id="btnDoneFolderModal" class="btn btn-ghost btn-sm">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="previewModal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-card preview-card">
+      <div class="modal-head">
+        <h2 id="previewTitle">Pratinjau Bukti</h2>
+        <button type="button" id="btnClosePreview" class="modal-close" aria-label="Tutup pratinjau">✕</button>
+      </div>
+      <div class="preview-stage">
+        <img id="previewImg" alt="Pratinjau bukti dukung" class="hidden">
+        <div id="previewPdfWrap" class="preview-pdf-wrap hidden">
+          <iframe id="previewPdf" title="Pratinjau dokumen PDF"></iframe>
+        </div>
+      </div>
+      <div class="preview-foot">
+        <span id="previewCaption" class="preview-caption"></span>
+        <a id="previewOpenTab" class="btn btn-ghost btn-xs hidden" target="_blank" rel="noopener">Buka di Tab Baru</a>
+      </div>
+    </div>
+  </div>
 
   <script src="sidepanel.js"></script>
 </body>

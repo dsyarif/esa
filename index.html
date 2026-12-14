@@ -125,7 +125,47 @@
     box-shadow:0 14px 36px rgba(24,16,43,0.16);
   }
   html[data-theme="light"] .file-row:hover{background:#f3efff;}
-  html[data-theme="light"] #dropzone{background:rgba(109,40,217,0.04);}
+  html[data-theme="light"] .file-head-row{
+    background:linear-gradient(180deg, #f3efff 0%, #eae3fb 100%);
+    border-color:#d4c7f2;color:#3b2a6e;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.85);
+  }
+  html[data-theme="light"] .ana-table thead th{
+    background:linear-gradient(180deg, #f3efff 0%, #eae3fb 100%);
+    color:#3b2a6e;border-bottom-color:#d4c7f2;
+  }
+  html[data-theme="light"] #dropzone.capture-dropzone{
+    background:#f9f7ff;border-color:#c6b8ea;
+  }
+  html[data-theme="light"] #dropzone.capture-dropzone:hover{
+    background:#f2ecff;border-color:var(--violet);
+  }
+  html[data-theme="light"] #dropzone.capture-dropzone.drag{
+    background:#ebe2ff;border-color:var(--violet);
+  }
+  html[data-theme="light"] .cap-upload-btn{
+    background:#6d28d9;border-color:#5b21b6;
+  }
+  html[data-theme="light"] .cap-upload-btn:hover{
+    background:#5b21b6;
+  }
+  html[data-theme="light"] .cap-action-card.cap-screen{
+    background:#ffffff;border-color:var(--line);
+  }
+  html[data-theme="light"] .cap-action-card.cap-screen:hover{
+    background:#f6f3ff;border-color:var(--violet);
+  }
+  html[data-theme="light"] .cap-action-card.cap-draft{
+    background:#fef9ee;border-color:rgba(180,83,9,0.42);color:#92400e;
+  }
+  html[data-theme="light"] .cap-action-card.cap-draft:hover{
+    background:#fdf2d6;border-color:#b45309;
+  }
+  html[data-theme="light"] .cap-action-card.cap-draft .cap-card-ico{
+    background:rgba(180,83,9,0.12);border-color:rgba(180,83,9,0.28);color:#92400e;
+  }
+  html[data-theme="light"] .cap-action-card.cap-draft .cap-card-title{color:#92400e;}
+  html[data-theme="light"] .cap-action-card.cap-draft .cap-card-desc{color:#6b4423;}
   html[data-theme="light"] .modal-backdrop{background:rgba(24,16,43,0.45);}
   html[data-theme="light"] .modal-card{
     background:linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
@@ -139,6 +179,36 @@
   html[data-theme="light"] .editor{background:rgba(244,242,250,0.97);}
   html[data-theme="light"] .sticky-ctx-bar{
     background:rgba(255,255,255,0.94);box-shadow:0 8px 24px rgba(24,16,43,0.08);
+  }
+  html[data-theme="light"] .scb-brand-sub{
+    background:rgba(109,40,217,0.10);border-color:rgba(109,40,217,0.25);color:var(--violet-2);
+  }
+  html[data-theme="light"] .btn-copy.btnCensorFile{
+    background:#f5f3ff;border-color:#c4b5fd;color:#6d28d9;
+  }
+  html[data-theme="light"] .btn-copy.btnCensorFile:hover{
+    background:#ede9fe;border-color:#7c3aed;color:#5b21b6;
+  }
+  html[data-theme="light"] .btn-copy.btnEditFile{
+    background:#fffbeb;border-color:#fcd34d;color:#92400e;
+  }
+  html[data-theme="light"] .btn-copy.btnEditFile:hover{
+    background:#fef3c7;border-color:#d97706;color:#78350f;
+  }
+  html[data-theme="light"] .btn-copy.btnDeleteFile{
+    background:#fef2f2;border-color:#fca5a5;color:#b91c1c;
+  }
+  html[data-theme="light"] .btn-copy.btnDeleteFile:hover{
+    background:#fee2e2;border-color:#dc2626;color:#991b1b;
+  }
+  html[data-theme="light"] .fthumb.pdf{
+    background:#fef2f2;border-color:#fca5a5;
+  }
+  html[data-theme="light"] .fthumb.pdf:hover{
+    background:#fee2e2;border-color:#dc2626;
+  }
+  html[data-theme="light"] .thumb-pdf{
+    background:#fef2f2;color:#b91c1c;
   }
   html[data-theme="light"] .esa-toast{box-shadow:0 10px 26px rgba(24,16,43,0.14);}
   html[data-theme="light"] .global-drop-overlay{background:rgba(244,242,250,0.90);}
@@ -314,27 +384,101 @@
     transform:scale(0.94);
   }
 
-  #dropzone{
+  /* --- Panel 2 Ambil Bukti: Tata Letak Hub 2 Zona & Hirarki Tombol --- */
+  .capture-hub{
+    display:grid;grid-template-columns:minmax(0, 1.55fr) minmax(245px, 0.9fr);
+    gap:12px;align-items:stretch;
+  }
+  #dropzone.capture-dropzone{
+    margin-top:0;padding:20px 18px;border-radius:12px;
     border:1.5px dashed var(--line-control);
-    border-radius:12px;
-    padding:24px;
-    text-align:center;
-    color:var(--text-dim);
-    font-size:13.5px;
-    margin-top:14px;
-    background:rgba(23,15,43,0.55);
-    cursor:pointer;
-    transition:border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
+    background:rgba(23,15,43,0.48);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:8px;cursor:pointer;min-height:166px;
+    transition:border-color .18s ease, background .18s ease, transform .15s ease;
   }
-  #dropzone:hover{
-    border-color:var(--violet-2);background:rgba(139,92,246,0.10);color:var(--text);transform:translateY(-1px);
+  #dropzone.capture-dropzone:hover{
+    border-color:var(--violet-2);background:rgba(139,92,246,0.10);
   }
-  #dropzone.drag{
-    border-color:var(--violet-2);background:rgba(139,92,246,0.14);color:var(--text);
-    animation:dropGlow 1.2s infinite ease-in-out;
+  #dropzone.capture-dropzone.drag{
+    border-style:solid;border-color:var(--violet-2);background:rgba(139,92,246,0.16);
   }
-  #dropzone b{color:var(--text);}
-  #dropzone b{color:var(--text-dim);}
+  .dz-icon{
+    width:40px;height:40px;border-radius:10px;
+    background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.32);
+    color:var(--violet-2);display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  .dz-title{
+    font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:700;color:var(--text);
+    display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
+  }
+  .dz-sub{
+    margin:0;font-size:12.5px;color:var(--text-dim);line-height:1.45;max-width:44ch;
+  }
+  .dz-sub b{color:var(--text);}
+  .cap-upload-btn{
+    background:#7c3aed;color:#ffffff;border:1px solid rgba(167,139,250,0.45);
+    padding:9px 18px;font-size:13px;border-radius:9px;margin-top:4px;min-height:40px;
+  }
+  .cap-upload-btn:hover{background:#6d28d9;filter:none;}
+  .cap-upload-btn:focus-visible, .cap-action-card:focus-visible{
+    outline:2px solid var(--violet-2);outline-offset:2px;
+  }
+  .dz-meta{font-size:11px;color:var(--text-faint);}
+
+  .capture-side-actions{display:flex;flex-direction:column;gap:10px;}
+  .cap-action-card{
+    appearance:none;flex:1;width:100%;
+    display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;
+    text-align:left;font-family:'Inter',sans-serif;cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .12s ease;
+  }
+  .cap-action-card:active{transform:scale(0.985);}
+  .cap-card-ico{
+    width:38px;height:38px;border-radius:9px;
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  .cap-card-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;}
+  .cap-card-title{
+    font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:700;line-height:1.25;
+  }
+  .cap-card-desc{font-size:11.5px;line-height:1.38;}
+  .cap-card-arrow{
+    flex:none;opacity:.65;transition:transform .15s ease, opacity .15s ease;
+  }
+  .cap-action-card:hover .cap-card-arrow{transform:translateX(2px);opacity:1;}
+
+  .cap-action-card.cap-screen{
+    background:var(--bg-1);border:1px solid var(--line);color:var(--text);
+  }
+  .cap-action-card.cap-screen:hover{
+    border-color:var(--violet);background:rgba(139,92,246,0.09);
+  }
+  .cap-action-card.cap-screen .cap-card-ico{
+    background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.3);color:var(--violet-2);
+  }
+  .cap-action-card.cap-screen .cap-card-title{color:var(--text);}
+  .cap-action-card.cap-screen .cap-card-desc{color:var(--text-dim);}
+
+  .cap-action-card.cap-draft{
+    background:rgba(251,191,36,0.06);border:1.5px dashed rgba(251,191,36,0.42);color:#fde68a;
+  }
+  .cap-action-card.cap-draft:hover{
+    border-color:var(--warn);background:rgba(251,191,36,0.13);
+  }
+  .cap-action-card.cap-draft .cap-card-ico{
+    background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.34);color:#fde68a;
+  }
+  .cap-action-card.cap-draft .cap-card-title{color:#fde68a;}
+  .cap-action-card.cap-draft .cap-card-desc{color:#d6cbef;}
+
+  @media (max-width:820px){
+    .capture-hub{grid-template-columns:1fr;}
+    .capture-side-actions{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));}
+  }
+  @media (max-width:540px){
+    .capture-side-actions{grid-template-columns:1fr;}
+  }
 
   .capture-live{
     margin-top:14px;display:none;
@@ -374,16 +518,24 @@
   .table-scroll{overflow-x:auto;}
   .table-inner{min-width:780px;}
   .fthumb{
-    width:44px;height:32px;border-radius:6px;overflow:hidden;background:#000;
+    width:44px;height:32px;border-radius:6px;overflow:hidden;background:var(--panel);
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
     font-size:13px;color:var(--text-faint);cursor:zoom-in;
+    transition:border-color .15s ease, background .15s ease;
   }
+  .fthumb.pdf{
+    background:rgba(239,68,68,0.12);border-color:rgba(248,113,113,0.42);
+  }
+  .fthumb.pdf:hover{
+    background:rgba(239,68,68,0.18);border-color:#f87171;
+  }
+  .fthumb svg{display:block;}
   .fthumb:hover, .fthumb:focus-visible{border-color:var(--violet);outline:none;}
   .fthumb img{width:100%;height:100%;object-fit:cover;display:block;}
   .lightbox-nav{
     position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
     border:1px solid #352a58;background:#1d1436;color:#f1edfb;
-    font-size:26px;line-height:1;cursor:pointer;
+    font-size:26px;line-height:1;cursor:pointer;z-index:2;
   }
   .lightbox-nav:hover{border-color:var(--violet);}
   .lightbox-nav.prev{left:16px;}
@@ -403,9 +555,15 @@
     gap:8px;align-items:center;
   }
   .file-head-row{
-    font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;
-    color:var(--text-faint);padding:0 12px;font-weight:600;
+    font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.06em;color:#d8ccff;
+    background:linear-gradient(180deg, rgba(139,92,246,0.16) 0%, rgba(28,19,52,0.92) 100%);
+    border:1px solid rgba(139,92,246,0.28);border-radius:10px;
+    padding:10px 12px;margin-bottom:7px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);
   }
+  .file-head-row .fh-center{text-align:center;}
+  .file-head-row .fh-right{text-align:right;}
   .file-row{
     background:var(--bg-1);border:1px solid var(--line);
     border-radius:8px;padding:8px 12px;font-size:12.5px;
@@ -428,8 +586,27 @@
     line-height:1.35;
   }
   .file-row .col-title .btn-copy{flex-shrink:0;}
-  .file-row .col-ext{color:var(--text-faint);font-size:11px;text-transform:uppercase;}
-  .file-row .col-actions{display:flex;gap:4px;justify-content:flex-end;}
+  .file-row .col-ext{color:var(--text-faint);font-size:11px;text-transform:uppercase;text-align:center;}
+  .file-row .col-actions{display:flex;gap:4px;justify-content:center;}
+  .file-row .col-actions .btn-copy{min-width:32px;min-height:32px;padding:4px 6px;}
+  .btn-copy.btnCensorFile{
+    background:rgba(139,92,246,0.14);border-color:rgba(167,139,250,0.40);color:#c4b5fd;
+  }
+  .btn-copy.btnCensorFile:hover{
+    background:rgba(139,92,246,0.26);border-color:#a78bfa;color:#ede9fe;
+  }
+  .btn-copy.btnEditFile{
+    background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.38);color:#fcd34d;
+  }
+  .btn-copy.btnEditFile:hover{
+    background:rgba(251,191,36,0.24);border-color:#fbbf24;color:#fef08a;
+  }
+  .btn-copy.btnDeleteFile{
+    background:rgba(248,113,113,0.12);border-color:rgba(248,113,113,0.38);color:#fca5a5;
+  }
+  .btn-copy.btnDeleteFile:hover{
+    background:rgba(248,113,113,0.22);border-color:#f87171;color:#fecaca;
+  }
   .file-row.mismatch{border-color:rgba(248,113,113,0.4);background:rgba(248,113,113,0.06);}
   .mismatch-badge{
     display:inline-block;margin-left:4px;font-size:10px;font-weight:700;
@@ -437,7 +614,7 @@
     border-radius:5px;padding:1px 5px;text-transform:none;
   }
   .file-row .col-duration{color:var(--text-dim);font-size:12px;white-space:nowrap;}
-  .file-row .col-point{color:var(--pink);font-weight:700;font-size:12.5px;font-family:'Space Grotesk',sans-serif;}
+  .file-row .col-point{color:var(--pink);font-weight:700;font-size:12.5px;font-family:'Space Grotesk',sans-serif;text-align:center;}
   .file-empty{font-size:13px;color:var(--text-faint);padding:10px 2px;}
 
   .file-row.edit-row{display:flex;flex-direction:column;gap:10px;padding:14px;border-color:var(--violet-dim);}
@@ -483,7 +660,8 @@
   .mode-opt.active{
     border-color:rgba(139,92,246,0.55);background:rgba(139,92,246,0.2);color:#fff;
   }
-  .mode-opt .mo-ico{font-size:15px;line-height:1;}
+  .mode-opt .mo-ico{display:inline-flex;align-items:center;justify-content:center;color:var(--text-dim);line-height:1;}
+  .mode-opt.active .mo-ico{color:var(--violet-2);}
   .mode-opt small{font-weight:500;font-size:11px;color:var(--text-faint);margin-left:2px;}
   .mode-opt.active small{color:var(--violet-2);}
   .folder-mini-bar{
@@ -565,10 +743,11 @@
   }
   .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
   .thumb-pdf{
-    width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    background:var(--bg-1);color:var(--pink);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;
+    width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    background:rgba(239,68,68,0.10);color:#fca5a5;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;
   }
-  .thumb-pdf .pdf-ico{font-size:22px;line-height:1;}
+  .thumb-pdf svg{display:block;}
+  .thumb-pdf .pdf-lbl{font-size:10px;font-weight:700;letter-spacing:0.04em;line-height:1;}
   .thumb::after{
     content:'🔍 Perbesar';position:absolute;left:0;right:0;bottom:0;
     font-size:10.5px;font-weight:600;text-align:center;color:#fff;
@@ -588,6 +767,21 @@
     border-radius:10px;border:1px solid var(--line);background:#000;
     box-shadow:0 20px 60px rgba(0,0,0,0.6);
   }
+  .lightbox-pdf-wrap{
+    width:min(92vw,980px);height:78vh;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);background:#ffffff;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    display:none;flex-direction:column;
+  }
+  .lightbox-pdf-wrap iframe{width:100%;height:100%;border:none;display:block;background:#ffffff;}
+  .lightbox-foot{
+    display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;max-width:94vw;
+  }
+  .lightbox-open-tab{
+    padding:6px 12px;font-size:12px;min-height:32px;text-decoration:none;
+    background:rgba(29,20,54,0.92);color:#f1edfb;border:1px solid #493b73;
+  }
+  .lightbox-open-tab:hover{border-color:var(--violet-2);}
   .lightbox-caption{max-width:94vw;text-align:center;font-size:13px;color:#e2dcf5;word-break:break-word;}
   .lightbox-close{
     position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;
@@ -902,7 +1096,7 @@
 
   /* --- Table Size Column & Total Inner --- */
   .file-head-row, .file-row{
-    grid-template-columns:44px 40px 78px 78px 92px 42px minmax(100px, 1fr) 52px 36px 108px !important;
+    grid-template-columns:44px 40px 78px 78px 92px 42px minmax(100px, 1fr) 52px 36px 112px !important;
     gap:6px !important;
   }
   .file-row .col-size{color:var(--text-dim);font-size:11.5px;font-family:'Space Grotesk',sans-serif;white-space:nowrap;}
@@ -1305,9 +1499,17 @@
 
   .ana-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg-1);}
   .ana-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:660px;}
-  .ana-table th{
-    text-align:left;padding:9px 10px;font-size:11.5px;font-weight:600;color:var(--text-dim);
-    border-bottom:1px solid var(--line);background:var(--bg-0);
+  .ana-table thead th{
+    font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.06em;color:#d8ccff;
+    text-align:left;padding:11px 12px;white-space:nowrap;
+    background:linear-gradient(180deg, rgba(139,92,246,0.16) 0%, rgba(24,16,46,0.96) 100%);
+    border-bottom:1.5px solid rgba(139,92,246,0.32);
+  }
+  .ana-table thead th:nth-child(7), .ana-table thead th:nth-child(9),
+  .ana-table tbody td:nth-child(7), .ana-table tbody td:nth-child(9),
+  .ana-table tfoot td:nth-child(7), .ana-table tfoot td:nth-child(9){
+    text-align:center;
   }
   .ana-table td{padding:8px 10px;border-bottom:1px solid rgba(53,42,88,0.55);color:var(--text);vertical-align:middle;}
   .ana-table tbody tr:last-child td{border-bottom:none;}
@@ -1627,8 +1829,8 @@
   }
   .item.is-saved .thumb{width:46px;height:34px;border-radius:6px;}
   .item.is-saved .thumb::after{display:none;}
-  .item.is-saved .thumb-pdf{font-size:10px;}
-  .item.is-saved .thumb-pdf .pdf-ico{font-size:14px;}
+  .item.is-saved .thumb-pdf svg{width:24px;height:24px;}
+  .item.is-saved .thumb-pdf .pdf-lbl{display:none;}
   .saved-compact-body{
     flex:1;min-width:0;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;
   }
@@ -1668,7 +1870,7 @@
   .gdo-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px;}
   .gdo-sub{font-size:13.5px;color:var(--text-dim);line-height:1.5;}
 
-  /* --- Tampilan 4: Sticky Context Bar & Panel Lokasi Ringkas --- */
+  /* --- Sticky Header Brand & Info Konteks --- */
   .sticky-ctx-bar{
     position:fixed;top:0;left:0;right:0;z-index:90;
     background:rgba(23,15,43,0.92);backdrop-filter:blur(12px);
@@ -1679,19 +1881,33 @@
   .sticky-ctx-bar.visible{transform:translateY(0);opacity:1;pointer-events:auto;}
   body.view-guide .sticky-ctx-bar, body.view-bridge .sticky-ctx-bar, body.view-analytics .sticky-ctx-bar{display:none;}
   .scb-inner{
-    max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   }
-  .scb-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
+  .scb-brand{
+    appearance:none;border:none;background:transparent;padding:0;
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;color:var(--text);text-align:left;min-width:0;
+  }
+  .scb-logo{width:28px;height:28px;flex:none;display:block;}
+  .scb-brand-text{display:flex;align-items:center;gap:8px;min-width:0;}
+  .scb-brand-name{
+    font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;
+    line-height:1;letter-spacing:-0.01em;color:var(--text);
+  }
+  .scb-brand-sub{
+    font-size:11px;font-weight:600;color:var(--violet-2);
+    background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.28);
+    border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .scb-meta{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-left:auto;min-width:0;}
   .scb-pill{
     display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
     color:var(--text);background:var(--panel);border:1px solid var(--line);
     border-radius:99px;padding:4px 10px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;
   }
   .scb-pill.good{border-color:rgba(74,222,128,0.38);color:var(--good);}
-  .scb-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-  .scb-actions .preset-btn{min-height:28px;padding:4px 10px;font-size:11.5px;}
   @media (max-width:640px){
     .sticky-ctx-bar{padding:7px 12px;}
+    .scb-brand-sub{display:none;}
     .scb-pill{font-size:11px;padding:3px 8px;max-width:165px;}
     #scbFolder{display:none;}
   }
@@ -1702,15 +1918,32 @@
 
 <div class="sticky-ctx-bar" id="stickyContextBar" aria-hidden="true">
   <div class="scb-inner">
+    <button type="button" class="scb-brand" id="scbBrand" title="Kembali ke atas">
+      <svg class="scb-logo" width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="url(#esa-scb-g)"/>
+        <path d="M15 23 V16 H22" stroke="#f5f2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M42 16 H49 V23" stroke="#f5f2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M49 41 V48 H42" stroke="#f5f2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 48 H15 V41" stroke="#f5f2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="10" fill="#f5f2ff"/>
+        <circle cx="32" cy="32" r="4.2" fill="#3a1f66"/>
+        <defs>
+          <linearGradient id="esa-scb-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#8b5cf6"/>
+            <stop offset="0.55" stop-color="#a78bfa"/>
+            <stop offset="1" stop-color="#e879b9"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="scb-brand-text">
+        <span class="scb-brand-name">ESA</span>
+        <span class="scb-brand-sub">E-Kinerja Screenshot Assistant</span>
+      </span>
+    </button>
     <div class="scb-meta">
       <span class="scb-pill" id="scbDate">📅 —</span>
       <span class="scb-pill" id="scbFolder" role="button" tabindex="0" title="Klik untuk membuka pengaturan lokasi folder" style="cursor:pointer;">📂 Folder default</span>
       <span class="scb-pill good" id="scbProgress" style="display:none;">0 / 100 poin</span>
-    </div>
-    <div class="scb-actions">
-      <button type="button" class="preset-btn" data-scb-target="panelAmbil">📸 Ambil</button>
-      <button type="button" class="preset-btn" data-scb-target="panelDaftar">📑 Bukti (<b id="scbCount">0</b>)</button>
-      <button type="button" class="preset-btn" data-scb-target="panelArsip" id="scbArsipBtn" style="display:none;">🗂️ Arsip</button>
     </div>
   </div>
 </div>
@@ -1743,7 +1976,7 @@
             <h1>ESA</h1>
             <span class="brand-badge">E-Kinerja Screenshot Assistant</span>
           </div>
-          <p class="brand-subtitle">Tangkap, rapikan, dan siapkan bukti dukung kegiatan ASN otomatis &le; 500 KB</p>
+          <p class="brand-subtitle">Kelola dan arsipkan bukti dukung e-Kinerja langsung dari browser.</p>
         </div>
       </div>
       <div class="header-actions">
@@ -1865,25 +2098,59 @@
       <div class="panel-title"><span class="n">2</span>Ambil Bukti</div>
       <div class="mode-switch" role="radiogroup" aria-label="Pilih jenis bukti">
         <button type="button" class="mode-opt active" data-mode="single" role="radio" aria-checked="true" title="1 screenshot = 1 bukti (JPEG) atau 1 file PDF langsung">
-          <span class="mo-ico">🖼️</span><span>Tunggal <small>(JPEG/PDF)</small></span>
+          <span class="mo-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><span>Tunggal <small>(JPEG/PDF)</small></span>
         </button>
         <button type="button" class="mode-opt" data-mode="multi" role="radio" aria-checked="false" title="Gabung beberapa screenshot menjadi 1 berkas PDF">
-          <span class="mo-ico">📑</span><span>Multi halaman <small>(PDF)</small></span>
+          <span class="mo-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Multi halaman <small>(PDF)</small></span>
         </button>
       </div>
     </div>
 
-    <div class="row">
-      <button class="btn btn-primary" id="btnUpload">📁 Upload Gambar / PDF</button>
-      <button class="btn btn-ghost" id="btnScreenCapture">🖥️ Ambil dari Layar</button>
-      <button type="button" class="btn btn-ghost btn-draft-add" id="btnAddDraft" title="Catat kegiatan (tanggal, jam, judul) terlebih dulu sebelum memiliki screenshot atau PDF">📝 Catat Tanpa Eviden</button>
-      <input type="file" id="fileInput" accept="image/*,.pdf,application/pdf" multiple hidden>
-      <input type="file" id="draftFileInput" accept="image/*,.pdf,application/pdf" hidden>
+    <div class="capture-hub">
+      <div id="dropzone" class="capture-dropzone">
+        <span class="dz-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+        </span>
+        <div class="dz-title">Tempel screenshot atau seret berkas <kbd>Ctrl</kbd>+<kbd>V</kbd></div>
+        <p class="dz-sub" id="dropHintText">1 screenshot atau file langsung menjadi 1 bukti dukung siap simpan.</p>
+        <button type="button" class="btn cap-upload-btn" id="btnUpload">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          Pilih Gambar / PDF
+        </button>
+        <span class="dz-meta">JPG, PNG, WebP, PDF · Otomatis kompres &le; 500 KB</span>
+      </div>
+
+      <div class="capture-side-actions">
+        <button type="button" class="cap-action-card cap-screen" id="btnScreenCapture">
+          <span class="cap-card-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+          </span>
+          <span class="cap-card-text">
+            <span class="cap-card-title">Ambil dari Layar</span>
+            <span class="cap-card-desc">Tangkap jendela atau tab, lalu ambil gambar otomatis</span>
+          </span>
+          <span class="cap-card-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="cap-action-card cap-draft" id="btnAddDraft" title="Catat kegiatan (tanggal, jam, judul) terlebih dulu sebelum memiliki screenshot atau PDF">
+          <span class="cap-card-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+          </span>
+          <span class="cap-card-text">
+            <span class="cap-card-title">Catat Tanpa Eviden</span>
+            <span class="cap-card-desc">Simpan tanggal, jam &amp; judul dulu, lampirkan nanti</span>
+          </span>
+          <span class="cap-card-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </span>
+        </button>
+      </div>
     </div>
 
-    <div id="dropzone" role="button" tabindex="0" aria-label="Pilih atau seret gambar atau berkas PDF ke sini, atau tekan Ctrl+V untuk menempel screenshot">
-      Tekan <b>Ctrl+V</b> di mana saja pada halaman ini untuk menempel screenshot dari clipboard, atau seret file gambar / PDF ke sini.
-    </div>
+    <input type="file" id="fileInput" accept="image/*,.pdf,application/pdf" multiple hidden>
+    <input type="file" id="draftFileInput" accept="image/*,.pdf,application/pdf" hidden>
 
     <div class="capture-live" id="captureLive">
       <video id="liveVideo" autoplay muted></video>
@@ -1902,8 +2169,6 @@
         <button type="button" class="btn btn-ghost" id="btnClearTray" disabled>🗑️ Kosongkan</button>
       </div>
     </div>
-
-    <p class="hint">Tips: Gunakan <b>Ctrl+V</b> atau <b>Upload Gambar / PDF</b> sebagai cara paling cepat dan stabil. "Ambil dari Layar" memerlukan izin berbagi layar browser.</p>
   </div>
 
   <div class="panel" id="panelDaftar">
@@ -1951,7 +2216,7 @@
       <div class="table-scroll">
         <div class="table-inner">
           <div class="file-head-row">
-            <span></span><span>No.</span><span>Mulai</span><span>Selesai</span><span>Durasi</span><span>Poin</span><span>Judul Kegiatan</span><span>Ukuran</span><span>Ext</span><span>Aksi</span>
+            <span class="fh-center">Bukti</span><span>No.</span><span>Mulai</span><span>Selesai</span><span>Durasi</span><span class="fh-center">Poin</span><span>Judul Kegiatan</span><span>Ukuran</span><span class="fh-center">Ext</span><span class="fh-center">Aksi</span>
           </div>
           <div class="file-table" id="fileList"></div>
         </div>
@@ -2348,15 +2613,15 @@
       </svg>
       <h1 class="guide-title">ESA Pamomong Bridge</h1>
     </div>
-    <p class="guide-lead">Ekstensi browser pendamping untuk <b>Pamomong e-Kinerja Kota Pekalongan</b> (<code>kinerja.pekalongankota.go.id</code>). Membaca folder bukti ESA di panel samping (Side Panel), lalu mengisi tanggal, jam, resume kegiatan, nilai bawaan form, sekaligus melampirkan berkas bukti ke modal Pamomong dalam satu klik.</p>
+    <p class="guide-lead">Ekstensi browser pendamping untuk <b>Pamomong e-Kinerja Kota Pekalongan</b> (<code>kinerja.pekalongankota.go.id</code>). Membaca folder bukti ESA (termasuk struktur folder induk tahunan <code>1. Januari</code> s.d. <code>12. Desember</code>) di panel samping, lengkap dengan filter Belum Diisi/PDF, pencarian cepat, pratinjau gambar &amp; PDF dalam modal, tema Terang/Gelap, serta pengisian form Pamomong dalam satu klik.</p>
 
     <div class="bridge-hero">
       <div class="bridge-info">
-        <h2>Paket Ekstensi ESA Pamomong Bridge v1.0.0</h2>
+        <h2>Paket Ekstensi ESA Pamomong Bridge v1.1.0</h2>
         <p>Unduh berkas ZIP berikut untuk memasang ekstensi secara lokal di Google Chrome atau Microsoft Edge sambil menunggu publikasi resmi di Chrome Web Store.</p>
         <div class="bridge-meta">
-          <span>Versi 1.0.0</span>
-          <span>Ukuran ±24 KB (.zip)</span>
+          <span>Versi 1.1.0</span>
+          <span>Ukuran ±33 KB (.zip)</span>
           <span>Chrome &amp; Edge (Desktop)</span>
           <span>100% lokal di browser</span>
         </div>
@@ -2422,7 +2687,7 @@
       <div class="num">4</div>
       <div>
         <h3>Sematkan ikon ESA Bridge di bilah atas</h3>
-        <p>Setelah kartu <b>ESA Pamomong Bridge v1.0.0</b> muncul, klik ikon puzzle (<span class="ui">🧩</span>) di kanan atas browser lalu klik ikon pin (<span class="ui">📌</span>) di sebelah <b>ESA Pamomong Bridge</b> agar mudah dibuka kapan saja.</p>
+        <p>Setelah kartu <b>ESA Pamomong Bridge v1.1.0</b> muncul, klik ikon puzzle (<span class="ui">🧩</span>) di kanan atas browser lalu klik ikon pin (<span class="ui">📌</span>) di sebelah <b>ESA Pamomong Bridge</b> agar mudah dibuka kapan saja.</p>
       </div>
     </div>
   </section>
@@ -2443,7 +2708,7 @@
       <div class="num">2</div>
       <div>
         <h3>Buka panel samping ESA Bridge</h3>
-        <p>Klik ikon <b>ESA Pamomong Bridge</b> di kanan atas browser. Panel samping akan terbuka di sisi kanan tanpa menutup form Pamomong. Pastikan status di baris atas menampilkan <span class="ui">Modal siap</span> (klik <span class="ui">Periksa Modal</span> jika modal baru saja dibuka).</p>
+        <p>Klik ikon <b>ESA Pamomong Bridge</b> di kanan atas browser. Panel samping akan terbuka di sisi kanan tanpa menutup form Pamomong. Pastikan status di baris atas menampilkan <span class="ui">Modal siap</span> (klik tombol muat ulang tab di kanan atas panel jika modal baru saja dibuka).</p>
       </div>
     </div>
 
@@ -2451,7 +2716,7 @@
       <div class="num">3</div>
       <div>
         <h3>Hubungkan Folder Bukti ESA</h3>
-        <p>Klik <span class="ui">Atur Folder Bukti</span> lalu pilih folder penyimpanan bukti dari web ESA. Folder diingat otomatis antar-sesi — lain kali cukup klik <span class="ui">Aktifkan Folder</span> (atau <span class="ui">Folder Baru</span> jika memakai folder berbeda). Sesuaikan <b>Bulan-Tahun</b> dan filter <b>Tanggal</b> bila perlu.</p>
+        <p>Klik <span class="ui">Pilih Folder Bukti</span> (atau ikon pengaturan <span class="ui">⚙️</span> di bilah atas) lalu pilih folder induk tahunan maupun folder bulanan dari web ESA. Untuk folder induk tahunan, tombol pemilih bulan muncul otomatis di kartu atas. Folder diingat otomatis antar-sesi sehingga lain kali cukup klik <span class="ui">Aktifkan</span>.</p>
       </div>
     </div>
 
@@ -2528,8 +2793,14 @@
   <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Sebelumnya">‹</button>
   <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Berikutnya">›</button>
   <img id="lightboxImg" alt="Pratinjau bukti dukung">
-  <div class="lightbox-caption" id="lightboxCaption"></div>
-  <div class="lightbox-count" id="lightboxCount"></div>
+  <div class="lightbox-pdf-wrap" id="lightboxPdfWrap">
+    <iframe id="lightboxPdf" title="Pratinjau dokumen PDF"></iframe>
+  </div>
+  <div class="lightbox-foot">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-count" id="lightboxCount"></div>
+    <a class="btn btn-ghost lightbox-open-tab" id="lightboxOpenTab" target="_blank" rel="noopener" style="display:none;">Buka di Tab Baru ↗</a>
+  </div>
 </div>
 
 <div class="editor" id="editor" aria-hidden="true" role="dialog" aria-label="Edit dan sensor gambar">
@@ -2610,8 +2881,7 @@ const stickyContextBar = document.getElementById('stickyContextBar');
 const scbDate = document.getElementById('scbDate');
 const scbFolder = document.getElementById('scbFolder');
 const scbProgress = document.getElementById('scbProgress');
-const scbCount = document.getElementById('scbCount');
-const scbArsipBtn = document.getElementById('scbArsipBtn');
+const scbBrand = document.getElementById('scbBrand');
 const globalDropOverlay = document.getElementById('globalDropOverlay');
 const btnFolderSettings = document.getElementById('btnFolderSettings');
 const hdrFolderDot = document.getElementById('hdrFolderDot');
@@ -2749,8 +3019,6 @@ function updateStickyContextBar(){
       scbProgress.style.display = 'none';
     }
   }
-  if(scbCount) scbCount.textContent = String(entries.length);
-  if(scbArsipBtn) scbArsipBtn.style.display = storage ? '' : 'none';
 }
 
 function syncStickyBarVisibility(){
@@ -2765,9 +3033,9 @@ function syncStickyBarVisibility(){
   stickyContextBar.setAttribute('aria-hidden', show ? 'false' : 'true');
   document.body.classList.toggle('sticky-bar-on', show);
 }
-document.querySelectorAll('[data-scb-target]').forEach(btn => {
-  btn.addEventListener('click', () => focusPanel(btn.dataset.scbTarget));
-});
+if(scbBrand){
+  scbBrand.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
 
 const dropzone = document.getElementById('dropzone');
 const fileInput = document.getElementById('fileInput');
@@ -3404,6 +3672,11 @@ function applyQuickDuration(entry, addMins, cardEl){
   }
 }
 
+function pdfDocIconSvg(w = 26, h = 24){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 2h16l7 7v20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/><path d="M22 2v6a1 1 0 0 0 1 1h6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-linejoin="round"/><line x1="8" y1="24" x2="22" y2="24" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/><line x1="8" y1="27.5" x2="18" y2="27.5" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/><rect x="2" y="10.5" width="23.5" height="10" rx="2.5" fill="#dc2626"/><text x="13.75" y="17.8" text-anchor="middle" fill="#ffffff" font-family="'Space Grotesk','Inter',sans-serif" font-size="6.8" font-weight="800" letter-spacing="0.4">PDF</text></svg>`;
+}
+const IMG_PLACEHOLDER_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`;
+
 function renderItems(){
   let prevFocus = null;
   const ae = document.activeElement;
@@ -3442,10 +3715,10 @@ function renderItems(){
     const isPdf = entry.kind === 'pdf';
     const pageCount = (entry.pages && entry.pages.length) || 0;
     const thumbTitle = entry.processing ? 'Sedang memproses berkas'
-      : isPdf ? (entry.rawPdf ? 'Klik untuk membuka berkas PDF di tab baru' : 'Klik untuk melihat semua halaman')
+      : isPdf ? (entry.rawPdf ? 'Klik untuk pratinjau berkas PDF' : 'Klik untuk melihat semua halaman')
       : 'Klik untuk memperbesar';
     const thumbContent = (isPdf && (!entry.url || entry.rawPdf))
-      ? `<div class="thumb-pdf"><span class="pdf-ico">📄</span><span>${entry.processing ? 'PROSES' : 'PDF'}</span></div>`
+      ? `<div class="thumb-pdf">${pdfDocIconSvg(34, 32)}<span class="pdf-lbl">${entry.processing ? 'PROSES' : 'DOKUMEN PDF'}</span></div>`
       : `${isPdf && pageCount ? `<span class="pg-badge">📑 ${pageCount} hal.</span>` : ''}<img src="${entry.url}" alt="">`;
     const pdfTagHtml = !isPdf ? ''
       : entry.processing ? `<span class="pdf-tag" title="Sedang mengompres berkas PDF">📑 Memproses PDF…</span>`
@@ -5844,7 +6117,7 @@ function renderFolderTable(){
     }
     return `
       <div class="file-row ${f.mismatch ? 'mismatch' : ''}">
-        <div class="fthumb ${f.ext.toLowerCase() === 'pdf' ? 'pdf' : ''}" data-idx="${idx}" role="button" tabindex="0" title="${f.ext.toLowerCase() === 'pdf' ? 'Klik untuk membuka PDF' : 'Klik untuk memperbesar'}" aria-label="${f.ext.toLowerCase() === 'pdf' ? 'Buka' : 'Perbesar'} ${escHtml(f.name)}">${f.ext.toLowerCase() === 'pdf' ? '📄' : (f.thumbUrl ? `<img src="${f.thumbUrl}" alt="">` : '🖼️')}</div>
+        <div class="fthumb ${f.ext.toLowerCase() === 'pdf' ? 'pdf' : ''}" data-idx="${idx}" role="button" tabindex="0" title="${f.ext.toLowerCase() === 'pdf' ? 'Klik untuk pratinjau PDF' : 'Klik untuk memperbesar'}" aria-label="${f.ext.toLowerCase() === 'pdf' ? 'Pratinjau PDF' : 'Perbesar'} ${escHtml(f.name)}">${f.ext.toLowerCase() === 'pdf' ? pdfDocIconSvg(26, 24) : (f.thumbUrl ? `<img src="${f.thumbUrl}" alt="">` : IMG_PLACEHOLDER_SVG)}</div>
         <span class="col-no">${f.day !== null ? f.day + '.' + f.seq : '—'}</span>
         <span class="col-time"><span>${f.start || '—'}</span>${f.start ? '<button class="btn-copy" data-copy="'+f.start+'">⧉</button>' : ''}</span>
         <span class="col-time"><span>${f.end || '—'}</span>${f.end ? '<button class="btn-copy" data-copy="'+f.end+'">⧉</button>' : ''}</span>
@@ -5855,8 +6128,8 @@ function renderFolderTable(){
         <span class="col-ext">${f.ext}${f.mismatch ? `<span class="mismatch-badge" title="Nama file .${f.ext} tapi isinya sebenarnya ${f.actualFormat.toUpperCase()}">⚠ ${f.actualFormat.toUpperCase()}</span>` : ''}</span>
         <span class="col-actions">
           ${f.ext.toLowerCase() === 'pdf' ? '' : `<button class="btn-copy btnCensorFile" data-idx="${idx}" title="Potong, putar 90°, atau sensor gambar" aria-label="Potong atau sensor gambar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></button>`}
-          <button class="btn-copy btnEditFile" data-idx="${idx}" title="Edit detail nama/jam" aria-label="Edit detail file">📝</button>
-          <button class="btn-copy btnDeleteFile" data-idx="${idx}" title="Hapus" aria-label="Hapus file">🗑️</button>
+          <button class="btn-copy btnEditFile" data-idx="${idx}" title="Edit detail nama/jam" aria-label="Edit detail file"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></button>
+          <button class="btn-copy btnDeleteFile" data-idx="${idx}" title="Hapus" aria-label="Hapus file"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
         </span>
       </div>
     `;
@@ -6451,8 +6724,8 @@ const trayInfo = document.getElementById('trayInfo');
 const btnBuildPdf = document.getElementById('btnBuildPdf');
 const btnClearTray = document.getElementById('btnClearTray');
 const DROP_HINTS = {
-  single: 'Tekan <b>Ctrl+V</b> di mana saja pada halaman ini untuk menempel screenshot dari clipboard, atau seret file gambar / PDF ke sini.',
-  multi: 'Mode <b>Multi halaman</b>: tempel (<b>Ctrl+V</b>), seret file gambar / PDF, atau ambil dari layar berulang kali. Setiap gambar atau halaman PDF masuk ke baki PDF di bawah.'
+  single: '1 screenshot atau file langsung menjadi 1 bukti dukung siap simpan.',
+  multi: 'Mode Multi Halaman: tempel atau pilih beberapa gambar, lalu susun urutannya di baki PDF di bawah.'
 };
 
 function releasePage(pg){
@@ -6475,7 +6748,8 @@ function renderModeUI(){
     b.setAttribute('aria-checked', on ? 'true' : 'false');
   });
   trayEl.style.display = captureMode === 'multi' ? '' : 'none';
-  dropzone.innerHTML = DROP_HINTS[captureMode];
+  const dropHintText = document.getElementById('dropHintText');
+  if(dropHintText) dropHintText.innerHTML = DROP_HINTS[captureMode];
   if(captureMode === 'multi') renderTray();
 }
 async function setCaptureMode(mode, opts = {}){
@@ -7046,13 +7320,10 @@ document.addEventListener('paste', (e) => {
   }
 });
 
-btnUpload.addEventListener('click', () => fileInput.click());
-dropzone.addEventListener('click', () => fileInput.click());
-dropzone.addEventListener('keydown', e => {
-  if(e.key === 'Enter' || e.key === ' '){
-    e.preventDefault();
-    fileInput.click();
-  }
+btnUpload.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+dropzone.addEventListener('click', e => {
+  if(e.target.closest('button')) return;
+  fileInput.click();
 });
 fileInput.addEventListener('change', (e) => {
   Array.from(e.target.files).forEach(f => addEntry(f));
@@ -7232,15 +7503,19 @@ async function initVisitCounter(){
 // --- Pratinjau besar (lightbox) untuk bukti di daftar maupun file di folder ---
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
+const lightboxPdfWrap = document.getElementById('lightboxPdfWrap');
+const lightboxPdf = document.getElementById('lightboxPdf');
 const lightboxCaption = document.getElementById('lightboxCaption');
 const lightboxClose = document.getElementById('lightboxClose');
 const lightboxPrev = document.getElementById('lightboxPrev');
 const lightboxNext = document.getElementById('lightboxNext');
 const lightboxCount = document.getElementById('lightboxCount');
+const lightboxOpenTab = document.getElementById('lightboxOpenTab');
 let lastFocusedBeforePreview = null;
-let previewItems = [];   // [{ getUrl: async () => url, caption }]
+let previewItems = [];   // [{ type?: 'image'|'pdf', getUrl: async () => url, caption }]
 let previewIndex = 0;
 let previewToken = 0;
+let previewTempUrls = [];
 
 function openPreviewList(items, index){
   if(!items.length) return;
@@ -7258,18 +7533,38 @@ async function showPreview(){
   if(!item) return;
   const token = ++previewToken;
   const multi = previewItems.length > 1;
+  const isPdfItem = item.type === 'pdf';
   lightboxPrev.style.display = lightboxNext.style.display = multi ? '' : 'none';
   lightboxCount.textContent = multi ? `${previewIndex + 1} / ${previewItems.length}` : '';
   lightboxCaption.textContent = item.caption + ' · memuat…';
   lightboxImg.removeAttribute('src');
+  if(lightboxPdf) lightboxPdf.removeAttribute('src');
+  if(lightboxOpenTab) lightboxOpenTab.style.display = 'none';
+
+  if(isPdfItem){
+    lightboxImg.style.display = 'none';
+    if(lightboxPdfWrap) lightboxPdfWrap.style.display = 'flex';
+  } else {
+    if(lightboxPdfWrap) lightboxPdfWrap.style.display = 'none';
+    lightboxImg.style.display = '';
+  }
+
   try{
     const url = await item.getUrl();
     if(token !== previewToken) return;
-    lightboxImg.src = url;
+    if(isPdfItem){
+      if(lightboxPdf) lightboxPdf.src = `${url}#view=FitH`;
+      if(lightboxOpenTab){
+        lightboxOpenTab.href = url;
+        lightboxOpenTab.style.display = 'inline-flex';
+      }
+    } else {
+      lightboxImg.src = url;
+    }
     lightboxCaption.textContent = item.caption;
   } catch(err){
     if(token !== previewToken) return;
-    lightboxCaption.textContent = item.caption + ' · gagal memuat gambar';
+    lightboxCaption.textContent = item.caption + (isPdfItem ? ' · gagal memuat PDF' : ' · gagal memuat gambar');
   }
 }
 function stepPreview(delta){
@@ -7283,6 +7578,12 @@ function closePreview(){
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden', 'true');
   lightboxImg.removeAttribute('src');
+  lightboxImg.style.display = '';
+  if(lightboxPdf) lightboxPdf.removeAttribute('src');
+  if(lightboxPdfWrap) lightboxPdfWrap.style.display = 'none';
+  if(lightboxOpenTab) lightboxOpenTab.style.display = 'none';
+  previewTempUrls.forEach(u => URL.revokeObjectURL(u));
+  previewTempUrls = [];
   previewItems = [];
   document.body.style.overflow = '';
   if(lastFocusedBeforePreview && lastFocusedBeforePreview.focus) lastFocusedBeforePreview.focus();
@@ -7294,20 +7595,32 @@ function openPreview(entryId){
   if(!picked || picked.processing) return;
   if(picked.kind === 'pdf'){
     if(picked.rawPdf || !picked.pages || !picked.pages.length){
-      if(!picked.rawPdfUrl) picked.rawPdfUrl = URL.createObjectURL(picked.blob);
-      const win = window.open(picked.rawPdfUrl, '_blank');
-      if(!win) alert('Browser memblokir tab baru. Izinkan pop-up untuk membuka pratinjau PDF.');
+      openPreviewList([{
+        type: 'pdf',
+        getUrl: async () => {
+          if(!picked.rawPdfUrl){
+            const pdfBlob = picked.blob.type === 'application/pdf'
+              ? picked.blob
+              : new Blob([await picked.blob.arrayBuffer()], { type: 'application/pdf' });
+            picked.rawPdfUrl = URL.createObjectURL(pdfBlob);
+          }
+          return picked.rawPdfUrl;
+        },
+        caption: `PDF ${picked.day}.${picked.seq} · ${picked.title.trim() || 'Tanpa judul'} · ${fmtSize(picked.sizeBytes)}`
+      }], 0);
       return;
     }
     const pageItems = picked.pages.map((pg, i) => ({
+      type: 'image',
       getUrl: async () => pg.finalUrl || pg.naturalUrl,
-      caption: `📑 ${picked.day}.${picked.seq} · ${picked.title.trim() || 'Tanpa judul'} · halaman ${i + 1} dari ${picked.pages.length}`
+      caption: `${picked.day}.${picked.seq} · ${picked.title.trim() || 'Tanpa judul'} · halaman ${i + 1} dari ${picked.pages.length}`
     }));
     openPreviewList(pageItems, 0);
     return;
   }
   const items = entries.filter(e => e.kind !== 'pdf').map(entry => ({
     id: entry.id,
+    type: 'image',
     getUrl: async () => entry.url,
     get caption(){
       const jam = (entry.startTime || entry.endTime) ? `${entry.startTime || '—'} – ${entry.endTime || '—'}` : 'jam belum diisi';
@@ -7316,47 +7629,42 @@ function openPreview(entryId){
   }));
   openPreviewList(items, items.findIndex(i => i.id === entryId));
 }
-// Membuka satu baris di tabel folder: PDF dibuka di tab baru, gambar lewat pratinjau besar
-async function openFolderItem(idx){
-  const rec = folderFilesCache[idx];
-  if(!rec) return;
-  if((rec.ext || '').toLowerCase() === 'pdf'){
-    // Jendela dibuka SINKRON (sebelum await) supaya tidak diblokir sebagai popup oleh browser —
-    // kalau window.open dipanggil setelah await, browser menganggap itu bukan respons langsung ke klik pengguna.
-    const win = window.open('', '_blank');
-    try{
-      const blob = await storage.read(rec);
-      const url = URL.createObjectURL(blob);
-      if(win){
-        win.location = url;
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
-      } else {
-        alert('Popup diblokir browser. Izinkan popup untuk situs ini, lalu coba lagi.');
-      }
-    } catch(err){
-      if(win) win.close();
-      alert('Tidak bisa membuka PDF: ' + ((err && err.message) || err));
-    }
-    return;
-  }
+// Membuka satu baris di tabel folder: PDF maupun gambar lewat modal pratinjau besar
+function openFolderItem(idx){
+  if(!folderFilesCache[idx]) return;
   openFolderPreview(idx);
 }
 
 // File yang sudah tersimpan di lokasi unduhan (mengikuti filter tanggal yang aktif)
 function openFolderPreview(idx){
-  const rows = visibleFolderRows().filter(({ f }) => (f.ext || '').toLowerCase() !== 'pdf');
-  const items = rows.map(({ f, idx: i }) => ({
-    idx: i,
-    getUrl: () => loadThumbFor(folderFilesCache[i]),
-    caption: [
-      f.day !== null ? `${f.day}.${f.seq}` : f.name,
-      (f.start || f.end) ? `${f.start || '—'} – ${f.end || '—'}` : null,
-      f.day !== null ? f.title : null,
-      f.size !== null && f.size !== undefined ? fmtSize(f.size) : null,
-      f.mismatch ? `⚠ isinya ${f.actualFormat.toUpperCase()}, bukan JPEG` : null
-    ].filter(Boolean).join(' · ')
-  }));
-  openPreviewList(items, items.findIndex(i => i.idx === idx));
+  const rows = visibleFolderRows();
+  const items = rows.map(({ f, idx: i }) => {
+    const isPdf = (f.ext || '').toLowerCase() === 'pdf';
+    return {
+      idx: i,
+      type: isPdf ? 'pdf' : 'image',
+      getUrl: isPdf
+        ? async () => {
+            const raw = await storage.read(folderFilesCache[i]);
+            const pdfBlob = raw.type === 'application/pdf'
+              ? raw
+              : new Blob([await raw.arrayBuffer()], { type: 'application/pdf' });
+            const u = URL.createObjectURL(pdfBlob);
+            previewTempUrls.push(u);
+            return u;
+          }
+        : () => loadThumbFor(folderFilesCache[i]),
+      caption: [
+        f.day !== null ? `${f.day}.${f.seq}` : f.name,
+        (f.start || f.end) ? `${f.start || '—'} – ${f.end || '—'}` : null,
+        f.day !== null ? f.title : null,
+        f.size !== null && f.size !== undefined ? fmtSize(f.size) : null,
+        f.mismatch ? `⚠ isinya ${f.actualFormat.toUpperCase()}, bukan JPEG` : null
+      ].filter(Boolean).join(' · ')
+    };
+  });
+  const startAt = items.findIndex(i => i.idx === idx);
+  if(startAt >= 0) openPreviewList(items, startAt);
 }
 
 itemsGrid.addEventListener('click', e => {
